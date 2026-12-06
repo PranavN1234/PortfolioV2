@@ -1,0 +1,24 @@
+# Local inputs and drafts
+private/
+staging/
+*.blend
+*.blend[0-9]*
+*.blend@
+*.pdf
+.env
+.env.*
+*.key
+*.pem
+.npmrc
+.DS_Store
+.superpowers/
+# Builds, tests and review output
+node_modules/
+__pycache__/
+.next/
+out/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
