@@ -2,6 +2,10 @@
 
 Pranav Iyer’s personal portfolio. The [avatar guide](assets/avatar/README.md) explains how to inspect the portrait, play the gestures and replace the two web assets.
 
+## Contributing
+
+Start with the [project instructions](AGENTS.md) and [setup status](docs/engineering-setup.md). Follow the [review guide](docs/review.md) when preparing a draft.
+
 ## Checks and delivery
 
 Run `bash ci/check.sh` from the repository root with Python 3.11+, Node.js 20+, npm, Git and Google Chrome installed. The script installs the locked test dependencies in `ci/`. Chrome then loads the GLB, Three.js and the fallback from local files.
