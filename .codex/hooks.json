@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -I -c 'import hashlib,pathlib,sys; code=pathlib.Path(\".agents/skills/capture-knowledge/knowledge.py\").read_bytes(); hashlib.sha256(code).hexdigest()==\"1813c05a04336398eb54315f1a8617516d138570b08ee009ce0a628d7b878673\" or sys.exit(\"Knowledge hook changed. Review helper and pin before running.\"); exec(compile(code,\".agents/skills/capture-knowledge/knowledge.py\",\"exec\"))' hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -I -c 'import hashlib,pathlib,sys; code=pathlib.Path(\".agents/skills/capture-knowledge/knowledge.py\").read_bytes(); hashlib.sha256(code).hexdigest()==\"1813c05a04336398eb54315f1a8617516d138570b08ee009ce0a628d7b878673\" or sys.exit(\"Knowledge hook changed. Review helper and pin before running.\"); exec(compile(code,\".agents/skills/capture-knowledge/knowledge.py\",\"exec\"))' hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
