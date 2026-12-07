@@ -1,14 +1,14 @@
 # Portfolio V2
 
-Pranav Iyer’s personal portfolio. Changes are reviewed through pull requests.
+Pranav Iyer’s personal portfolio. The [avatar guide](assets/avatar/README.md) explains how to inspect the portrait, play the gestures and replace the two web assets.
 
 ## Checks and delivery
 
-Run `bash ci/check.sh` at the repository root. The tooling branch uses Python 3.11+, Node.js 20+ and Git. With B02 present, the command also installs the locked Playwright Core dependency in `ci/` and runs the offline preview in Google Chrome. Install Chrome separately on a local machine. CI uses the browser on the GitHub-hosted Ubuntu image.
+Run `bash ci/check.sh` from the repository root with Python 3.11+, Node.js 20+, npm, Git and Google Chrome installed. The script installs the locked test dependencies in `ci/`. Chrome then loads the GLB, Three.js and the fallback from local files.
 
-Pull requests run `Portfolio / verify / Project checks` with read-only repository access. The checks reject linked files, selected private paths, incomplete bundles, checksum mismatches and external GLB resources. They verify the Greet wrist track and exercise hover, keyboard, touch and reduced motion. Review new files before pushing. CI runs after a branch reaches GitHub and cannot prevent the initial disclosure of a file.
+Pull requests run `Portfolio / verify / Project checks` with read-only repository access. Python checks the tracked paths, asset inventory, hashes and animation data. The Khronos validator checks glTF structure. Chrome checks the rendered gestures, accessory changes, chat framing and reduced motion. Review the staged files before pushing. Checks on GitHub run after the branch becomes public.
 
-A successful build on `main` delivers the six named B02 package files as a GitHub Actions artifact for 14 days when the bundle exists. Run the Portfolio workflow manually on `main` to rebuild the artifact. This process does not deploy a website or change DNS.
+After verification on `main`, the Portfolio workflow packages only `public/avatar/pranav.glb`, `public/avatar/rest.webp` and `assets/avatar/manifest.json` for 14 days. Run the workflow manually on `main` to rebuild the artifact. The workflow has no deployment step.
 
 ## Reuse in another project
 

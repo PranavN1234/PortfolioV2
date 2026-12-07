@@ -2,6 +2,8 @@
   "name": "portfolio-review-tests",
   "private": true,
   "devDependencies": {
-    "playwright-core": "1.65.2"
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright-core": "1.65.2",
+    "three": "0.187.0"
   }
 }

@@ -28,17 +28,13 @@ jobs:
           persist-credentials: false
       - name: Confirm package integrity
         run: python3 ci/check.py
-      - name: Deliver B02 for review
-        if: hashFiles('assets/avatar/B02/SHA256SUMS') != ''
+      - name: Deliver avatar for review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: B02-${{ github.sha }}
+          name: avatar-v1-${{ github.sha }}
           path: |
-            assets/avatar/B02/hover.html
-            assets/avatar/B02/rest.webp
-            assets/avatar/B02/wave.webp
-            assets/avatar/B02/wave.glb
-            assets/avatar/B02/wave.mp4
-            assets/avatar/B02/SHA256SUMS
+            public/avatar/pranav.glb
+            public/avatar/rest.webp
+            assets/avatar/manifest.json
           if-no-files-found: error
           retention-days: 14

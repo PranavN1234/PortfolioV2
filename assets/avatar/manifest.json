@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "model": {
+    "path": "public/avatar/pranav.glb",
+    "bytes": 1980156,
+    "sha256": "63b95a4d076f2a1e57be4780eaafd4cef1410ae4ee357afc7fe2771985f5982a"
+  },
+  "fallback": {
+    "path": "public/avatar/rest.webp",
+    "bytes": 24208,
+    "sha256": "aa101d766b2d6f306c0c4aeb7981ff179b7f59109af07cfc3b7d43483477ab0c"
+  },
+  "sections": {
+    "home": {
+      "root": "Avatar",
+      "clip": "Greet",
+      "duration": 2.5,
+      "reverse": false
+    },
+    "projects": {
+      "root": "Headphones",
+      "clip": "EquipHeadphones",
+      "duration": 2.0,
+      "reverse": true
+    },
+    "publications": {
+      "root": "Glasses",
+      "clip": "EquipGlasses",
+      "duration": 2.0,
+      "reverse": true
+    },
+    "baking": {
+      "root": "ChefHat",
+      "clip": "EquipChefHat",
+      "duration": 2.0,
+      "reverse": true
+    },
+    "resume": {
+      "root": "TieAndCollar",
+      "clip": "EquipTie",
+      "duration": 2.0,
+      "reverse": true
+    },
+    "contact": {
+      "root": "Phone",
+      "clip": "AnswerPhone",
+      "duration": 1.333333,
+      "reverse": true
+    }
+  }
+}
