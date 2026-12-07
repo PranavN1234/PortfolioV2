@@ -14,6 +14,8 @@ This repository currently ships a browser-ready portrait. Its runtime contract i
 From the repository root, run `bash ci/check.sh`. It performs the following asset checks with Python 3.11+, Git, Node 20+, npm and Chrome.
 
 ```sh
+python3 -I .agents/skills/capture-knowledge/knowledge.py check
+python3 -B -m unittest discover -s tests -v
 python3 -m unittest discover -s ci -v
 python3 ci/check.py
 node --check ci/preview.cjs

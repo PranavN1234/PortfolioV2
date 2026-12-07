@@ -6,4 +6,4 @@
 
 **Reason** An incoming patch must never control a process with access to credentials. This separation means the initial setup needs owner review and live testing on a subsequent draft.
 
-**Evidence** [Verification job](../../.github/workflows/verify.yml) and [activation checks](../actions.md).
+**Evidence** [Verification job](../../.github/workflows/verify.yml), [trusted review](../../.github/workflows/claude-review.yml) and [activation checks](../actions.md).
