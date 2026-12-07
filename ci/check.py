@@ -22,6 +22,29 @@ def check_paths(entries):
             raise ValueError(f"Unexpected private or linked path: {name}")
 
 
+def reference(items, index, label):
+    if type(index) is not int or not 0 <= index < len(items):
+        raise ValueError(f"Invalid {label} reference")
+    return items[index]
+
+
+def validate_channel(doc, clip, channel):
+    sampler = reference(clip["samplers"], channel.get("sampler"), "sampler")
+    times = reference(doc["accessors"], sampler.get("input"), "input")
+    values = reference(doc["accessors"], sampler.get("output"), "output")
+    if times["type"] != "SCALAR" or times["componentType"] != 5126 or times["count"] < 1:
+        raise ValueError("Invalid time input")
+    path = channel["target"]["path"]
+    interpolation = sampler.get("interpolation", "LINEAR")
+    if interpolation not in {"LINEAR", "STEP", "CUBICSPLINE"}:
+        raise ValueError("Unknown interpolation")
+    factor = 3 if interpolation == "CUBICSPLINE" else 1
+    if (values["type"] != ("VEC4" if path == "rotation" else "VEC3")
+            or values["componentType"] != 5126 or values["count"] != factor * times["count"]):
+        raise ValueError(f"Invalid {path} output")
+    return times
+
+
 def validate_model(blob):
     if len(blob) < 32 or len(blob) >= 3_000_000:
         raise ValueError("Expected an avatar GLB under 3 MB")
@@ -42,9 +65,9 @@ def validate_model(blob):
     clip = clips[0]
     for channel in clip["channels"]:
         target = channel["target"]
-        node = doc["nodes"][target["node"]]
+        node = reference(doc["nodes"], target.get("node"), "node")
         if target["path"] == "rotation" and node.get("name", "").startswith("Wrist.R"):
-            track = doc["accessors"][clip["samplers"][channel["sampler"]]["input"]]
+            track = validate_channel(doc, clip, channel)
             if track["count"] > 1 and track["min"] == [0] and abs(track["max"][0] - 2.5) < .001:
                 return
     raise ValueError("Missing the 2.5-second wrist rotation")
