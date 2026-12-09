@@ -14,8 +14,8 @@
     },
     {
       "file": "src/components/Portrait.tsx",
-      "line": 55,
-      "description": "### Activate the wave\n\nWave lazily loads the animation module and GLB. Reduced motion keeps the still. Model failure announces a greeting and retains the image."
+      "line": 79,
+      "description": "### Activate the wave\n\nMouse hover or the Wave button lazily loads the animation module and GLB. Reduced motion keeps the still. Model failure announces a greeting and retains the image."
     },
     {
       "file": "src/features/avatar/wave.ts",
@@ -24,8 +24,8 @@
     },
     {
       "file": "src/components/Portrait.tsx",
-      "line": 42,
-      "description": "### Review scrolling\n\nWhen Home leaves view above the viewport, show a small corner still. This is the labelled proposal. Returning to Home removes it."
+      "line": 28,
+      "description": "### Review scrolling\n\nFollow placePortrait as it scales and moves the same character into the bottom right. Scrolling up reverses the move. Reduced motion switches the still directly when Home leaves view."
     },
     {
       "file": "ci/site.mjs",

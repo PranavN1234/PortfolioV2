@@ -57,6 +57,12 @@ try {
           await wave.waitFor();
           await page.waitForFunction(() => !document.querySelector('.wave').disabled);
           if (mode === 'interactive') await page.screenshot({ path: `out/home/${width}-rest.png` });
+          if (mode === 'interactive') {
+            await portrait.hover();
+            await page.locator('canvas:not([hidden])').waitFor({ timeout: 8000 });
+            await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
+            await page.mouse.move(0, 0);
+          }
           await wave.focus();
           await page.keyboard.press('Enter');
           if (mode === 'interactive') {
@@ -80,11 +86,28 @@ try {
             await page.locator('.mobile-menu').locator('a').filter({ hasText: 'Engineering' }).waitFor();
             await page.getByText('Menu', { exact: true }).click();
           }
+          await page.evaluate(() => scrollTo(0, 0));
+          const rest = await portrait.boundingBox();
+          await page.evaluate(() => scrollTo(0, 145));
+          if (mode === 'reduced') {
+            assert.equal((await portrait.boundingBox()).width, rest.width);
+          } else {
+            await page.waitForFunction(start => {
+              const width = document.querySelector('.portrait-image').getBoundingClientRect().width;
+              return width < start && width > 100;
+            }, rest.width);
+          }
           await page.locator('.scroll-review').scrollIntoViewIfNeeded();
-          await page.locator('.corner-portrait').waitFor();
+          await page.waitForFunction(() => {
+            const box = document.querySelector('.portrait-image').getBoundingClientRect();
+            return Math.abs(box.right - (innerWidth - 20)) < 1 &&
+              Math.abs(box.bottom - (innerHeight - 20)) < 1 && Math.abs(box.width - 100) < 1;
+          });
+          assert.equal(await page.locator('.transport').evaluate(group => group.inert), true);
           if (mode === 'interactive' || mode === 'reduced') await page.screenshot({ path: `out/home/${width}-${mode}-scroll.png` });
           await page.getByRole('link', { name: 'Back to Home' }).first().click();
-          await page.waitForFunction(() => !document.querySelector('.corner-portrait'));
+          await page.waitForFunction(start =>
+            Math.abs(document.querySelector('.portrait-image').getBoundingClientRect().width - start) < 1, rest.width);
         }
         assert.deepEqual(failures, []);
         await page.close();

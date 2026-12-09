@@ -9,4 +9,4 @@
 
 The foundation page presents the introduction, a keyboard-accessible link to Pranav’s GitHub projects and the existing still portrait. It works at 390 and 1440 px with JavaScript disabled and without downloading the 3D model. Website layouts, content approval, live chat and release remain separate decisions. New behavior begins in a scoped issue and becomes accepted through owner review.
 
-The Home preview uses the selected Vanilla and Berry resting layout, introduction and visible My journey and Engineering actions. Their destinations are inactive pending the later sections. Wave plays once when activated and reduced motion retains a still. The labelled corner-still scroll proposal awaits owner review.
+The Home preview uses the selected Vanilla and Berry resting layout, introduction and visible My journey and Engineering actions. Their destinations are inactive pending the later sections. Mouse hover and the Wave button play the greeting. Scrolling shrinks the portrait into the lower-right corner and hides the Home playback controls. The preview timing and reduced-motion still switch await owner review.
