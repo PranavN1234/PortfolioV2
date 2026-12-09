@@ -1,0 +1,41 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Home page",
+  "steps": [
+    {
+      "file": "src/pages/index.astro",
+      "line": 19,
+      "description": "### Compose Home\n\nThe Astro page renders the identity, navigation and introduction. Future section destinations are inactive. Follow the portrait call below to see the React boundary."
+    },
+    {
+      "file": "src/styles/home.css",
+      "line": 1,
+      "description": "### Match the selected frames\n\nThe colors and layout come from PRA-34. The phone media query stacks the introduction above the portrait. System fonts match the original preview sources; the pixel lettering is an exported Figma asset."
+    },
+    {
+      "file": "src/components/Portrait.tsx",
+      "line": 90,
+      "description": "### Activate the wave\n\nMouse hover or the Wave button lazily loads the wave player and matching frame sheet. Reduced motion keeps the still. A failed wave download announces a greeting and retains the image."
+    },
+    {
+      "file": "src/features/avatar/wave.ts",
+      "line": 14,
+      "description": "### Play the existing export\n\nThe player draws one Blender frame at a time from a transparent image sheet. These frames match the resting character. Playback stops after 2.5 seconds."
+    },
+    {
+      "file": "src/components/Portrait.tsx",
+      "line": 35,
+      "description": "### Review scrolling\n\nFollow placePortrait as it scales and moves the same character into the bottom right. The playhead holds its frame until the portrait returns to the Home line. Reduced motion switches the still directly when Home leaves view."
+    },
+    {
+      "file": "ci/site.mjs",
+      "line": 22,
+      "description": "### Verify the result\n\nThe built page is tested at both design sizes in static, reduced-motion, interactive and failed-wave modes. Screenshots are saved under out/home/."
+    },
+    {
+      "file": "docs/home-walkthrough.md",
+      "line": 1,
+      "description": "### Review the open decisions\n\nRead the source frame links, typography choice, scroll proposal and matching wave source before accepting the visual result."
+    }
+  ]
+}

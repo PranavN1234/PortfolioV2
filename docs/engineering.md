@@ -1,8 +1,8 @@
 # Architecture and verification
 
-Astro builds the introduction in `src/pages/index.astro` and renders its React portrait into HTML. The browser loads the WebP from a relative URL. The GLB remains available for a later interactive component. The [site runtime decision](decisions/site-runtime.md) records the future server boundary.
+Astro builds Home in `src/pages/index.astro`. The page displays the selected Figma still while its React portrait control hydrates. Wave loads a sheet of transparent frames from the matching Blender render on first activation. The [Home walkthrough](home-walkthrough.md) explains responsive styles, failure handling and proposed scroll behavior. The [site runtime decision](decisions/site-runtime.md) records the future server boundary.
 
-The repository also ships a browser-ready portrait. Its runtime contract is the [manifest](../assets/avatar/manifest.json) and [playback guide](../assets/avatar/README.md). The website controller and live chat are future consumers.
+The repository also ships a browser-ready portrait. Its runtime contract is the [manifest](../assets/avatar/manifest.json) and [playback guide](../assets/avatar/README.md). Accessory controllers and live chat are future consumers.
 
 ## Trace a change
 
@@ -29,7 +29,7 @@ Run the full script after staging. The index check cannot see untracked files. R
 
 ## Review a website build
 
-Download `portfolio-site-<sha>` from the passing Portfolio workflow and extract it into an empty directory. The SHA identifies the tested commit (the merge commit on a PR run). Run `python3 -m http.server 4321 --bind 127.0.0.1 --directory <extracted-directory>` and open `http://127.0.0.1:4321/`. Serve the extracted files together. The foundation uses browser fonts and default styles. Astro emits a hashed React client bundle for the integration. This page has no hydration directive and makes no request for that bundle.
+Download `portfolio-site-<sha>` from the passing Portfolio workflow and extract it into an empty directory. The SHA identifies the tested commit (the merge commit on a PR run). Run `python3 -m http.server 4321 --bind 127.0.0.1 --directory <extracted-directory>` and open `http://127.0.0.1:4321/`. Serve the extracted files together. Home uses the original preview’s system fonts, local Figma assets and a hydrated React Wave control. A separate `home-screenshots-<sha>` artifact contains the browser review captures.
 
 For an approved HTTPS preview, upload the extracted directory as a single deployment to a Cloudflare Pages Direct Upload project and open its `pages.dev` address. The free plan covers this static build. The [header rules](../public/_headers) revalidate HTML and stable avatar URLs, set WebP and GLB media types, and allow long-lived caching for hashed Astro output. The local preview server does not apply the host's `_headers` file. [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [Static request pricing](https://developers.cloudflare.com/pages/functions/pricing/) · [Headers](https://developers.cloudflare.com/pages/configuration/headers/)
 
