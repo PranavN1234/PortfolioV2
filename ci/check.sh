@@ -8,3 +8,8 @@ python3 ci/check.py
 node --check ci/preview.cjs
 npm ci --prefix ci --ignore-scripts --no-audit --no-fund
 node ci/preview.cjs
+export ASTRO_TELEMETRY_DISABLED=1
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check
+npm run build
+node ci/site.mjs
