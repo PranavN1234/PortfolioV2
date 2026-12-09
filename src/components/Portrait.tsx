@@ -13,10 +13,17 @@ export default function Portrait({ src }: { src: string }) {
   const mounted = useRef(false);
   const busy = useRef(false);
   const reduced = useRef(false);
+  const onHomeLine = useRef(true);
+  const playbackFrame = useRef(1);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(false);
   const [frame, setFrame] = useState(1);
   const [message, setMessage] = useState('');
+
+  function showPlaybackFrame(value: number) {
+    playbackFrame.current = value;
+    if (onHomeLine.current) setFrame(value);
+  }
 
   useEffect(() => {
     mounted.current = true;
@@ -32,6 +39,8 @@ export default function Portrait({ src }: { src: string }) {
       const blend = reduced.current
         ? Number(home.getBoundingClientRect().bottom <= 0)
         : progress * progress * (3 - 2 * progress);
+      onHomeLine.current = blend === 0;
+      if (onHomeLine.current) setFrame(playbackFrame.current);
       if (controls.current) {
         controls.current.style.opacity = String(reduced.current ? 1 - blend : 1 - progress);
         controls.current.inert = blend === 1;
@@ -48,7 +57,7 @@ export default function Portrait({ src }: { src: string }) {
       if (preference.matches) {
         wave.current?.stop();
         setActive(false);
-        setFrame(1);
+        showPlaybackFrame(1);
       }
     }
     applyPreference();
@@ -56,6 +65,7 @@ export default function Portrait({ src }: { src: string }) {
     function graphicsLost(event: Event) {
       event.preventDefault();
       wave.current?.stop();
+      showPlaybackFrame(1);
       setActive(false);
       setMessage('Hello! The animated portrait is unavailable. You can still explore the portfolio.');
     }
@@ -95,9 +105,12 @@ export default function Portrait({ src }: { src: string }) {
         wave.current = controller;
       }
       setMessage('Pranav is waving hello.');
-      wave.current.play(value => { setActive(true); setFrame(value); }, () => {
+      wave.current.play(value => {
+        setActive(true);
+        showPlaybackFrame(value);
+      }, () => {
         setActive(false);
-        setFrame(1);
+        showPlaybackFrame(1);
         setMessage('Hello! The wave has finished.');
       });
     } catch {

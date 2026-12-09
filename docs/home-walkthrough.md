@@ -20,7 +20,7 @@ The timeline shows 20 progress positions across the existing 2.5-second clip. Ea
 
 ## Review scroll behavior
 
-Scroll slowly down and back up. The same portrait moves between the Home grid and a 100 px wide corner position, 20 px from the right and bottom edges. The playback controls fade out during the move. The proposed travel distance follows the phone study, up to 290 px of scrolling or 48% of a short viewport. With reduced motion, the still switches directly to the corner once Home leaves view.
+Scroll slowly down and back up. The same portrait moves between the Home grid and a 100 px wide corner position, 20 px from the right and bottom edges. Start a wave, then scroll partway down. The playhead and frame counter freeze as the portrait leaves the Home line. The wave can finish while the controls fade. Bringing the portrait back to the line synchronizes the bar with playback again. The proposed travel distance follows the phone study, up to 290 px of scrolling or 48% of a short viewport. With reduced motion, the still switches directly to the corner once Home leaves view.
 
 ## Read the checks
 

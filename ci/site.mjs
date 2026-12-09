@@ -60,6 +60,14 @@ try {
           if (mode === 'interactive') {
             await portrait.hover();
             await page.locator('canvas:not([hidden])').waitFor({ timeout: 8000 });
+            await page.evaluate(() => scrollTo(0, 145));
+            await page.waitForFunction(() => Number(document.querySelector('.transport').style.opacity) < 1);
+            const held = await page.locator('.frame-count').textContent();
+            await page.waitForTimeout(375); // Three timeline positions elapse during the wave.
+            assert.equal(await page.locator('.frame-count').textContent(), held);
+            await page.evaluate(() => scrollTo(0, 0));
+            await page.waitForFunction(previous =>
+              parseInt(document.querySelector('.frame-count').textContent) > parseInt(previous), held);
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
             await page.mouse.move(0, 0);
           }
@@ -72,8 +80,19 @@ try {
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
             assert.equal(await page.locator('canvas').getAttribute('hidden'), '');
             await page.keyboard.press('Space');
-            await page.locator('canvas:not([hidden])').waitFor();
+            const counter = page.locator('.frame-count');
+            const playhead = page.locator('.playhead');
+            await page.waitForFunction(() => parseInt(document.querySelector('.frame-count').textContent) >= 3);
+            await page.evaluate(() => scrollTo(0, 145));
+            await page.waitForFunction(() => Number(document.querySelector('.transport').style.opacity) < 1);
+            const frozenFrame = await counter.textContent();
+            const frozenLeft = await playhead.evaluate(head => getComputedStyle(head).left);
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
+            assert.equal(await counter.textContent(), frozenFrame, 'Counter moved with the portrait off the line');
+            assert.equal(await playhead.evaluate(head => getComputedStyle(head).left), frozenLeft,
+              'Playhead moved with the portrait off the line');
+            await page.evaluate(() => scrollTo(0, 0));
+            await page.waitForFunction(() => document.querySelector('.frame-count').textContent.startsWith('01'));
           } else if (mode === 'reduced') {
             await page.getByRole('status').filter({ hasText: 'Reduced motion' }).waitFor();
             assert.ok(requests.every(url => !url.endsWith('.webp') && !url.endsWith('.glb')));

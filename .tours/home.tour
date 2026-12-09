@@ -14,7 +14,7 @@
     },
     {
       "file": "src/components/Portrait.tsx",
-      "line": 79,
+      "line": 90,
       "description": "### Activate the wave\n\nMouse hover or the Wave button lazily loads the wave player and matching frame sheet. Reduced motion keeps the still. A failed wave download announces a greeting and retains the image."
     },
     {
@@ -24,8 +24,8 @@
     },
     {
       "file": "src/components/Portrait.tsx",
-      "line": 28,
-      "description": "### Review scrolling\n\nFollow placePortrait as it scales and moves the same character into the bottom right. Scrolling up reverses the move. Reduced motion switches the still directly when Home leaves view."
+      "line": 35,
+      "description": "### Review scrolling\n\nFollow placePortrait as it scales and moves the same character into the bottom right. The playhead holds its frame until the portrait returns to the Home line. Reduced motion switches the still directly when Home leaves view."
     },
     {
       "file": "ci/site.mjs",
