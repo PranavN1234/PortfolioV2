@@ -14,9 +14,9 @@ The inspected `vanilla-home.html` preview uses the system sans-serif stack, Helv
 
 ## Activate Wave
 
-[Portrait.tsx](../src/components/Portrait.tsx) hydrates as a React component. Its first render contains a still image. Hovering over the portrait with a mouse or activating Wave loads [wave.ts](../src/features/avatar/wave.ts) and the existing GLB on demand, then plays the Greet clip once. Repeated activation restarts the clip. Loading and graphics failures retain the still and announce a greeting. Reduced motion keeps the still and avoids the GLB request.
+[Portrait.tsx](../src/components/Portrait.tsx) hydrates as a React component. Its first render contains a still image. Hovering over the portrait with a mouse or activating Wave loads [wave.ts](../src/features/avatar/wave.ts) and a sheet of 60 transparent Blender frames on demand. The canvas draws one frame at a time at 24 fps. Repeated activation restarts the clip. Loading and graphics failures retain the still and announce a greeting. Reduced motion keeps the still and avoids downloading the wave.
 
-The timeline shows 20 progress positions across the existing 2.5-second clip. It is a visual progress indicator. The existing GLB is a later avatar export than the still selected in Figma, so the character's face and lighting differ during playback. Review the switch between the still and animated export before accepting the visual result. The original avatar bundle is preserved.
+The timeline shows 20 progress positions across the existing 2.5-second clip. Each timeline position covers three frames. The greeting comes from the same stylized portrait study as the selected still. Both travel in the same frame as the portrait shrinks.
 
 ## Review scroll behavior
 
@@ -24,6 +24,6 @@ Scroll slowly down and back up. The same portrait moves between the Home grid an
 
 ## Read the checks
 
-[ci/site.mjs](../ci/site.mjs) tests the built page at both Figma sizes. It checks the static page, hover and keyboard Wave activation, replay, the mobile menu, reduced motion, blocked GLB and the portrait at mid-scroll, in the corner and after returning. It saves screenshots under `out/home/`. [ci/check.sh](../ci/check.sh) runs this after the existing avatar checks, type checks and build.
+[ci/site.mjs](../ci/site.mjs) tests the built page at both Figma sizes. It checks the static page, hover and keyboard Wave activation, replay, the mobile menu, reduced motion, a blocked wave image, continuity between the miniature and its first waving frame, and the portrait at mid-scroll, in the corner and after returning. It saves screenshots under `out/home/`. [ci/check.sh](../ci/check.sh) runs this after the existing avatar checks, type checks and build.
 
 The Figma assets were exported from the [desktop](https://www.figma.com/design/fgr487R6LZVvRdgqIYBCX0?node-id=4-29), [phone](https://www.figma.com/design/fgr487R6LZVvRdgqIYBCX0?node-id=4-30) and [shared components](https://www.figma.com/design/fgr487R6LZVvRdgqIYBCX0?node-id=4-31). The first two nodes supply the separate fading grids. Astro packages the local assets under hashed URLs.

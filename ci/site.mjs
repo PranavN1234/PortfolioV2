@@ -8,7 +8,7 @@ const expected = new Set(['_headers', 'index.html', 'avatar/rest.webp', 'avatar/
 for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true })) {
   if (entry.isDirectory()) continue;
   const path = relative('dist', join(entry.parentPath, entry.name)).split('\\').join('/');
-  assert.ok(entry.isFile() && (expected.delete(path) || /^_astro\/[\w-]+\.[\w-]+\.(js|css|svg|png)$/.test(path)),
+  assert.ok(entry.isFile() && (expected.delete(path) || /^_astro\/[\w-]+\.[\w-]+\.(js|css|svg|png|webp)$/.test(path)),
     `Unexpected website output: ${path}`);
 }
 assert.equal(expected.size, 0, `Missing website output: ${[...expected].join(', ')}`);
@@ -20,7 +20,7 @@ try {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
     for (const width of [390, 1440]) {
-      for (const mode of ['static', 'reduced', 'interactive', 'failed-model']) {
+      for (const mode of ['static', 'reduced', 'interactive', 'failed-wave']) {
         const page = await browser.newPage({
           viewport: { width, height: width === 390 ? 605 : 598 },
           javaScriptEnabled: mode !== 'static',
@@ -33,7 +33,7 @@ try {
           if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`);
         });
         page.on('request', request => requests.push(request.url()));
-        if (mode !== 'interactive') await page.route('**/*.glb', route => route.abort());
+        if (mode !== 'interactive') await page.route('**/wave.*.webp', route => route.abort());
         assert.equal((await page.goto(origin)).status(), 200);
         await page.getByRole('heading', { level: 1, name: 'Hey, I’m Pranav.' }).waitFor();
         const portrait = page.getByRole('img', { name: 'Portrait of Pranav Iyer' });
@@ -46,7 +46,7 @@ try {
           const box = await link.boundingBox();
           assert.ok(box.y + box.height < (width === 390 ? 605 : 598), `${name} must be visible before scrolling`);
         }
-        assert.ok(requests.every(url => !url.endsWith('.glb')), 'GLB downloaded before Wave activation');
+        assert.ok(requests.every(url => !url.endsWith('.webp') && !url.endsWith('.glb')), 'Wave assets downloaded before activation');
         if (mode === 'static') {
           await page.keyboard.press('Tab');
           await page.keyboard.press('Enter');
@@ -76,7 +76,7 @@ try {
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
           } else if (mode === 'reduced') {
             await page.getByRole('status').filter({ hasText: 'Reduced motion' }).waitFor();
-            assert.ok(requests.every(url => !url.endsWith('.glb')));
+            assert.ok(requests.every(url => !url.endsWith('.webp') && !url.endsWith('.glb')));
           } else {
             await page.getByRole('status').filter({ hasText: 'unavailable' }).waitFor();
             assert.ok(await portrait.isVisible());
@@ -105,6 +105,36 @@ try {
           });
           assert.equal(await page.locator('.transport').evaluate(group => group.inert), true);
           if (mode === 'interactive' || mode === 'reduced') await page.screenshot({ path: `out/home/${width}-${mode}-scroll.png` });
+          if (mode === 'interactive') {
+            // Sample the first visible animation frame against the miniature's resting portrait.
+            const comparison = portrait.evaluate(image => new Promise(resolve => {
+              const animated = document.querySelector('.portrait-canvas');
+              const sample = document.createElement('canvas');
+              sample.width = 80;
+              sample.height = 100;
+              const ctx = sample.getContext('2d', { willReadFrequently: true });
+              function pixels(source) {
+                ctx.fillStyle = '#fff4db';
+                ctx.fillRect(0, 0, 80, 100);
+                ctx.drawImage(source, 0, 0, 80, 100);
+                return ctx.getImageData(0, 0, 80, 100).data;
+              }
+              const rest = pixels(image);
+              const observer = new MutationObserver(() => {
+                if (animated.hidden) return;
+                observer.disconnect();
+                const wave = pixels(animated);
+                resolve(wave.reduce((sum, value, i) => sum + Math.abs(value - rest[i]), 0) / rest.length);
+              });
+              observer.observe(animated, { attributes: true, attributeFilter: ['hidden'] });
+            }));
+            await portrait.hover();
+            await page.locator('canvas:not([hidden])').waitFor();
+            const difference = await comparison;
+            console.log(`Miniature at ${width}px: mean rest-to-wave channel difference ${difference.toFixed(2)} / 255`);
+            assert.ok(difference < 5, `Rest-to-wave pixel difference: ${difference}`);
+            await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
+          }
           await page.getByRole('link', { name: 'Back to Home' }).first().click();
           await page.waitForFunction(start =>
             Math.abs(document.querySelector('.portrait-image').getBoundingClientRect().width - start) < 1, rest.width);

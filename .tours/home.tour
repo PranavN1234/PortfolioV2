@@ -15,12 +15,12 @@
     {
       "file": "src/components/Portrait.tsx",
       "line": 79,
-      "description": "### Activate the wave\n\nMouse hover or the Wave button lazily loads the animation module and GLB. Reduced motion keeps the still. Model failure announces a greeting and retains the image."
+      "description": "### Activate the wave\n\nMouse hover or the Wave button lazily loads the wave player and matching frame sheet. Reduced motion keeps the still. A failed wave download announces a greeting and retains the image."
     },
     {
       "file": "src/features/avatar/wave.ts",
       "line": 14,
-      "description": "### Play the existing export\n\nThree.js uses a transparent frame and the existing Greet clip. The tighter Home camera crop matches the selected still. The renderer stops at the end of the 2.5-second gesture."
+      "description": "### Play the existing export\n\nThe player draws one Blender frame at a time from a transparent image sheet. These frames match the resting character. Playback stops after 2.5 seconds."
     },
     {
       "file": "src/components/Portrait.tsx",
@@ -30,12 +30,12 @@
     {
       "file": "ci/site.mjs",
       "line": 22,
-      "description": "### Verify the result\n\nThe built page is tested at both design sizes in static, reduced-motion, interactive and failed-model modes. Screenshots are saved under out/home/."
+      "description": "### Verify the result\n\nThe built page is tested at both design sizes in static, reduced-motion, interactive and failed-wave modes. Screenshots are saved under out/home/."
     },
     {
       "file": "docs/home-walkthrough.md",
       "line": 1,
-      "description": "### Review the open decisions\n\nRead the source frame links, typography choice, scroll proposal and avatar revision difference before accepting the visual result."
+      "description": "### Review the open decisions\n\nRead the source frame links, typography choice, scroll proposal and matching wave source before accepting the visual result."
     }
   ]
 }

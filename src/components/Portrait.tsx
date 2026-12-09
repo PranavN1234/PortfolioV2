@@ -60,7 +60,7 @@ export default function Portrait({ src }: { src: string }) {
       setMessage('Hello! The animated portrait is unavailable. You can still explore the portfolio.');
     }
     const surface = canvas.current;
-    surface?.addEventListener('webglcontextlost', graphicsLost);
+    surface?.addEventListener('contextlost', graphicsLost);
     window.addEventListener('scroll', placePortrait, { passive: true });
     window.addEventListener('resize', placePortrait);
     const observer = new ResizeObserver(placePortrait);
@@ -68,11 +68,12 @@ export default function Portrait({ src }: { src: string }) {
     return () => {
       mounted.current = false;
       preference.removeEventListener('change', applyPreference);
-      surface?.removeEventListener('webglcontextlost', graphicsLost);
+      surface?.removeEventListener('contextlost', graphicsLost);
       observer.disconnect();
       window.removeEventListener('scroll', placePortrait);
       window.removeEventListener('resize', placePortrait);
-      wave.current?.dispose();
+      wave.current?.stop();
+      wave.current = null;
     };
   }, []);
 
@@ -87,9 +88,8 @@ export default function Portrait({ src }: { src: string }) {
     try {
       if (!wave.current) {
         const { loadWave } = await import('../features/avatar/wave');
-        const controller = await loadWave(canvas.current!, new URL('./avatar/pranav.glb', document.baseURI).href);
+        const controller = await loadWave(canvas.current!);
         if (!mounted.current || reduced.current) {
-          controller.dispose();
           return;
         }
         wave.current = controller;
