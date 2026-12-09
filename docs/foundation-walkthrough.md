@@ -1,5 +1,7 @@
 # Walk through the website foundation
 
+For an inline walkthrough, open the PortfolioV2 folder in VS Code, install the recommended CodeTour extension, then run **CodeTour: Start Tour** from the Command Palette and select **Portfolio foundation**. Use Next and Previous to move between explanations beside the code.
+
 Open this guide beside your editor and run `npm run dev`. Follow one piece of content from the source file to the browser, then through the checks.
 
 ## Start with the page you can see
