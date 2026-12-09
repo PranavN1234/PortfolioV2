@@ -1,0 +1,41 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Home page",
+  "steps": [
+    {
+      "file": "src/pages/index.astro",
+      "line": 19,
+      "description": "### Compose Home\n\nThe Astro page renders the identity, navigation and introduction. Future section destinations are inactive. Follow the portrait call below to see the React boundary."
+    },
+    {
+      "file": "src/styles/home.css",
+      "line": 1,
+      "description": "### Match the selected frames\n\nThe colors and layout come from PRA-34. The phone media query stacks the introduction above the portrait. System fonts match the original preview sources; the pixel lettering is an exported Figma asset."
+    },
+    {
+      "file": "src/components/Portrait.tsx",
+      "line": 55,
+      "description": "### Activate the wave\n\nWave lazily loads the animation module and GLB. Reduced motion keeps the still. Model failure announces a greeting and retains the image."
+    },
+    {
+      "file": "src/features/avatar/wave.ts",
+      "line": 14,
+      "description": "### Play the existing export\n\nThree.js uses a transparent frame and the existing Greet clip. The tighter Home camera crop matches the selected still. The renderer stops at the end of the 2.5-second gesture."
+    },
+    {
+      "file": "src/components/Portrait.tsx",
+      "line": 42,
+      "description": "### Review scrolling\n\nWhen Home leaves view above the viewport, show a small corner still. This is the labelled proposal. Returning to Home removes it."
+    },
+    {
+      "file": "ci/site.mjs",
+      "line": 22,
+      "description": "### Verify the result\n\nThe built page is tested at both design sizes in static, reduced-motion, interactive and failed-model modes. Screenshots are saved under out/home/."
+    },
+    {
+      "file": "docs/home-walkthrough.md",
+      "line": 1,
+      "description": "### Review the open decisions\n\nRead the source frame links, typography choice, scroll proposal and avatar revision difference before accepting the visual result."
+    }
+  ]
+}

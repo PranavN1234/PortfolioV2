@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Identity/pi." clip-path="url(#clip0_0_96)">
+<path id="p" d="M-3.57628e-07 9.23077H6.15385V12.3077H9.23077V9.23077H18.4615V12.3077H21.5385V27.6923H18.4615V30.7692H6.15385V40H-3.57628e-07V9.23077ZM6.15385 15.3846V24.6154H15.3846V15.3846H6.15385Z" fill-rule="evenodd" clip-rule="evenodd" fill="#212621"/>
+<path id="i" d="M24.6154 -3.57628e-07H30.7692V6.15385H24.6154V-3.57628e-07ZM24.6154 9.23077H30.7692V30.7692H24.6154V9.23077Z" fill-rule="evenodd" clip-rule="evenodd" fill="#212621"/>
+<path id="Full stop" d="M33.8462 24.6154H40V30.7692H33.8462V24.6154Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AE2142"/>
+</g>
+<defs>
+<clipPath id="clip0_0_96">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

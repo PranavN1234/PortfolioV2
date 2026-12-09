@@ -1,0 +1,398 @@
+:root {
+  color-scheme: light;
+  --paper: #fff4db;
+  --ink: #212621;
+  --berry: #ae2142;
+  --mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 64px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, summary {
+  cursor: pointer;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 64px;
+  top: -80px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px;
+  z-index: 5;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.site-header {
+  height: 78px;
+  border-bottom: 1px solid #21262145;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.desktop-nav {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: -.18px;
+}
+
+.desktop-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  min-height: 520px;
+}
+
+h1 {
+  font-size: 84px;
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -3.12px;
+  margin: 0;
+}
+
+h1 span {
+  display: block;
+  margin-bottom: 17.45px;
+}
+
+h1 img {
+  display: block;
+  width: min(100%, 601.91px);
+  height: auto;
+  margin-left: 2px;
+}
+
+.introduction > p {
+  font-size: 21px;
+  line-height: 1.46;
+  letter-spacing: -.89px;
+  margin: 31px 0 35px;
+}
+
+.explore {
+  display: flex;
+  gap: 29px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.16px;
+}
+
+.primary {
+  height: 46px;
+  width: 145.3px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.primary span {
+  font-size: 20px;
+}
+
+.engineering {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-color: var(--berry);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.portrait-studio {
+  width: 100%;
+  min-width: 0;
+}
+
+.portrait-stage {
+  position: relative;
+  height: 425px;
+  background: url('../assets/home/grid-desktop.svg') center / 110% 100% no-repeat;
+}
+
+.portrait-image, .portrait-canvas {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 4 / 5;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+}
+
+.portrait-canvas {
+  display: block;
+}
+
+.portrait-canvas[hidden] {
+  display: none;
+}
+
+.transport {
+  margin: 0 auto;
+  width: 95%;
+  height: 51px;
+  border-top: 1px solid #21262166;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font: 12px/1.3 var(--mono);
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 64px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+.wave img {
+  width: 11px;
+  height: 11px;
+}
+
+.timeline {
+  flex: 1;
+  height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 5px;
+}
+
+.timeline i {
+  height: 8px;
+  width: 1px;
+  background: #2126217d;
+}
+
+.timeline i:nth-child(5n) {
+  height: 14px;
+  background: var(--ink);
+}
+
+.playhead {
+  position: absolute;
+  left: var(--progress);
+  width: 9px;
+  height: 22px;
+  border-radius: 1px;
+  background: var(--berry);
+  transform: translateX(-50%);
+}
+
+.frame-count {
+  white-space: nowrap;
+  width: 47px;
+  text-align: right;
+  letter-spacing: -.48px;
+}
+
+.frame-count span {
+  color: #5f5949;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.corner-portrait {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 100px;
+  height: 125px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.preview-note {
+  border-top: 1px solid #21262145;
+  padding: 24px 0;
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5f5949;
+}
+
+.scroll-review {
+  padding: 48px 0;
+  min-height: 100vh;
+  border-top: 1px solid #21262145;
+}
+
+.scroll-review a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 0 24.56px;
+  }
+
+  .site-header {
+    height: 59px;
+  }
+
+  .identity img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+    font-size: 15px;
+  }
+
+  .mobile-menu summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu nav {
+    position: absolute;
+    right: 24px;
+    top: 58px;
+    z-index: 4;
+    background: var(--paper);
+    border: 1px solid #21262145;
+    padding: 12px 24px;
+    box-shadow: 0 8px 20px #21262115;
+  }
+
+  .mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .home {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+    min-height: 0;
+    padding: 27.4px 0 4px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 12vw, 46.8px);
+    letter-spacing: -1.73px;
+  }
+
+  h1 span {
+    margin-bottom: 8.6px;
+  }
+
+  h1 img {
+    width: min(100%, 304.19px);
+    margin-left: 1px;
+  }
+
+  .introduction > p {
+    font-size: 15.6px;
+    line-height: 1.46;
+    letter-spacing: -.33px;
+    margin: 18px 0 13px;
+  }
+
+  .explore {
+    gap: 18px;
+    font-size: 15px;
+    letter-spacing: -.1px;
+  }
+
+  .primary {
+    height: 44px;
+    width: 129.23px;
+  }
+
+  .portrait-stage {
+    height: 241.8px;
+    background-image: url('../assets/home/grid-phone.svg');
+  }
+
+  .transport {
+    height: 46px;
+    gap: 12px;
+    width: 100%;
+  }
+
+}

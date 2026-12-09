@@ -1,20 +1,37 @@
 ---
 import Portrait from '../components/Portrait';
+import rest from '../assets/home/rest.png';
+import name from '../assets/home/pranav.svg';
+import logo from '../assets/home/pi.svg';
+import '../styles/home.css';
+const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact'];
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Pranav Iyer. I build software and bake on weekends." />
     <title>Pranav Iyer</title>
   </head>
   <body>
+    <a class="skip-link" href="#home">Skip to content</a>
+    <header class="site-header">
+      <a class="identity" href="#home" aria-label="Pranav Iyer home"><img src={logo.src} width="40" height="40" alt="" /></a>
+      <nav class="desktop-nav" aria-label="Portfolio">{sections.map(section => <a aria-disabled="true">{section}</a>)}</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Portfolio">{sections.map(section => <a aria-disabled="true">{section}</a>)}</nav></details>
+    </header>
     <main>
-      <h1>Pranav Iyer</h1>
-      <p>I build software and bake on weekends.</p>
-      <p><a href="https://github.com/PranavN1234">My projects on GitHub</a></p>
-      <Portrait src="./avatar/rest.webp" />
+      <section id="home" class="home" aria-label="Introduction">
+        <div class="introduction">
+          <h1><span>Hey, I’m</span><img src={name.src} width="602" height="116" alt="Pranav." /></h1>
+          <p>I build software and bake on weekends.</p>
+          <div class="explore"><a class="primary" aria-disabled="true">My journey <span aria-hidden="true">↓</span></a><a class="engineering" aria-disabled="true">Engineering</a></div>
+        </div>
+        <Portrait src={rest.src} client:load />
+      </section>
+      <aside class="preview-note">Scroll proposal for review · When Home leaves view, the portrait switches to a corner still. Reduced motion keeps the still throughout.</aside>
+      <section class="scroll-review" tabindex="-1"><h2>Scroll preview</h2><p>The corner portrait and scroll threshold are proposals for review. Section destinations will be connected in later changes.</p><a href="#home">Back to Home</a></section>
     </main>
   </body>
 </html>
