@@ -1,0 +1,76 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Portfolio foundation",
+  "steps": [
+    {
+      "file": "src/pages/index.astro",
+      "line": 14,
+      "description": "### The page you see\n\nAstro maps this file to `/`. These heading, introduction and link elements become HTML. Try editing the introduction while `npm run dev` is running and watch the browser update."
+    },
+    {
+      "file": "src/pages/index.astro",
+      "line": 17,
+      "description": "### Pass the portrait to React\n\nThis calls the imported Portrait component. The `src` prop points to the existing WebP. Astro copies `public/` into the build, so `public/avatar/rest.webp` becomes available at `avatar/rest.webp`."
+    },
+    {
+      "file": "src/components/Portrait.tsx",
+      "line": 1,
+      "description": "### A typed React component\n\nThe component accepts one prop, `src`, whose TypeScript type is string. Its result is an image with alt text and reserved dimensions. Astro renders it at build time. The page has no client hydration directive."
+    },
+    {
+      "file": "astro.config.mjs",
+      "line": 5,
+      "description": "### Enable React in Astro\n\nThe React integration allows the Astro page to import and render a TSX component. This is the connection between the two files you just read."
+    },
+    {
+      "file": "tsconfig.json",
+      "line": 2,
+      "description": "### Check the inputs\n\nThe strict preset enables TypeScript checks. Passing `src={123}` to Portrait would fail `npm run check`. The JSX settings below select React markup support."
+    },
+    {
+      "file": "package.json",
+      "line": 7,
+      "description": "### Run and build the page\n\nUse dev while editing, check to validate types, build to generate dist/, and preview to serve that generated build. After building, inspect dist/index.html and find the introduction and image tag."
+    },
+    {
+      "file": ".nvmrc",
+      "line": 1,
+      "description": "### Use the same runtime\n\nThis pins Node for local development and CI. Run `nvm use` in this folder. The root package-lock.json pins the installed site packages; npm ci installs from that lockfile."
+    },
+    {
+      "file": "ci/check.sh",
+      "line": 12,
+      "description": "### Run the complete checks\n\nThese lines install site dependencies, check types, build and launch the site test. The earlier lines preserve the existing Python and avatar checks. Run this script from the repository root for the complete verification."
+    },
+    {
+      "file": "ci/site.mjs",
+      "line": 8,
+      "description": "### Inspect the artifact\n\nAstro copies public files verbatim. This inventory check rejects unexpected files in dist/ and requires the expected page, hosting rules and portrait assets."
+    },
+    {
+      "file": "ci/site.mjs",
+      "line": 22,
+      "description": "### Test what visitors receive\n\nChrome opens the built page at 390 and 1440 pixels with JavaScript disabled. GLB requests are blocked. The assertions check the heading, decoded image, width and keyboard navigation. A valid string can still be a broken image URL; the naturalWidth assertion catches that."
+    },
+    {
+      "file": ".github/workflows/portfolio.yml",
+      "line": 17,
+      "description": "### Start CI on a PR\n\nThis calls the reusable verification workflow with portfolio-site enabled. The separate main-branch job below packages the existing avatar bundle."
+    },
+    {
+      "file": ".github/workflows/verify.yml",
+      "line": 28,
+      "description": "### Save a verified preview\n\nCI runs the same shell script and uploads dist/ after it passes. The artifact name includes the tested commit SHA. On a PR this is the test merge commit."
+    },
+    {
+      "file": "public/_headers",
+      "line": 1,
+      "description": "### Serve the build safely\n\nThese Cloudflare Pages rules revalidate stable HTML and portrait URLs and allow long caching for hashed Astro assets. The local preview server does not apply this host-specific file."
+    },
+    {
+      "file": "docs/decisions/site-runtime.md",
+      "line": 5,
+      "description": "### The future chat boundary\n\nA later React chat UI will call an on-demand Astro TypeScript endpoint. Only that server endpoint will read the provider credential. The Markdown walkthrough in docs/foundation-walkthrough.md follows the same code path for reference."
+    }
+  ]
+}

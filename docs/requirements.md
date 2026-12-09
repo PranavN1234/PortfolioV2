@@ -7,4 +7,4 @@
 - Keep the hat and hands in frame on desktop and mobile. Reduced motion loads the matching transparent still without requesting the GLB.
 - Keep source scenes, reference photos, private documents, local paths and review recordings outside the published package.
 
-Only the asset and playback contract is implemented here. Website layouts, content approval, live chat and release remain separate decisions. New behavior begins in a scoped issue and becomes accepted through owner review.
+The foundation page presents the introduction, a keyboard-accessible link to Pranav’s GitHub projects and the existing still portrait. It works at 390 and 1440 px with JavaScript disabled and without downloading the 3D model. Website layouts, content approval, live chat and release remain separate decisions. New behavior begins in a scoped issue and becomes accepted through owner review.
