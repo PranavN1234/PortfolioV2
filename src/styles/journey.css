@@ -3,7 +3,7 @@
   --education: #0039a6;
   --rule: #c6bcaa;
   container-type: inline-size;
-  min-height: calc(100svh - 78px);
+  min-height: 100svh;
   padding: 36px 0 48px;
 }
 #journey h2 {
@@ -304,8 +304,4 @@
       transform: scale(1);
     }
   }
-}
-
-@media (max-width: 800px) {
-  #journey { min-height: calc(100svh - 59px); }
 }

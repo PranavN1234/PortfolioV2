@@ -14,7 +14,7 @@
     },
     {
       "file": "src/components/Portrait.tsx",
-      "line": 102,
+      "line": 90,
       "description": "### Activate the wave\n\nMouse hover or the Wave button lazily loads the wave player and matching frame sheet. Reduced motion keeps the still. A failed wave download announces a greeting and retains the image."
     },
     {
@@ -24,8 +24,8 @@
     },
     {
       "file": "src/components/Portrait.tsx",
-      "line": 46,
-      "description": "### Follow the departure\n\nJourney navigation starts the backpack pickup. If a wave is playing, the portrait carries its hand into the matching Blender take. The map appears after the avatar clears."
+      "line": 35,
+      "description": "### Review scrolling\n\nFollow placePortrait as it scales and moves the same character into the bottom right. The playhead holds its frame until the portrait returns to the Home line. Reduced motion switches the still directly when Home leaves view."
     },
     {
       "file": "ci/site.mjs",
@@ -35,7 +35,7 @@
     {
       "file": "docs/home-walkthrough.md",
       "line": 1,
-      "description": "### Review the open decisions\n\nRead the source frame links, typography choice, section navigation and matching wave source before accepting the visual result."
+      "description": "### Review the open decisions\n\nRead the source frame links, typography choice, scroll proposal and matching wave source before accepting the visual result."
     }
   ]
 }

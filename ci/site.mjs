@@ -48,7 +48,6 @@ try {
           assert.ok(box.y + box.height < (width === 390 ? 605 : 598), `${name} must be visible before scrolling`);
         }
         assert.ok(requests.every(url => !/(wave|equip)\.[^/]+\.webp$|\.glb$/.test(url)), 'Wave assets downloaded before activation');
-        assert.equal(await page.locator('#journey').isVisible(), false, 'Home must be a separate view');
         if (mode === 'static') {
           await page.keyboard.press('Tab');
           await page.keyboard.press('Enter');
@@ -62,6 +61,14 @@ try {
           if (mode === 'interactive') {
             await portrait.hover();
             await page.locator('.portrait-canvas:not([hidden])').waitFor({ timeout: 8000 });
+            await page.evaluate(() => scrollTo(0, 145));
+            await page.waitForFunction(() => Number(document.querySelector('.transport').style.opacity) < 1);
+            const held = await page.locator('.frame-count').textContent();
+            await page.waitForTimeout(375); // Three timeline positions elapse during the wave.
+            assert.equal(await page.locator('.frame-count').textContent(), held);
+            await page.evaluate(() => scrollTo(0, 0));
+            await page.waitForFunction(previous =>
+              parseInt(document.querySelector('.frame-count').textContent) > parseInt(previous), held);
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
             await page.mouse.move(0, 0);
           }
@@ -73,6 +80,20 @@ try {
             await page.screenshot({ path: `out/home/${width}-wave.png` });
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
             assert.equal(await page.locator('.portrait-canvas').getAttribute('hidden'), '');
+            await page.keyboard.press('Space');
+            const counter = page.locator('.frame-count');
+            const playhead = page.locator('.playhead');
+            await page.waitForFunction(() => parseInt(document.querySelector('.frame-count').textContent) >= 3);
+            await page.evaluate(() => scrollTo(0, 145));
+            await page.waitForFunction(() => Number(document.querySelector('.transport').style.opacity) < 1);
+            const frozenFrame = await counter.textContent();
+            const frozenLeft = await playhead.evaluate(head => getComputedStyle(head).left);
+            await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
+            assert.equal(await counter.textContent(), frozenFrame, 'Counter moved with the portrait off the line');
+            assert.equal(await playhead.evaluate(head => getComputedStyle(head).left), frozenLeft,
+              'Playhead moved with the portrait off the line');
+            await page.evaluate(() => scrollTo(0, 0));
+            await page.waitForFunction(() => document.querySelector('.frame-count').textContent.startsWith('01'));
           } else if (mode === 'reduced') {
             await page.getByRole('status').filter({ hasText: 'Reduced motion' }).waitFor();
             assert.ok(requests.every(url => !/(wave|equip)\.[^/]+\.webp$|\.glb$/.test(url)));
@@ -85,44 +106,29 @@ try {
             await page.locator('.mobile-menu').locator('a').filter({ hasText: 'Engineering' }).waitFor();
             await page.getByText('Menu', { exact: true }).click();
           }
-        }
-
-        await page.mouse.wheel(0, 1500);
-        await page.keyboard.press('End');
-        await page.waitForTimeout(350); // Let the browser finish its native scroll before navigating.
-        assert.equal(await page.locator('#journey').isVisible(), false, 'Scrolling into Journey');
-        await page.evaluate(() => scrollTo(0, 0));
-        if (mode === 'interactive') {
-          // One viewport leaves during a raised greeting, the other from rest.
-          if (width === 390) {
-            await page.getByRole('button', { name: 'Wave hello' }).click();
-            await page.waitForFunction(() => parseInt(document.querySelector('.frame-count').textContent) >= 7);
+          await page.evaluate(() => scrollTo(0, 0));
+          const rest = await portrait.boundingBox();
+          await page.evaluate(() => scrollTo(0, 145));
+          if (mode === 'reduced') {
+            assert.equal((await portrait.boundingBox()).width, rest.width);
+          } else {
+            await page.waitForFunction(start => {
+              const width = document.querySelector('.portrait-image').getBoundingClientRect().width;
+              return width < start && width > 100;
+            }, rest.width);
           }
-          await page.evaluate(() => {
-            const panels = document.querySelectorAll('main > section');
-            window.sawOverlap = false;
-            function sample() {
-              if ([...panels].every(panel => panel.getClientRects().length)) window.sawOverlap = true;
-              if (document.documentElement.dataset.view === 'home') requestAnimationFrame(sample);
-            }
-            sample();
-          });
+          if (mode === 'interactive') {
+            await page.locator('.equip-canvas:visible').waitFor();
+            assert.ok(await page.locator('.equip-canvas').evaluate(canvas => canvas.width === 320 && canvas.height === 400));
+            await page.screenshot({ path: `out/home/${width}-journey-transition.png` });
+          }
+          await page.evaluate(() => scrollTo(0, 0));
         }
 
         const journeyLink = page.getByRole('link', { name: 'My journey' });
         await journeyLink.click();
-        if (mode === 'interactive') {
-          await page.locator('.equip-canvas:visible').waitFor();
-          await page.waitForTimeout(460);
-          assert.ok(await page.locator('.equip-canvas').evaluate(canvas => canvas.width === 320 && canvas.height === 400));
-          assert.equal(await page.locator('#journey').isVisible(), false);
-          await page.screenshot({ path: `out/home/${width}-journey-transition.png` });
-        }
         await page.waitForURL('**/#journey');
         const map = page.getByRole('radiogroup', { name: 'Journey stations' });
-        await map.waitFor();
-        assert.equal(await page.locator('#home').isVisible(), false);
-        if (mode === 'interactive') assert.equal(await page.evaluate(() => window.sawOverlap), false);
         const mapY = (await map.boundingBox()).y;
         await page.getByRole('heading', { name: 'NYU Tandon', exact: true }).waitFor();
         if (mode !== 'static') await page.locator('.portrait-character').waitFor({ state: 'hidden' });
@@ -138,7 +144,7 @@ try {
             return image.naturalWidth > 0;
           }));
           assert.ok((await selectedCard.locator('.station-date').textContent()).length > 0);
-          assert.ok(Math.abs((await map.boundingBox()).y - mapY) < 1, `Map shifted on ${id}: initial ${mapY}, now ${(await map.boundingBox()).y}, scroll ${await page.evaluate(() => scrollY)}`);
+          assert.ok(Math.abs((await map.boundingBox()).y - mapY) < 1, 'Map shifted on station change');
         }
         assert.equal(await map.locator('.station-label small').first().isVisible(), width > 640);
         await map.locator('input[value="nyu"]').focus();
@@ -156,26 +162,7 @@ try {
         }
         await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
         await page.waitForURL('**/#home');
-        await portrait.waitFor();
-        assert.equal(await map.isVisible(), false);
-        await page.goBack();
-        await map.waitFor();
-        await page.goForward();
-        await portrait.waitFor();
-        await page.goto(origin + '/#journey');
-        await map.waitFor();
-        assert.equal(await portrait.isVisible(), false);
-        if (mode === 'interactive') {
-          await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
-          await portrait.waitFor();
-          if (width === 390) await page.locator('.mobile-menu summary').click();
-          const nav = page.getByRole('navigation', { name: 'Portfolio' });
-          await nav.getByRole('link', { name: 'Journey', exact: true }).click();
-          await page.goBack();
-          await portrait.waitFor();
-          await page.waitForTimeout(1100);
-          assert.equal(await map.isVisible(), false, 'History must cancel a pending departure');
-        }
+        assert.ok(await portrait.isVisible());
         assert.deepEqual(failures, []);
         await page.close();
         console.log(`Home ${width}px ${mode} passed`);

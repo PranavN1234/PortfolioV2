@@ -16,11 +16,11 @@ The inspected `vanilla-home.html` preview uses the system sans-serif stack, Helv
 
 [Portrait.tsx](../src/components/Portrait.tsx) hydrates as a React component. Its first render contains a still image. Hovering over the portrait with a mouse or activating Wave loads [wave.ts](../src/features/avatar/wave.ts) and a sheet of 60 transparent Blender frames on demand. The canvas draws one frame at a time at 24 fps. Repeated activation restarts the clip. Loading and graphics failures retain the still and announce a greeting. Reduced motion keeps the still and avoids downloading the wave.
 
-The timeline shows 20 progress positions across the existing 2.5-second clip. Each timeline position covers three frames. The greeting comes from the same stylized portrait study as the selected still.
+The timeline shows 20 progress positions across the existing 2.5-second clip. Each timeline position covers three frames. The greeting comes from the same stylized portrait study as the selected still. Both travel in the same frame as the portrait shrinks.
 
-## Switch views
+## Review scroll behavior
 
-My journey and the header navigation select the Journey view. The page shows one section at a time, including when opened directly at `#journey` with scripting disabled. On departure, Home fades its copy while the B05 portrait shoulders its bag and waves. Two Blender takes begin with the greeting hand at rest or raised. A greeting in progress moves to the matching pose before the pickup begins. The map appears after the portrait clears. The identity link returns to Home with a shorter fade. Reduced motion switches views immediately. Browser history restores the selected section.
+Follow My journey or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. The portrait clears before Journey settles. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
 
 ## Read the checks
 
