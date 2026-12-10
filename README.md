@@ -6,7 +6,7 @@ Pranav Iyer’s personal portfolio. The [avatar guide](assets/avatar/README.md) 
 
 Use Node 24.22.1 (`nvm install` and `nvm use` from this directory). Run `npm ci` and `npm run dev`, then open the local address Astro prints. `npm run check` checks Astro and TypeScript sources. `npm run build` writes the static site to `dist/`. `npm run preview` serves that build locally. See the [engineering guide](docs/engineering.md) for artifact review and rollback.
 
-Read the [Home walkthrough](docs/home-walkthrough.md), or select **Home page** in CodeTour to follow the implementation in VS Code.
+Read the [Home walkthrough](docs/home-walkthrough.md), or select **Home page** in CodeTour to follow the implementation in VS Code. Select **Journey** to trace the backpack transition and subway map. [Journey tour](.tours/journey.tour)
 
 ## Contributing
 
