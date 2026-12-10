@@ -2,8 +2,8 @@
   "version": 1,
   "model": {
     "path": "public/avatar/pranav.glb",
-    "bytes": 1980156,
-    "sha256": "63b95a4d076f2a1e57be4780eaafd4cef1410ae4ee357afc7fe2771985f5982a"
+    "bytes": 2385676,
+    "sha256": "230bf3d9b29fcd10ce2758ea6291ae70eadaed77f936fdb6272868f52a784fbd"
   },
   "fallback": {
     "path": "public/avatar/rest.webp",

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Journey",
+  "steps": [
+    {
+      "title": "Start at Home",
+      "file": "src/pages/index.astro",
+      "line": 34,
+      "description": "Home and Journey are consecutive sections in one document. Scroll down slowly, then try My journey. Both paths move the same portrait. The header and the Home button link to the same fragment."
+    },
+    {
+      "title": "Give each section a screen",
+      "file": "src/styles/home.css",
+      "line": 96,
+      "description": "Home reserves the viewport height minus the sticky header, with a desktop minimum for the hero. Journey uses the same viewport calculation in journey.css. A minimum height leaves room for a tall card to extend the page on a short phone."
+    },
+    {
+      "title": "Follow a navigation click",
+      "file": "src/features/journey/navigation.ts",
+      "line": 47,
+      "description": "My journey scrolls to the section over 1,050 ms. Wheel, touch and keyboard input cancel the automatic scroll so you can take over. With reduced motion, the browser follows the fragment directly."
+    },
+    {
+      "title": "Follow the portrait during a scroll",
+      "file": "src/components/Portrait.tsx",
+      "line": 47,
+      "description": "Progress starts at 0 on Home and reaches 1 when Journey meets the sticky header. The scroll position selects the backpack frame and moves the portrait toward the final image below the board. Scroll up halfway and both movements reverse."
+    },
+    {
+      "title": "Inspect one backpack frame",
+      "file": "src/features/avatar/journey.ts",
+      "line": 16,
+      "description": "The browser draws one cell from a 13-column, two-row WebP sheet rendered from Blender. Halfway through the scroll, it selects frame 15 in the second row, third column. The last frame is 25. Reduced motion skips the sheet download."
+    },
+    {
+      "title": "Find the avatar at the bottom",
+      "file": "src/components/Journey.astro",
+      "line": 41,
+      "description": "This image is the last frame of the pickup. When Journey reaches the header, Portrait.tsx hides the travelling figure and reveals this image. Its position in the layout keeps it beneath the board when a phone card needs more room."
+    },
+    {
+      "title": "Trace one subway stop",
+      "file": "src/features/journey/stations.ts",
+      "line": 37,
+      "description": "NYU IT has a route, card copy, logo, map point and transfer destination. Its point [324, 104] uses the 600 × 320 coordinates defined in JourneyTracks.astro. Edit this station record to change its role, dates or description."
+    },
+    {
+      "title": "Select a station",
+      "file": "src/components/Journey.astro",
+      "line": 18,
+      "description": "Each station gets a native radio and each card gets a matching ID. Tandon starts checked. Tab to the selected station and press an arrow key. The browser moves the selection and journey.css reveals the corresponding card. The NYU transfer button clicks and focuses the destination radio."
+    },
+    {
+      "title": "Read the map on a phone",
+      "file": "src/styles/journey.css",
+      "line": 274,
+      "description": "Desktop places the card beside the map. When the Journey container is 640 px wide or narrower, the map moves above the card and the labels drop their years. The card still shows the full dates."
+    },
+    {
+      "title": "Verify the handoff",
+      "file": "ci/site.mjs",
+      "line": 166,
+      "description": "This check scrolls to the bottom, decodes the equipped image and measures it against the board and viewport. The same suite checks the opening separation, keyboard selection, transfers, reduced motion and asset failure at phone and desktop widths."
+    }
+  ]
+}

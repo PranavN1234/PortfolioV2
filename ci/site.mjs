@@ -34,19 +34,22 @@ try {
         });
         page.on('request', request => requests.push(request.url()));
         if (mode !== 'interactive') await page.route('**/wave.*.webp', route => route.abort());
+        if (mode === 'failed-wave') await page.route('**/equip.*.webp', route => route.abort());
         assert.equal((await page.goto(origin)).status(), 200);
         await page.getByRole('heading', { level: 1, name: 'Hey, I’m Pranav.' }).waitFor();
         const portrait = page.getByRole('img', { name: 'Portrait of Pranav Iyer' });
         assert.ok(await portrait.evaluate(image => image.complete && image.naturalWidth > 0), 'Still portrait failed to load');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        assert.ok(await page.locator('#journey').evaluate(section =>
+          section.getBoundingClientRect().top >= innerHeight - 1), 'Journey peeks into the initial Home screen');
         for (const name of ['My journey', 'Engineering']) {
           const link = page.locator('.explore a').filter({ hasText: name });
-          assert.equal(await link.getAttribute('aria-disabled'), 'true');
-          assert.equal(await link.getAttribute('href'), null);
+          assert.equal(await link.getAttribute('aria-disabled'), name === 'Engineering' ? 'true' : null);
+          assert.equal(await link.getAttribute('href'), name === 'Engineering' ? null : '#journey');
           const box = await link.boundingBox();
           assert.ok(box.y + box.height < (width === 390 ? 605 : 598), `${name} must be visible before scrolling`);
         }
-        assert.ok(requests.every(url => !url.endsWith('.webp') && !url.endsWith('.glb')), 'Wave assets downloaded before activation');
+        assert.ok(requests.every(url => !/(wave|equip)\.[^/]+\.webp$|\.glb$/.test(url)), 'Wave assets downloaded before activation');
         if (mode === 'static') {
           await page.keyboard.press('Tab');
           await page.keyboard.press('Enter');
@@ -59,7 +62,7 @@ try {
           if (mode === 'interactive') await page.screenshot({ path: `out/home/${width}-rest.png` });
           if (mode === 'interactive') {
             await portrait.hover();
-            await page.locator('canvas:not([hidden])').waitFor({ timeout: 8000 });
+            await page.locator('.portrait-canvas:not([hidden])').waitFor({ timeout: 8000 });
             await page.evaluate(() => scrollTo(0, 145));
             await page.waitForFunction(() => Number(document.querySelector('.transport').style.opacity) < 1);
             const held = await page.locator('.frame-count').textContent();
@@ -74,11 +77,11 @@ try {
           await wave.focus();
           await page.keyboard.press('Enter');
           if (mode === 'interactive') {
-            await page.locator('canvas:not([hidden])').waitFor();
+            await page.locator('.portrait-canvas:not([hidden])').waitFor();
             await page.waitForTimeout(650);
             await page.screenshot({ path: `out/home/${width}-wave.png` });
             await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
-            assert.equal(await page.locator('canvas').getAttribute('hidden'), '');
+            assert.equal(await page.locator('.portrait-canvas').getAttribute('hidden'), '');
             await page.keyboard.press('Space');
             const counter = page.locator('.frame-count');
             const playhead = page.locator('.playhead');
@@ -95,7 +98,7 @@ try {
             await page.waitForFunction(() => document.querySelector('.frame-count').textContent.startsWith('01'));
           } else if (mode === 'reduced') {
             await page.getByRole('status').filter({ hasText: 'Reduced motion' }).waitFor();
-            assert.ok(requests.every(url => !url.endsWith('.webp') && !url.endsWith('.glb')));
+            assert.ok(requests.every(url => !/(wave|equip)\.[^/]+\.webp$|\.glb$/.test(url)));
           } else {
             await page.getByRole('status').filter({ hasText: 'unavailable' }).waitFor();
             assert.ok(await portrait.isVisible());
@@ -116,48 +119,61 @@ try {
               return width < start && width > 100;
             }, rest.width);
           }
-          await page.locator('.scroll-review').scrollIntoViewIfNeeded();
-          await page.waitForFunction(() => {
-            const box = document.querySelector('.portrait-image').getBoundingClientRect();
-            return Math.abs(box.right - (innerWidth - 20)) < 1 &&
-              Math.abs(box.bottom - (innerHeight - 20)) < 1 && Math.abs(box.width - 100) < 1;
-          });
-          assert.equal(await page.locator('.transport').evaluate(group => group.inert), true);
-          if (mode === 'interactive' || mode === 'reduced') await page.screenshot({ path: `out/home/${width}-${mode}-scroll.png` });
           if (mode === 'interactive') {
-            // Sample the first visible animation frame against the miniature's resting portrait.
-            const comparison = portrait.evaluate(image => new Promise(resolve => {
-              const animated = document.querySelector('.portrait-canvas');
-              const sample = document.createElement('canvas');
-              sample.width = 80;
-              sample.height = 100;
-              const ctx = sample.getContext('2d', { willReadFrequently: true });
-              function pixels(source) {
-                ctx.fillStyle = '#fff4db';
-                ctx.fillRect(0, 0, 80, 100);
-                ctx.drawImage(source, 0, 0, 80, 100);
-                return ctx.getImageData(0, 0, 80, 100).data;
-              }
-              const rest = pixels(image);
-              const observer = new MutationObserver(() => {
-                if (animated.hidden) return;
-                observer.disconnect();
-                const wave = pixels(animated);
-                resolve(wave.reduce((sum, value, i) => sum + Math.abs(value - rest[i]), 0) / rest.length);
-              });
-              observer.observe(animated, { attributes: true, attributeFilter: ['hidden'] });
-            }));
-            await portrait.hover();
-            await page.locator('canvas:not([hidden])').waitFor();
-            const difference = await comparison;
-            console.log(`Miniature at ${width}px: mean rest-to-wave channel difference ${difference.toFixed(2)} / 255`);
-            assert.ok(difference < 5, `Rest-to-wave pixel difference: ${difference}`);
-            await page.getByRole('status').filter({ hasText: 'wave has finished' }).waitFor();
+            await page.locator('.equip-canvas:visible').waitFor();
+            assert.ok(await page.locator('.equip-canvas').evaluate(canvas => canvas.width === 320 && canvas.height === 400));
+            await page.screenshot({ path: `out/home/${width}-journey-transition.png` });
           }
-          await page.getByRole('link', { name: 'Back to Home' }).first().click();
-          await page.waitForFunction(start =>
-            Math.abs(document.querySelector('.portrait-image').getBoundingClientRect().width - start) < 1, rest.width);
+          await page.evaluate(() => scrollTo(0, 0));
         }
+
+        const journeyLink = page.getByRole('link', { name: 'My journey' });
+        await journeyLink.click();
+        await page.waitForURL('**/#journey');
+        const map = page.getByRole('radiogroup', { name: 'Journey stations' });
+        const mapY = (await map.boundingBox()).y;
+        await page.getByRole('heading', { name: 'NYU Tandon', exact: true }).waitFor();
+        if (mode !== 'static') await page.locator('.portrait-image').waitFor({ state: 'hidden' });
+        if (mode === 'interactive') await page.screenshot({ path: `out/home/${width}-journey.png` });
+        const selectedCard = page.locator('.station-card:visible');
+        for (const id of ['bank', 'it', 'amazon', 'vit', 'nyu']) {
+          const radio = map.locator(`input[value="${id}"]`);
+          await radio.check();
+          assert.equal(await selectedCard.getAttribute('id'), 'card-' + id);
+          assert.equal(await selectedCard.count(), 1);
+          assert.ok(await selectedCard.locator('img').evaluate(async image => {
+            await image.decode();
+            return image.naturalWidth > 0;
+          }));
+          assert.ok((await selectedCard.locator('.station-date').textContent()).length > 0);
+          assert.ok(Math.abs((await map.boundingBox()).y - mapY) < 1, 'Map shifted on station change');
+        }
+        assert.equal(await map.locator('.station-label small').first().isVisible(), width > 640);
+        await map.locator('input[value="nyu"]').focus();
+        await page.keyboard.press('ArrowLeft');
+        assert.equal(await selectedCard.getAttribute('id'), 'card-vit');
+        if (mode !== 'static') {
+          await map.locator('input[value="it"]').check();
+          await selectedCard.getByRole('button', { name: /My studies/ }).click();
+          assert.equal(await selectedCard.getAttribute('id'), 'card-nyu');
+          await selectedCard.getByRole('button', { name: /My work/ }).click();
+          assert.equal(await selectedCard.getAttribute('id'), 'card-it');
+        }
+        if (mode === 'reduced' || mode === 'static') {
+          assert.ok(requests.every(url => !/equip\.[^/]+\.webp$/.test(url)));
+        }
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        const backpack = page.locator('.journey-portrait');
+        await backpack.waitFor();
+        assert.ok(await backpack.evaluate(async image => {
+          await image.decode();
+          const rect = image.getBoundingClientRect();
+          return image.naturalWidth > 0 && rect.top >= document.querySelector('.journey-board').getBoundingClientRect().bottom - 1 &&
+            rect.bottom <= innerHeight + 1;
+        }), 'The equipped portrait should be visible below the board at the bottom');
+        await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
+        await page.waitForURL('**/#home');
+        await portrait.waitFor();
         assert.deepEqual(failures, []);
         await page.close();
         console.log(`Home ${width}px ${mode} passed`);

@@ -1,0 +1,55 @@
+---
+import hold from '../assets/journey/hold.webp';
+import JourneyTracks from './JourneyTracks.astro';
+import { routes, stations } from '../features/journey/stations';
+import '../styles/journey.css';
+---
+<section id="journey" aria-labelledby="journey-heading" tabindex="-1">
+  <h2 id="journey-heading">My journey</h2>
+  <div class="journey-board">
+    <div class="journey-plan">
+      <div class="route-key">
+        {Object.entries(routes).map(([code, name]) => <span><b class={'route-' + code} aria-hidden="true">{code}</b>{name}</span>)}
+      </div>
+      <div class="station-map" role="radiogroup" aria-label="Journey stations">
+        <JourneyTracks />
+        {stations.map(s => (
+          <label class="station" data-id={s.id} style={{left: 100 * s.point[0] / 600 + '%', top: 100 * s.point[1] / 320 + '%'}}>
+            <input type="radio" name="journey-station" value={s.id} checked={s.id === 'nyu'} aria-controls={'card-' + s.id} />
+            <span class="station-dot" aria-hidden="true"></span>
+            <span class="station-label">{s.label}<small>{s.years}</small></span>
+          </label>
+        ))}
+      </div>
+    </div>
+    <div class="station-details" aria-live="polite">
+      {stations.map(s => (
+        <article id={'card-' + s.id} class="station-card" aria-label={s.name}>
+          <div class="station-copy">
+            <div class="card-head">
+              <span class="card-route"><b class={'route-' + s.route} aria-hidden="true">{s.route}</b>{routes[s.route]}</span>
+              <img src={s.logo.src} alt="" width="68" height="68" />
+            </div>
+            <h3>{s.name}</h3><p>{s.role}</p>
+            <p class="station-date">{s.dates}</p><p class="station-story">{s.story}</p>
+          </div>
+          {s.transfer && <button class="station-transfer" type="button" data-transfer={s.transfer.id} hidden>{s.transfer.label}<span aria-hidden="true">{s.transfer.arrow}</span></button>}
+        </article>
+      ))}
+    </div>
+  </div>
+  <img class="journey-portrait" src={hold.src} width="320" height="400" alt="" decoding="async" />
+</section>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-transfer]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const target = document.querySelector<HTMLInputElement>(`input[name="journey-station"][value="${button.dataset.transfer}"]`);
+      target?.click();
+      target?.focus({ preventScroll: true });
+    });
+  }
+  document.querySelector('.station-map')?.addEventListener('change', () => {
+    document.querySelector('#journey')?.setAttribute('data-interacted', '');
+  });
+</script>

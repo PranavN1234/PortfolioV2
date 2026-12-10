@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import playIcon from '../assets/home/play.svg';
+import { journeyGesture } from '../features/avatar/journey';
 import type { loadWave } from '../features/avatar/wave';
 
 type Wave = Awaited<ReturnType<typeof loadWave>>;
@@ -9,6 +10,7 @@ export default function Portrait({ src }: { src: string }) {
   const character = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const equipCanvas = useRef<HTMLCanvasElement>(null);
   const wave = useRef<Wave | null>(null);
   const mounted = useRef(false);
   const busy = useRef(false);
@@ -29,26 +31,41 @@ export default function Portrait({ src }: { src: string }) {
     mounted.current = true;
     setReady(true);
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const home = document.getElementById('home')!;
     const backdrop = stage.current!;
     const figure = character.current!;
+    const header = document.querySelector<HTMLElement>('.site-header')!;
+    const destination = document.getElementById('journey')!;
+    const hold = destination.querySelector<HTMLImageElement>('.journey-portrait')!;
+    const gesture = journeyGesture(equipCanvas.current!);
+    const links = document.querySelectorAll('a[href="#journey"]');
+    const prepare = () => { if (!reduced.current) void gesture.prepare(); };
+    for (const link of links) {
+      link.addEventListener('pointerenter', prepare);
+      link.addEventListener('focus', prepare);
+      link.addEventListener('pointerdown', prepare);
+    }
     function placePortrait() {
       const box = backdrop.getBoundingClientRect();
-      const distance = Math.min(290, innerHeight * 0.48);
-      const progress = Math.min(1, Math.max(0, scrollY / distance));
-      const blend = reduced.current
-        ? Number(home.getBoundingClientRect().bottom <= 0)
-        : progress * progress * (3 - 2 * progress);
-      onHomeLine.current = blend === 0;
+      const distance = destination.getBoundingClientRect().top + scrollY - header.offsetHeight;
+      const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, distance)));
+      const arrived = distance - scrollY < 1;
+      const blend = reduced.current ? 0 : progress * progress * (3 - 2 * progress);
+      if (progress > 0 && !arrived) prepare();
+      gesture.draw(reduced.current || arrived ? 0 : progress);
+      hold.toggleAttribute('data-travelling', !reduced.current && !arrived);
+      figure.hidden = arrived;
+      figure.style.pointerEvents = progress === 0 ? '' : 'none';
+      onHomeLine.current = progress === 0;
       if (onHomeLine.current) setFrame(playbackFrame.current);
       if (controls.current) {
-        controls.current.style.opacity = String(reduced.current ? 1 - blend : 1 - progress);
-        controls.current.inert = blend === 1;
+        controls.current.style.opacity = String(reduced.current ? Number(!arrived) : 1 - progress);
+        controls.current.inert = arrived;
       }
-      // Move the figure's bottom center from its stage to the corner.
-      const x = (document.documentElement.clientWidth - 70 - (box.left + box.width / 2)) * blend;
-      const y = (innerHeight - 20 - box.bottom) * blend;
-      const scale = 1 + (125 / box.height - 1) * blend;
+      // Aim at the hold's position when Journey reaches the header.
+      const dock = hold.getBoundingClientRect();
+      const x = (dock.left + dock.width / 2 - (box.left + box.width / 2)) * blend;
+      const y = (dock.bottom - Math.max(0, distance - scrollY) - box.bottom) * blend;
+      const scale = 1 + (dock.height / box.height - 1) * blend;
       figure.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
     }
     function applyPreference() {
@@ -75,8 +92,16 @@ export default function Portrait({ src }: { src: string }) {
     window.addEventListener('resize', placePortrait);
     const observer = new ResizeObserver(placePortrait);
     observer.observe(backdrop);
+    observer.observe(destination);
     return () => {
       mounted.current = false;
+      gesture.dispose();
+      hold.removeAttribute('data-travelling');
+      for (const link of links) {
+        link.removeEventListener('pointerenter', prepare);
+        link.removeEventListener('focus', prepare);
+        link.removeEventListener('pointerdown', prepare);
+      }
       preference.removeEventListener('change', applyPreference);
       surface?.removeEventListener('contextlost', graphicsLost);
       observer.disconnect();
@@ -127,6 +152,7 @@ export default function Portrait({ src }: { src: string }) {
         if (event.pointerType === 'mouse' && !reduced.current && !active) void greet();
       }}>
         <img className="portrait-image" src={src} alt="Portrait of Pranav Iyer" width={800} height={1000} style={{ visibility: active ? 'hidden' : 'visible' }} />
+        <canvas className="equip-canvas" ref={equipCanvas} hidden aria-hidden="true" />
         <canvas className="portrait-canvas" ref={canvas} hidden={!active} aria-hidden="true" />
       </div>
     </div>

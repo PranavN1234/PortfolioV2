@@ -4,7 +4,7 @@ Open the **Home page** CodeTour in VS Code to follow these files beside the code
 
 ## Start with the HTML
 
-[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. Future section destinations are inactive at the owner's request. The labelled scroll area below Home lets the owner review the corner portrait without building another page.
+[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering and other future destinations remain inactive.
 
 ## Follow the responsive layout
 
@@ -20,10 +20,10 @@ The timeline shows 20 progress positions across the existing 2.5-second clip. Ea
 
 ## Review scroll behavior
 
-Scroll slowly down and back up. The same portrait moves between the Home grid and a 100 px wide corner position, 20 px from the right and bottom edges. Start a wave, then scroll partway down. The playhead and frame counter freeze as the portrait leaves the Home line. The wave can finish while the controls fade. Bringing the portrait back to the line synchronizes the bar with playback again. The proposed travel distance follows the phone study, up to 290 px of scrolling or 48% of a short viewport. With reduced motion, the still switches directly to the corner once Home leaves view.
+Follow My journey or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. At the end of the scroll, the last backpack frame holds below the board. The same still appears with reduced motion or scripting disabled. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
 
 ## Read the checks
 
-[ci/site.mjs](../ci/site.mjs) tests the built page at both Figma sizes. It checks the static page, hover and keyboard Wave activation, replay, the mobile menu, reduced motion, a blocked wave image, continuity between the miniature and its first waving frame, and the portrait at mid-scroll, in the corner and after returning. It saves screenshots under `out/home/`. [ci/check.sh](../ci/check.sh) runs this after the existing avatar checks, type checks and build.
+[ci/site.mjs](../ci/site.mjs) tests the built page at both Figma sizes. It checks the static page, hover and keyboard Wave activation, replay, the mobile menu, reduced motion, a blocked wave image, the B05 transition, and forward and reverse navigation. It also checks all five station cards, their logos, the NYU transfer, and keyboard selection. It saves screenshots under `out/home/`. [ci/check.sh](../ci/check.sh) runs this after the existing avatar checks, type checks and build.
 
 The Figma assets were exported from the [desktop](https://www.figma.com/design/fgr487R6LZVvRdgqIYBCX0?node-id=4-29), [phone](https://www.figma.com/design/fgr487R6LZVvRdgqIYBCX0?node-id=4-30) and [shared components](https://www.figma.com/design/fgr487R6LZVvRdgqIYBCX0?node-id=4-31). The first two nodes supply the separate fading grids. Astro packages the local assets under hashed URLs.

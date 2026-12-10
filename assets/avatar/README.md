@@ -13,6 +13,8 @@
 | Résumé | `TieAndCollar` | `EquipTie` | 2 | Pre-tied knot at the collar |
 | Contact | `Phone` | `AnswerPhone` | 1⅓ | Right hand holds the phone to the ear |
 
+The static Journey backpack is a child of `Body`. Its `Backpack` root starts at zero scale to preserve the bare portrait. Set its local scale to (1, 1, 1) to inspect the fitted pose. `Backpack.Grip.L` marks the strap for future animation.
+
 ## Inspect the export
 
 Run [the repository checks](../../README.md#checks-and-delivery). To inspect a specific frame after that, run this from the repository root. It writes a local screenshot to the ignored `out/` folder.

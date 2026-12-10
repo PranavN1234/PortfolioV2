@@ -1,4 +1,5 @@
 ---
+import Journey from '../components/Journey.astro';
 import Portrait from '../components/Portrait';
 import rest from '../assets/home/rest.png';
 import name from '../assets/home/pranav.svg';
@@ -18,20 +19,23 @@ const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact']
     <a class="skip-link" href="#home">Skip to content</a>
     <header class="site-header">
       <a class="identity" href="#home" aria-label="Pranav Iyer home"><img src={logo.src} width="40" height="40" alt="" /></a>
-      <nav class="desktop-nav" aria-label="Portfolio">{sections.map(section => <a aria-disabled="true">{section}</a>)}</nav>
-      <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Portfolio">{sections.map(section => <a aria-disabled="true">{section}</a>)}</nav></details>
+      <nav class="desktop-nav" aria-label="Portfolio">{sections.map(section => <a href={section === 'Journey' ? '#journey' : undefined} aria-disabled={section === 'Journey' ? undefined : 'true'}>{section}</a>)}</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Portfolio">{sections.map(section => <a href={section === 'Journey' ? '#journey' : undefined} aria-disabled={section === 'Journey' ? undefined : 'true'}>{section}</a>)}</nav></details>
     </header>
     <main>
-      <section id="home" class="home" aria-label="Introduction">
+      <section id="home" class="home" tabindex="-1" aria-label="Introduction">
         <div class="introduction">
           <h1><span>Hey, I’m</span><img src={name.src} width="602" height="116" alt="Pranav." /></h1>
           <p>I build software and bake on weekends.</p>
-          <div class="explore"><a class="primary" aria-disabled="true">My journey <span aria-hidden="true">↓</span></a><a class="engineering" aria-disabled="true">Engineering</a></div>
+          <div class="explore"><a class="primary" href="#journey">My journey <span aria-hidden="true">↓</span></a><a class="engineering" aria-disabled="true">Engineering</a></div>
         </div>
         <Portrait src={rest.src} client:load />
       </section>
-      <aside class="preview-note">Scroll proposal for review · Scroll down to shrink the portrait into the lower-right corner. Scroll back up to bring it home.</aside>
-      <section class="scroll-review" tabindex="-1"><h2>Scroll preview</h2><p>With reduced motion, the still switches positions once Home leaves view. Section destinations will be connected in later changes.</p><a href="#">Back to Home</a></section>
+      <Journey />
     </main>
+    <script>
+      import { enableJourneyNavigation } from '../features/journey/navigation';
+      enableJourneyNavigation();
+    </script>
   </body>
 </html>
