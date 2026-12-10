@@ -1,4 +1,5 @@
 ---
+import hold from '../assets/journey/hold.webp';
 import JourneyTracks from './JourneyTracks.astro';
 import { routes, stations } from '../features/journey/stations';
 import '../styles/journey.css';
@@ -37,6 +38,7 @@ import '../styles/journey.css';
       ))}
     </div>
   </div>
+  <img class="journey-portrait" src={hold.src} width="320" height="400" alt="" decoding="async" />
 </section>
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-transfer]')) {

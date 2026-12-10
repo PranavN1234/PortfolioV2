@@ -20,7 +20,7 @@ The timeline shows 20 progress positions across the existing 2.5-second clip. Ea
 
 ## Review scroll behavior
 
-Follow My journey or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. The portrait clears before Journey settles. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
+Follow My journey or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. At the end of the scroll, the last backpack frame holds below the board. The same still appears with reduced motion or scripting disabled. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
 
 ## Read the checks
 

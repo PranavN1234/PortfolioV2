@@ -40,6 +40,8 @@ try {
         const portrait = page.getByRole('img', { name: 'Portrait of Pranav Iyer' });
         assert.ok(await portrait.evaluate(image => image.complete && image.naturalWidth > 0), 'Still portrait failed to load');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        assert.ok(await page.locator('#journey').evaluate(section =>
+          section.getBoundingClientRect().top >= innerHeight - 1), 'Journey peeks into the initial Home screen');
         for (const name of ['My journey', 'Engineering']) {
           const link = page.locator('.explore a').filter({ hasText: name });
           assert.equal(await link.getAttribute('aria-disabled'), name === 'Engineering' ? 'true' : null);
@@ -131,7 +133,7 @@ try {
         const map = page.getByRole('radiogroup', { name: 'Journey stations' });
         const mapY = (await map.boundingBox()).y;
         await page.getByRole('heading', { name: 'NYU Tandon', exact: true }).waitFor();
-        if (mode !== 'static') await page.locator('.portrait-character').waitFor({ state: 'hidden' });
+        if (mode !== 'static') await page.locator('.portrait-image').waitFor({ state: 'hidden' });
         if (mode === 'interactive') await page.screenshot({ path: `out/home/${width}-journey.png` });
         const selectedCard = page.locator('.station-card:visible');
         for (const id of ['bank', 'it', 'amazon', 'vit', 'nyu']) {
@@ -160,9 +162,18 @@ try {
         if (mode === 'reduced' || mode === 'static') {
           assert.ok(requests.every(url => !/equip\.[^/]+\.webp$/.test(url)));
         }
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        const backpack = page.locator('.journey-portrait');
+        await backpack.waitFor();
+        assert.ok(await backpack.evaluate(async image => {
+          await image.decode();
+          const rect = image.getBoundingClientRect();
+          return image.naturalWidth > 0 && rect.top >= document.querySelector('.journey-board').getBoundingClientRect().bottom - 1 &&
+            rect.bottom <= innerHeight + 1;
+        }), 'The equipped portrait should be visible below the board at the bottom');
         await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
         await page.waitForURL('**/#home');
-        assert.ok(await portrait.isVisible());
+        await portrait.waitFor();
         assert.deepEqual(failures, []);
         await page.close();
         console.log(`Home ${width}px ${mode} passed`);
