@@ -17,6 +17,7 @@ const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact']
   </head>
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
+    <a class="skip-link" href="#journey">Skip to content</a>
     <header class="site-header">
       <a class="identity" href="#home" aria-label="Pranav Iyer home"><img src={logo.src} width="40" height="40" alt="" /></a>
       <nav class="desktop-nav" aria-label="Portfolio">{sections.map(section => <a href={section === 'Journey' ? '#journey' : undefined} aria-disabled={section === 'Journey' ? undefined : 'true'}>{section}</a>)}</nav>
@@ -27,7 +28,7 @@ const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact']
         <div class="introduction">
           <h1><span>Hey, I’m</span><img src={name.src} width="602" height="116" alt="Pranav." /></h1>
           <p>I build software and bake on weekends.</p>
-          <div class="explore"><a class="primary" href="#journey">My journey <span aria-hidden="true">↓</span></a><a class="engineering" aria-disabled="true">Engineering</a></div>
+          <div class="explore"><a class="primary" href="#journey">My journey <span aria-hidden="true">→</span></a><a class="engineering" aria-disabled="true">Engineering</a></div>
         </div>
         <Portrait src={rest.src} client:load />
       </section>

@@ -92,7 +92,7 @@ button {
   display: grid;
   grid-template-columns: 53% 47%;
   align-items: center;
-  min-height: 520px;
+  min-height: max(520px, calc(100svh - 78px));
 }
 
 h1 {
@@ -380,7 +380,52 @@ h1 img {
 
 }
 
-#home, #journey {scroll-margin-top:78px}
-.equip-canvas {position:absolute;inset:0;width:100%;height:100%}
-.portrait-character:has(.equip-canvas:not([hidden])) :is(.portrait-image,.portrait-canvas) {opacity:0}
-@media (max-width:800px) {#home, #journey {scroll-margin-top:59px}}
+
+/* Native fragments provide the same two views with JavaScript disabled. */
+html:not([data-view]):has(#journey:target) :is(#home, .skip-link[href="#home"]),
+html:not([data-view]):not(:has(#journey:target)) :is(#journey, .skip-link[href="#journey"]),
+html[data-view="journey"] :is(#home, .skip-link[href="#home"]),
+html[data-view="home"] :is(#journey, .skip-link[href="#journey"]) {
+  display: none;
+}
+
+.desktop-nav [aria-current="page"], .mobile-menu [aria-current="page"] {
+  text-decoration: underline var(--berry) 2px;
+  text-underline-offset: 7px;
+}
+
+.equip-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-character:has(.equip-canvas:not([hidden])) :is(.portrait-image, .portrait-canvas) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-leaving="home"] :is(.introduction, .transport) {
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  [data-leaving="home"] .portrait-stage {
+    opacity: 0;
+    transition: opacity 150ms ease-in 850ms;
+  }
+
+  [data-leaving="journey"] #journey {
+    opacity: 0;
+    transition: opacity 150ms ease-in;
+  }
+}
+
+#home, #journey, .portrait-stage {
+  scroll-margin-top: 78px;
+}
+
+@media (max-width: 800px) {
+  #home, #journey, .portrait-stage { scroll-margin-top: 59px; }
+}
