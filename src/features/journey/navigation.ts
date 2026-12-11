@@ -25,14 +25,14 @@ export function enableJourneyNavigation() {
     )
       return;
     const link = (event.target as Element).closest<HTMLAnchorElement>(
-      'a[href="#journey"], a[href="#home"]',
+      'a[href="#journey"], a[href="#home"], a[href="#publications"]',
     );
     if (!link) return;
     const hash = link.hash;
     const target = document.querySelector<HTMLElement>(hash);
     if (!target) return;
     link.closest('details')?.removeAttribute('open');
-    if (reduced.matches) return;
+    if (reduced.matches || hash === '#publications') return;
     const start = window.scrollY;
     const end =
       hash === '#home'

@@ -1,11 +1,18 @@
 ---
+import Publications from '../components/Publications.astro';
 import Journey from '../components/Journey.astro';
 import Portrait from '../components/Portrait';
 import rest from '../assets/home/rest.png';
 import name from '../assets/home/pranav.svg';
 import logo from '../assets/home/pi.svg';
 import '../styles/home.css';
-const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact'];
+const sections = [
+  { label: 'Journey', href: '#journey' },
+  { label: 'Engineering' },
+  { label: 'Publications', href: '#publications' },
+  { label: 'Baking' },
+  { label: 'Contact' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -19,8 +26,8 @@ const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact']
     <a class="skip-link" href="#home">Skip to content</a>
     <header class="site-header">
       <a class="identity" href="#home" aria-label="Pranav Iyer home"><img src={logo.src} width="40" height="40" alt="" /></a>
-      <nav class="desktop-nav" aria-label="Portfolio">{sections.map(section => <a href={section === 'Journey' ? '#journey' : undefined} aria-disabled={section === 'Journey' ? undefined : 'true'}>{section}</a>)}</nav>
-      <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Portfolio">{sections.map(section => <a href={section === 'Journey' ? '#journey' : undefined} aria-disabled={section === 'Journey' ? undefined : 'true'}>{section}</a>)}</nav></details>
+      <nav class="desktop-nav" aria-label="Portfolio">{sections.map(section => <a href={section.href} aria-disabled={section.href ? undefined : 'true'}>{section.label}</a>)}</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Portfolio">{sections.map(section => <a href={section.href} aria-disabled={section.href ? undefined : 'true'}>{section.label}</a>)}</nav></details>
     </header>
     <main>
       <section id="home" class="home" tabindex="-1" aria-label="Introduction">
@@ -32,6 +39,8 @@ const sections = ['Journey', 'Engineering', 'Publications', 'Baking', 'Contact']
         <Portrait src={rest.src} client:load />
       </section>
       <Journey />
+      <Publications />
+      <div class="section-dock" hidden aria-hidden="true"><img src={rest.src} alt="" width="320" height="400" /><canvas width="320" height="400" hidden></canvas></div>
     </main>
     <script>
       import { enableJourneyNavigation } from '../features/journey/navigation';

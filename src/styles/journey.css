@@ -192,11 +192,10 @@
 }
 .station-card {
   display: none;
-  border: 1px solid #cabea7;
-  border-radius: 9px;
-  background: #fffbef;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-paper);
   overflow: hidden;
-  box-shadow: 2px 3px 0 #e9ddc3;
 }
 .journey-board:has(input[value='nyu']:checked) #card-nyu,
 .journey-board:has(input[value='it']:checked) #card-it,
@@ -261,7 +260,7 @@
   background: #faedd9;
   color: var(--berry);
   border: 0;
-  border-top: 1px dashed #bbab90;
+  border-top: 1px solid var(--rule);
   font-size: 14px;
   font-weight: 600;
 }

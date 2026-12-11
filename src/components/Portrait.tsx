@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import playIcon from '../assets/home/play.svg';
+import { cataloguePortrait } from '../features/avatar/catalogue';
 import { journeyGesture } from '../features/avatar/journey';
 import type { loadWave } from '../features/avatar/wave';
 
@@ -36,6 +37,13 @@ export default function Portrait({ src }: { src: string }) {
     const header = document.querySelector<HTMLElement>('.site-header')!;
     const destination = document.getElementById('journey')!;
     const hold = destination.querySelector<HTMLImageElement>('.journey-portrait')!;
+    const publications = document.getElementById('publications')!;
+    const dock = document.querySelector<HTMLElement>('.section-dock')!;
+    const catalogue = cataloguePortrait(dock);
+    const neutral = dock.querySelector('img')!.src;
+    let initial = true;
+    const navLinks = [...header.querySelectorAll<HTMLAnchorElement>('a[href]')];
+    let activeSection = '';
     const gesture = journeyGesture(equipCanvas.current!);
     const links = document.querySelectorAll('a[href="#journey"]');
     const prepare = () => { if (!reduced.current) void gesture.prepare(); };
@@ -49,6 +57,27 @@ export default function Portrait({ src }: { src: string }) {
       const distance = destination.getBoundingClientRect().top + scrollY - header.offsetHeight;
       const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, distance)));
       const arrived = distance - scrollY < 1;
+      const publicationsTop = publications.getBoundingClientRect().top - header.offsetHeight;
+      const viewport = innerHeight - header.offsetHeight;
+      const reading = publicationsTop < viewport * .45;
+      // Give the backpack removal a short lead before Publications becomes active.
+      const wearingGlasses = reduced.current ? reading : publicationsTop < viewport * .60;
+      const section = reading ? '#publications' : arrived ? '#journey' : '#home';
+      if (activeSection !== section) {
+        for (const link of navLinks) {
+          if (link.hash === section) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+        activeSection = section;
+      }
+      if (!arrived && !dock.hidden) {
+        const still = dock.querySelector('img')!;
+        still.src = neutral;
+        still.hidden = false;
+        dock.querySelector('canvas')!.hidden = true;
+      }
+      void catalogue.show(arrived ? (wearingGlasses ? 'glasses' : 'backpack') : null, reduced.current, initial);
+      initial = false;
       const blend = reduced.current ? 0 : progress * progress * (3 - 2 * progress);
       if (progress > 0 && !arrived) prepare();
       gesture.draw(reduced.current || arrived ? 0 : progress);
@@ -62,10 +91,10 @@ export default function Portrait({ src }: { src: string }) {
         controls.current.inert = arrived;
       }
       // Aim at the hold's position when Journey reaches the header.
-      const dock = hold.getBoundingClientRect();
-      const x = (dock.left + dock.width / 2 - (box.left + box.width / 2)) * blend;
-      const y = (dock.bottom - Math.max(0, distance - scrollY) - box.bottom) * blend;
-      const scale = 1 + (dock.height / box.height - 1) * blend;
+      const dockBox = hold.getBoundingClientRect();
+      const x = (dockBox.left + dockBox.width / 2 - (box.left + box.width / 2)) * blend;
+      const y = (innerHeight - parseFloat(getComputedStyle(dock).bottom) - box.bottom) * blend;
+      const scale = 1 + (dockBox.height / box.height - 1) * blend;
       figure.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
     }
     function applyPreference() {
@@ -96,6 +125,7 @@ export default function Portrait({ src }: { src: string }) {
     return () => {
       mounted.current = false;
       gesture.dispose();
+      catalogue.dispose();
       hold.removeAttribute('data-travelling');
       for (const link of links) {
         link.removeEventListener('pointerenter', prepare);
