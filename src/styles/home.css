@@ -4,6 +4,9 @@
   --paper: #fff4db;
   --ink: #212621;
   --berry: #ae2142;
+  --card-border: #bdb29d;
+  --card-radius: 5px;
+  --card-paper: #fffaed;
   --mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   color: var(--ink);
@@ -36,6 +39,21 @@ button {
 :focus-visible {
   outline: 3px solid var(--berry);
   outline-offset: 5px;
+}
+
+/* Fragment navigation focuses the section. Mark its heading at the reading position. */
+:is(#home, #journey, #publications):focus-visible {
+  outline: none;
+}
+:is(#home, #journey, #publications):focus-visible :is(h1, h2) {
+  position: relative;
+}
+:is(#home, #journey, #publications):focus-visible :is(h1, h2)::before {
+  content: '';
+  position: absolute;
+  inset: .15em auto .08em -10px;
+  width: 3px;
+  background: var(--berry);
 }
 
 .skip-link {
@@ -83,6 +101,17 @@ button {
   display: flex;
   align-items: center;
   min-height: 44px;
+}
+
+.site-header a[aria-disabled="true"],
+.explore a[aria-disabled="true"] {
+  color: #736b5e;
+  cursor: default;
+}
+
+.site-header a[href]:hover {
+  text-decoration: underline;
+  text-underline-offset: 7px;
 }
 
 .mobile-menu {
@@ -152,10 +181,6 @@ h1 img {
   min-height: 44px;
   display: flex;
   align-items: center;
-  text-decoration: underline;
-  text-decoration-color: var(--berry);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
 }
 
 .portrait-studio {

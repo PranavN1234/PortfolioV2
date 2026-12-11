@@ -1,0 +1,73 @@
+---
+import { papers } from '../features/publications/papers';
+import glasses from '../assets/publications/glasses-still.webp';
+import '../styles/publications.css';
+
+const number = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section id="publications" aria-labelledby="publication-heading" tabindex="-1">
+  <h2 id="publication-heading">Publications</h2>
+  <div class="catalogue">
+    <div class="subject-index">
+      <div class="index-head"><h3 id="subject-heading">Subject index</h3><span>{papers.length} papers</span></div>
+      <nav class="topic-list" aria-labelledby="subject-heading">
+        {papers.map((paper, i) => <a href={'#paper-' + number(i)} data-paper={i}>
+          <span class="record-number">{number(i)}</span>
+          <span>{paper.topic}<small>{paper.indexLabel} / {paper.year}</small></span>
+          <span class="selection-arrow" aria-hidden="true">→</span>
+        </a>)}
+      </nav>
+      <select class="topic-select" aria-labelledby="subject-heading">
+        {papers.map((paper, i) => <option value={i}>{number(i)}　{paper.topic} · {paper.indexLabel}</option>)}
+      </select>
+    </div>
+    <div class="records" aria-live="polite">
+      {papers.map((paper, i) => <article id={'paper-' + number(i)} class="paper-record">
+        <div class="record-top"><span><b>{number(i)} / {number(papers.length - 1)}</b> {paper.ieeeDocument ? 'IEEE conference paper' : 'Journal article'}</span><time>{paper.year}</time></div>
+        <div class="record-entry">
+          <h3>{paper.title}</h3>
+          <p class="byline">{paper.authors.map((name, n) => <>{n > 0 && ', '}{name === 'Pranav Narayan' ? <strong>{name}</strong> : name}</>)}</p>
+          <p class="venue">{paper.venue}</p>
+          <div class="research-question"><small>Sample research question</small><p>{paper.question}</p></div>
+          <a class="paper-link" href={paper.ieeeDocument ? 'https://ieeexplore.ieee.org/document/' + paper.ieeeDocument : 'https://doi.org/' + paper.doi}>
+            {paper.ieeeDocument ? 'Open in IEEE Xplore' : 'Open publication page'} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="doi"><a href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></div>
+      </article>)}
+    </div>
+  </div>
+  <img class="publications-still" src={glasses.src} width="256" height="320" alt="" />
+</section>
+<script>
+  const catalogue = document.querySelector<HTMLElement>('.catalogue')!;
+  const links = [...catalogue.querySelectorAll<HTMLAnchorElement>('[data-paper]')];
+  const records = [...catalogue.querySelectorAll<HTMLElement>('.paper-record')];
+  const select = catalogue.querySelector<HTMLSelectElement>('select')!;
+  function openPaper(index: number) {
+    select.selectedIndex = index;
+    for (const [i, record] of records.entries()) {
+      record.hidden = i !== index;
+      if (i === index) links[i].setAttribute('aria-current', 'true');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+  function restorePaper() {
+    const i = records.findIndex(record => '#' + record.id === location.hash);
+    if (i >= 0) openPaper(i);
+  }
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openPaper(i);
+    history.replaceState(null, '', link.hash);
+  }));
+  select.addEventListener('change', () => {
+    openPaper(select.selectedIndex);
+    history.replaceState(null, '', links[select.selectedIndex].hash);
+  });
+  openPaper(0);
+  restorePaper();
+  window.addEventListener('hashchange', restorePaper);
+  catalogue.dataset.enhanced = '';
+</script>

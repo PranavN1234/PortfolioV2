@@ -134,7 +134,20 @@ try {
         const mapY = (await map.boundingBox()).y;
         await page.getByRole('heading', { name: 'NYU Tandon', exact: true }).waitFor();
         if (mode !== 'static') await page.locator('.portrait-image').waitFor({ state: 'hidden' });
-        if (mode === 'interactive') await page.screenshot({ path: `out/home/${width}-journey.png` });
+        if (mode === 'interactive') {
+          await page.screenshot({ path: `out/home/${width}-journey.png` });
+          if (width === 390) {
+            const story = page.locator('.station-card:visible .station-story');
+            const band = await page.locator('.section-dock').boundingBox();
+            assert.equal(band.width, width, 'The phone portrait needs its own reading margin');
+            await page.mouse.wheel(0, 180);
+            await page.waitForFunction(top =>
+              [...document.querySelectorAll('.station-story')].some(story =>
+                story.offsetHeight && story.getBoundingClientRect().bottom < top), band.y);
+            assert.ok((await story.boundingBox()).y >= (await page.locator('.site-header').boundingBox()).height);
+            await page.locator('#journey').evaluate(section => section.scrollIntoView());
+          }
+        }
         const selectedCard = page.locator('.station-card:visible');
         for (const id of ['bank', 'it', 'amazon', 'vit', 'nyu']) {
           const radio = map.locator(`input[value="${id}"]`);
@@ -162,15 +175,62 @@ try {
         if (mode === 'reduced' || mode === 'static') {
           assert.ok(requests.every(url => !/equip\.[^/]+\.webp$/.test(url)));
         }
-        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-        const backpack = page.locator('.journey-portrait');
-        await backpack.waitFor();
-        assert.ok(await backpack.evaluate(async image => {
-          await image.decode();
-          const rect = image.getBoundingClientRect();
-          return image.naturalWidth > 0 && rect.top >= document.querySelector('.journey-board').getBoundingClientRect().bottom - 1 &&
-            rect.bottom <= innerHeight + 1;
-        }), 'The equipped portrait should be visible below the board at the bottom');
+        const dock = page.locator('.section-dock');
+        if (mode !== 'static') {
+          await dock.waitFor();
+          assert.match(await dock.locator('img').getAttribute('src'), /hold\./);
+        }
+        if (mode === 'interactive' || mode === 'reduced') {
+          // Stop between the earlier outfit cue and the navigation threshold.
+          await page.locator('#publications').evaluate(section => {
+            const header = document.querySelector('.site-header').offsetHeight;
+            scrollBy(0, section.getBoundingClientRect().top - header - (innerHeight - header) * .55);
+          });
+          if (mode === 'interactive') await dock.locator('canvas').waitFor({ state: 'visible' });
+          else assert.ok(await dock.locator('canvas').isHidden());
+          assert.equal(await page.locator('.desktop-nav a[aria-current]').getAttribute('href'), '#journey');
+        }
+        if (width === 390) await page.locator('.mobile-menu summary').click();
+        await page.getByRole('link', { name: 'Publications', exact: true }).click();
+        await page.waitForURL('**/#publications');
+        if (mode !== 'static') {
+          const section = page.locator('#publications');
+          await section.focus();
+          assert.equal(await section.evaluate(el => getComputedStyle(el).outlineStyle), 'none',
+            'A fragment landing should mark the heading without framing the entire section');
+        }
+        const cards = page.locator('.paper-record');
+        assert.equal(await cards.count(), 4);
+        const sources = ['10.4018/IJSI.297989', '9456183', '9579665', '9697248'];
+        for (const [i, source] of sources.entries()) {
+          if (mode !== 'static') {
+            if (width === 390) await page.locator('.topic-select').selectOption(String(i));
+            else await page.locator('.topic-list a').nth(i).press('Enter');
+            assert.equal(await page.locator('.paper-record:visible').count(), 1);
+          }
+          const card = cards.nth(i);
+          assert.ok(await card.isVisible());
+          assert.equal(await card.locator('.paper-link').getAttribute('href'),
+            i ? 'https://ieeexplore.ieee.org/document/' + source : 'https://doi.org/' + source);
+          assert.equal((await card.locator('.record-top').innerText()).includes('IEEE'), i > 0);
+        }
+        if (mode !== 'static') {
+          await page.waitForFunction(() => {
+            const image = document.querySelector('.section-dock img');
+            return !image.hidden && image.complete && image.currentSrc.includes('glasses-still');
+          });
+          const before = await dock.boundingBox();
+          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          assert.deepEqual(await dock.boundingBox(), before);
+          if (mode === 'interactive') {
+            await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+            await page.locator('#publications').evaluate(el => el.scrollIntoView());
+            if (width === 390) await page.locator('.topic-select').selectOption('2');
+            await page.screenshot({ path: 'out/home/' + width + '-publications.png', animations: 'disabled' });
+          }
+          if (mode === 'reduced') assert.ok(requests.every(url => !/\/glasses\.[^/]+\.webp$/.test(url)));
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
         await page.waitForURL('**/#home');
         await portrait.waitFor();
