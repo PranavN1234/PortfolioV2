@@ -4,11 +4,11 @@ Open the **Home page** CodeTour in VS Code to follow these files beside the code
 
 ## Start with the HTML
 
-[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering links to the wave example after Publications. Baking and Contact remain inactive.
+[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering links to the wave example after Publications. Baking opens the journal after Engineering. Contact remains inactive.
 
 ## Follow the responsive layout
 
-[home.css](../src/styles/home.css) contains the Vanilla, Charcoal and Berry colors, desktop two-column layout and phone stack. At 1440 px the page has 64 px margins. At 390 px it uses 24.56 px margins, a native Menu disclosure and the introduction above the portrait. Links remain visible before the portrait moves.
+[home.css](../src/styles/home.css) defines the shared ivory background, vanilla card fill, charcoal text and berry accents. The same stylesheet controls the desktop two-column layout and phone stack. At 1440 px the page has 64 px margins. At 390 px it uses 24.56 px margins, a native Menu disclosure and the introduction above the portrait. Links remain visible before the portrait moves.
 
 The inspected `vanilla-home.html` preview uses the system sans-serif stack, Helvetica Neue for the greeting and SF Mono for the player. Figma substitutes Roboto and IBM Plex Mono. This implementation uses the original system stacks and the exact exported pixel lettering. Typography can vary with the operating system. The design file has no comments.
 

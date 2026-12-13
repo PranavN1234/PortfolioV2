@@ -39,6 +39,7 @@ export default function Portrait({ src }: { src: string }) {
     const hold = destination.querySelector<HTMLImageElement>('.journey-portrait')!;
     const publications = document.getElementById('publications')!;
     const engineering = document.getElementById('engineering')!;
+    const baking = document.getElementById('baking')!;
     const dock = document.querySelector<HTMLElement>('.section-dock')!;
     const catalogue = cataloguePortrait(dock);
     const neutral = dock.querySelector('img')!.src;
@@ -60,11 +61,13 @@ export default function Portrait({ src }: { src: string }) {
       const arrived = distance - scrollY < 1;
       const publicationsTop = publications.getBoundingClientRect().top - header.offsetHeight;
       const engineeringTop = engineering.getBoundingClientRect().top - header.offsetHeight;
+      const bakingTop = baking.getBoundingClientRect().top - header.offsetHeight;
       const viewport = innerHeight - header.offsetHeight;
       // Start removing the previous accessory just before the navigation changes.
       const cue = viewport * (reduced.current ? .45 : .60);
-      const pose = engineeringTop < cue ? 'headphones' : publicationsTop < cue ? 'glasses' : 'backpack';
-      const section = engineeringTop < viewport * .45 ? '#engineering'
+      const pose = bakingTop < cue ? 'chef' : engineeringTop < cue ? 'headphones'
+        : publicationsTop < cue ? 'glasses' : 'backpack';
+      const section = bakingTop < viewport * .45 ? '#baking' : engineeringTop < viewport * .45 ? '#engineering'
         : publicationsTop < viewport * .45 ? '#publications' : arrived ? '#journey' : '#home';
       if (activeSection !== section) {
         for (const link of navLinks) {
@@ -126,6 +129,7 @@ export default function Portrait({ src }: { src: string }) {
     observer.observe(backdrop);
     observer.observe(destination);
     observer.observe(publications);
+    observer.observe(engineering);
     return () => {
       mounted.current = false;
       gesture.dispose();

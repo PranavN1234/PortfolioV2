@@ -25,7 +25,7 @@ export function enableJourneyNavigation() {
     )
       return;
     const link = (event.target as Element).closest<HTMLAnchorElement>(
-      'a[href="#journey"], a[href="#home"], a[href="#publications"], a[href="#engineering"]',
+      'a[href="#journey"], a[href="#home"], a[href="#publications"], a[href="#engineering"], a[href="#baking"]',
     );
     if (!link) return;
     const hash = link.hash;

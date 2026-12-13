@@ -75,7 +75,7 @@
 .topic-list small { display: block; margin-top: 5px; letter-spacing: normal; }
 .record-number { text-align: center; }
 .selection-arrow { visibility: hidden; color: var(--berry); }
-.topic-list a:hover, .topic-list a[aria-current] { background: #f3e4c8; }
+.topic-list a:hover, .topic-list a[aria-current] { background: #f7e9cd; }
 .topic-list a[aria-current] { font-weight: 650; }
 .topic-list a[aria-current] .selection-arrow { visibility: visible; }
 .topic-select { display: none; }
@@ -102,10 +102,10 @@
 .doi { align-items: center; margin: 6px clamp(18px, 2.2vw, 36px) 2px; padding: 0; border-top: 1px solid #ded5c3; }
 .doi a:hover, .doi a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .topic-list a:focus-visible { outline-offset: -3px; }
-.publications-still, .engineering-still { position: absolute; right: 0; bottom: var(--dock-bottom); width: auto; height: var(--dock-height); }
+.publications-still, .engineering-still, .baking-still { position: absolute; right: 0; bottom: var(--dock-bottom); width: auto; height: var(--dock-height); }
 .section-dock { position: fixed; z-index: 3; right: var(--dock-right); bottom: var(--dock-bottom); height: var(--dock-height); aspect-ratio: 4/5; pointer-events: none; }
 .section-dock img, .section-dock canvas { width: 100%; height: 100%; }
-body:has(.section-dock:not([hidden])) :is(.publications-still, .engineering-still, .journey-portrait) { visibility: hidden; }
+body:has(.section-dock:not([hidden])) :is(.publications-still, .engineering-still, .baking-still, .journey-portrait) { visibility: hidden; }
 .site-header a[aria-current] { text-decoration: underline; text-decoration-color: var(--berry); text-underline-offset: 7px; }
 @media (prefers-reduced-motion: no-preference) {
   .catalogue[data-enhanced] .paper-record:not([hidden]) .record-entry { animation: open-paper .22s ease-out; }

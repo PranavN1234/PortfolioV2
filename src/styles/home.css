@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
   --header-height: 78px;
-  --paper: #fff4db;
+  --paper: #fffaef;
   --ink: #212621;
   --berry: #ae2142;
   --card-border: #bdb29d;
   --card-radius: 5px;
-  --card-paper: #fffaed;
+  --card-paper: #fff4db;
   --mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   color: var(--ink);

@@ -1,0 +1,613 @@
+#baking {
+  --wine: #993053;
+  --walnut: #44281f;
+  --sheet: #fffcf3;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--header-height);
+  padding: clamp(24px, 4dvh, 42px) 0 56px;
+  min-height: calc(100svh - var(--header-height));
+  color: var(--walnut);
+}
+:where(#baking) .bake-top { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+#baking-heading {
+  color: var(--ink);
+  margin: 0;
+  font-size: clamp(42px, 5.4vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 550;
+}
+#baking-heading:after {
+  content: '';
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: 0.05em;
+  background: var(--berry);
+}
+:where(#baking) .handle, :where(#baking) .post {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.018em;
+  color: var(--wine);
+  min-height: 44px;
+}
+:where(#baking) .handle { margin-top: 12px; font-size: 16px; gap: 8px; }
+:where(#baking) .handle:hover, :where(#baking) .post:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:where(#baking) .handle span, :where(#baking) .post span { font-size: 19px; }
+
+/* The binding and stacked paper */
+:where(#baking) .book-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: clamp(30px, 5.3dvh, 66px);
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 max(4.5vw, 64px);
+}
+:where(#baking) .book {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, max(960px, 123dvh), 1190px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  min-height: 480px;
+  aspect-ratio: 1.93;
+  container-type: inline-size;
+}
+:where(#baking) .book:before {
+  content: '';
+  position: absolute;
+  inset: 2% 1% 0 1%;
+  background: #4f2519;
+  border-radius: 12%;
+  filter: blur(20px);
+  opacity: 0.23;
+  transform: translateY(12px);
+  z-index: -3;
+}
+:where(#baking) .fabric {
+  position: absolute;
+  inset: 0 -4px -5px;
+  z-index: -2;
+  border-radius: 12px 13px 12px 12px;
+  background:
+    repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #60162525 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #a63e54 0%, #b1465c 47%, #813246 48%, #85283f 52%, #ac4554 53%, #ac4554);
+  box-shadow:
+    0 3px 0 #752239,
+    0 6px 8px #4d25162b,
+    0 17px 25px #5b331712,
+    inset 0 0 0 1px #74213980;
+}
+:where(#baking) .fabric:before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #ffdece75;
+  border-radius: 8px;
+}
+:where(#baking) .sheets {
+  position: absolute;
+  inset: 7px 9px 9px;
+  border-radius: 6px 6px 5px 5px;
+  z-index: -1;
+  background: #e8ceaa;
+  box-shadow:
+    0 1px 0 #b6a088,
+    0 3px 0 #f3e5cb,
+    0 4px 0 #c6ab8e,
+    0 6px 0 #f7e3c6,
+    0 7px 0 #9f775d,
+    0 10px 4px #421a2222;
+}
+:where(#baking) .sheets:after, :where(#baking) .sheets:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 49.98%;
+  border: 1px solid #cdb798;
+  box-shadow: 0 1px 2px #a0907533;
+}
+:where(#baking) .sheets:before {
+  left: 0;
+  border-radius: 5px 2% 2% 5px / 5px 6px 10px 4px;
+  background:
+    linear-gradient(
+      90deg,
+      #e6dabc 0%,
+      #fff9e9 2%,
+      transparent 10%,
+      transparent 86%,
+      #eee3cb88 94%,
+      #cabb9b85 98%,
+      #9879618f 100%
+    ),
+    repeating-linear-gradient(0deg, transparent 0 21px, #ae9d7250 21px 21.5px),
+    repeating-linear-gradient(90deg, transparent 0 21px, #ae9d7250 21px 21.5px), #fcf6e6;
+}
+:where(#baking) .sheets:after {
+  right: 0;
+  border-radius: 2% 5px 5px 2% / 6px 5px 4px 10px;
+  background:
+    linear-gradient(
+      90deg,
+      #97806c9e,
+      #c4b39a8a 1.8%,
+      #e7dccb66 5%,
+      transparent 12%,
+      transparent 93%,
+      #eee5cb60 98%,
+      #dfd4bd 100%
+    ),
+    var(--sheet);
+}
+:where(#baking) .sheets:before { border-right-width: 0; }
+:where(#baking) .sheets:after { border-left-width: 0; }
+:where(#baking) .side { min-width: 0; position: relative; }
+
+/* Taped print and pressed flowers */
+:where(#baking) .picture { display: grid; place-items: center; padding: 9.4% 11.8% 8.4% 10.75%; }
+:where(#baking) .print {
+  position: relative;
+  display: flex;
+  border: 0;
+  flex-direction: column;
+  align-items: stretch;
+  background: #fffefa;
+  padding: 1.32cqw 1.32cqw 0.3cqw;
+  width: 100%;
+  transform: rotate(-3.8deg);
+  box-shadow:
+    0 2px 4px #54291429,
+    0 10px 19px #4b281726,
+    0 0 0 1px #7352350a;
+  cursor: zoom-in;
+  transition: transform 0.2s ease-out;
+}
+:where(#baking) .dish {
+  width: 100%;
+  height: 35.4cqw;
+  object-fit: cover;
+  object-position: 50% 55%;
+  color: var(--walnut);
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+:where(#baking) .tape {
+  position: absolute;
+  left: 33%;
+  top: -2%;
+  width: 36%;
+  height: 8.8%;
+  background:
+    repeating-linear-gradient(90deg, #be435e50 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(0deg, #be435e50 0 8px, transparent 8px 16px), #ffe6d9dc;
+  transform: rotate(8deg);
+  opacity: 0.94;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    99% 12%,
+    100% 27%,
+    99% 40%,
+    100% 59%,
+    99% 76%,
+    100% 91%,
+    99% 100%,
+    0% 100%,
+    1% 88%,
+    0 67%,
+    1% 47%,
+    0% 32%,
+    1% 14%
+  );
+}
+:where(#baking) .jot {
+  font-family: 'Bradley Hand', 'Segoe Print', 'Chalkboard SE', cursive;
+  color: #643c2c;
+  letter-spacing: -0.02em;
+  line-height: 1.13;
+  font-size: 2.46cqw;
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.1cqw;
+  padding-left: 6%;
+  transform: rotate(-0.8deg);
+}
+:where(#baking) .jot svg { width: 1.02em; transform: rotate(11deg); color: #b4455f; }
+:where(#baking) .press {
+  height: auto;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 1.5px #55382b26);
+}
+:where(#baking) .posy { width: 20.4%; bottom: -6%; left: -7.2%; transform: rotate(-13deg); }
+:where(#baking) .sprig { width: 15.8%; right: -4.5%; top: -8%; transform: rotate(-3deg); }
+
+/* Entry and page controls */
+:where(#baking) .writing {
+  display: flex;
+  flex-direction: column;
+  padding: 9.3% 11.8% 6% 12.4%;
+  justify-content: space-between;
+}
+:where(#baking) .entry { margin-block: auto; }
+:where(#baking) .entry time { font: 14px/1.3 var(--mono); color: var(--wine); letter-spacing: -0.04em; }
+:where(#baking) .entry h3 {
+  font:
+    normal clamp(33px, 4.73cqw, 57px)/1.01 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.05em;
+  margin: 1.38cqw 0 0.7cqw;
+  text-wrap: balance;
+}
+:where(#baking) .inkline { width: 37%; display: block; transform: rotate(-1.2deg); color: #cb5f72; }
+:where(#baking) .entry p {
+  font-size: clamp(16px, 1.76cqw, 21px);
+  letter-spacing: -0.016em;
+  line-height: 1.48;
+  margin: 2.15cqw 0 0.65cqw;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+:where(#baking) .print:disabled { cursor: default; opacity: 1; }
+:where(#baking) [data-bake='panna-cotta'] .dish { object-position: 50% 85%; }
+:where(#baking) [data-bake='panna-cotta'] .jot { padding-left: 8%; }
+#baking .paging button:focus-visible { outline-offset: -1px; }
+:where(#baking) .post { text-decoration: underline; text-underline-offset: 4px; }
+:where(#baking) .book-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #cdb599bf;
+  padding-top: 1.06cqw;
+  margin-top: 1.2cqw;
+}
+#baking button:not(.print) { border: 0; background: none; min-height: 44px; min-width: 44px; padding: 0; }
+:where(#baking) .all-bakes, :where(#baking) .paging, :where(#baking) .paging button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#baking .all-bakes { font-size: 15px; letter-spacing: -0.02em; font-weight: 550; gap: 9px; }
+:where(#baking) .paging { gap: 6px; margin-right: -6px; }
+:where(#baking) .paging button { color: var(--wine); border-radius: 100%; font-size: 24px; }
+:where(#baking) .paging svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(#baking) .page-n, :where(#baking) .viewer .paging span {
+  font: 14px var(--mono);
+  white-space: nowrap;
+  color: #735e50;
+}
+:where(#baking) .page-n b { font-weight: 600; color: var(--wine); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(#baking) .print:enabled:hover { transform: rotate(-2deg) scale(1.015); }
+}
+
+@media (hover: hover) {
+  #baking .paging button:hover, :where(#baking) .modal-top button:hover { background: #efd2c660; }
+  #baking .all-bakes:hover { color: var(--wine); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #baking * { transition: none; animation: none; }
+}
+
+/* Photo index and viewer */
+body:has(#baking dialog[open]) { overflow: hidden; }
+#baking dialog {
+  background: var(--paper);
+  color: inherit;
+  padding: 0 28px 28px;
+  border: 0;
+  border-radius: 6px;
+  width: min(1010px, 92vw);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 22px 54px #341a123d;
+}
+#baking dialog::backdrop { background: #351c14a3; }
+:where(#baking) .modal-top {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 12px;
+  background: var(--paper);
+}
+:where(#baking) .modal-top h3 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 36px);
+  line-height: 1.05;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+}
+:where(#baking) .modal-top button { font-size: 32px; line-height: 1; border-radius: 50%; }
+:where(#baking) .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+#baking .photos button {
+  text-align: left;
+  align-self: start;
+  font:
+    normal 20px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.033em;
+  scroll-margin: 95px 0 12px;
+}
+:where(#baking) .photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0 0 10px;
+  border: 5px solid white;
+  box-shadow: 0 1px 4px #44281f3d;
+}
+:where(#baking) .photos button[aria-current='true'] img, :where(#baking) .photos button:hover img {
+  outline: 2px solid var(--wine);
+}
+#baking .viewer { width: min(780px, 92vw); padding-bottom: 14px; }
+:where(#baking) .viewer img {
+  display: block;
+  touch-action: pan-y pinch-zoom;
+  max-width: 100%;
+  max-height: calc(86dvh - 180px);
+  margin: auto;
+}
+:where(#baking) .viewer .paging { margin-top: 8px; }
+#baking [hidden] { display: none; }
+#baking button, #baking a {
+  scroll-margin-block: calc(var(--header-height) + 10px) calc(var(--dock-height) + 20px);
+}
+
+@media (min-width: 1251px) and (max-height: 805px) {
+  :where(#baking) .book { width: min(100%, max(885px, 125dvh)); }
+}
+
+@media (min-width: 1251px) {
+  body:has(.desktop-nav a[href='#baking'][aria-current]) { --dock-right: 44px; }
+  :where(#baking) .book { max-width: min(100%, calc(100vw - 332px)); }
+}
+
+@media (min-width: 801px) and (max-width: 1250px) {
+  body:has(.desktop-nav a[href='#baking'][aria-current]) { --dock-right: 18px; }
+  :where(#baking) .baking-still { right: -32px; }
+  :where(#baking) .book-stage { padding: 0 calc(0.8 * var(--dock-height) - 19px) 0 0; }
+  :where(#baking) .book { width: 100%; max-width: 995px; aspect-ratio: auto; min-height: 426px; }
+  #baking { padding-bottom: 52px; }
+  :where(#baking) .picture { padding-block: 9.6%; }
+  :where(#baking) .entry h3 { font-size: 4.65cqw; }
+  :where(#baking) .entry time { font-size: 13px; }
+  :where(#baking) .book-controls .paging button { width: 44px; }
+  :where(#baking) .writing { padding: 11.5% 9% 6%; }
+}
+
+@media (min-width: 801px) and (max-width: 1110px) {
+  :where(#baking) .entry p { font-size: 16px; }
+  :where(#baking) .page-n { font-size: 13px; }
+  :where(#baking) .paging { gap: 0; }
+}
+
+@media (min-width: 801px) and (max-width: 960px) {
+  :where(#baking) .sprig { width: 14%; right: -3%; top: -6%; }
+}
+
+@media (min-width: 801px) and (max-width: 900px) {
+  :where(#baking) .entry p { font-size: 15px; line-height: 1.4; }
+  #baking .all-bakes { font-size: 14px; gap: 6px; }
+  :where(#baking) .jot { font-size: 2.5cqw; }
+  :where(#baking) .book { min-height: 405px; }
+  :where(#baking) .dish { height: 40cqw; }
+  :where(#baking) .sprig { width: 13%; top: -4%; }
+}
+
+@media (min-width: 801px) and (max-height: 805px) {
+  :where(#baking) .book-stage { margin-top: 30px; }
+  #baking { padding-top: 24px; }
+  #baking-heading { font-size: clamp(44px, 8.8dvh, 74px); }
+}
+
+@media (max-width: 800px) {
+  body:has(.desktop-nav a[href='#baking'][aria-current]) { position: relative; }
+  body:has(.desktop-nav a[href='#baking'][aria-current]) .section-dock:not([hidden]) {
+    background: transparent;
+    pointer-events: none;
+    position: absolute;
+    bottom: 0;
+  }
+  #baking { padding: 22px 0 calc(var(--dock-height) + 21px); }
+  #baking-heading { font-size: clamp(40px, 10.8vw, 56px); }
+  :where(#baking) .handle { font-size: 14px; margin: 5px 0 0; gap: 6px; }
+  :where(#baking) .handle svg { width: 16px; }
+  :where(#baking) .handle span { font-size: 16px; }
+  :where(#baking) .book-stage { margin: 24px auto 0; padding: 0; }
+  :where(#baking) .book { width: min(100%, 470px); min-height: 0; aspect-ratio: auto; display: block; }
+  :where(#baking) .fabric {
+    inset: -1px -1px -3px;
+    border-radius: 8px;
+    background: repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 3px), #a94055;
+  }
+  :where(#baking) .fabric:before { inset: 3px; }
+  :where(#baking) .sheets {
+    inset: 5px 5px 8px;
+    background: linear-gradient(90deg, #e7d6b8, #fffbed 4%, transparent 12%), var(--sheet);
+    border-radius: 3px;
+    box-shadow:
+      0 2px #dfcca8,
+      0 3px #b69d7d,
+      0 4px #f4eccf;
+  }
+  :where(#baking) .sheets:before, :where(#baking) .sheets:after { display: none; }
+  :where(#baking) .picture { padding: 8.4% 11% 4%; }
+  :where(#baking) [data-bake='panna-cotta'] .dish { object-position: 50% 83%; }
+  :where(#baking) [data-bake='raspberry-cookies'] .jot { font-size: 5.1cqw; }
+  #baking .paging button { -webkit-tap-highlight-color: transparent; }
+  #baking .paging button:active { background: #efd2c660; }
+  :where(#baking) .dish { height: clamp(161px, min(62cqw, 27dvh), 285px); object-position: 50% 53%; }
+  :where(#baking) .print { padding: 2.45cqw 2.45cqw 1.3cqw; transform: rotate(-3deg); }
+  :where(#baking) .jot { min-height: 10.6cqw; font-size: clamp(16px, 5.5cqw, 22px); }
+  :where(#baking) .tape {
+    height: 10%;
+    background:
+      repeating-linear-gradient(90deg, #be435e50 0 5px, transparent 5px 10px),
+      repeating-linear-gradient(0deg, #be435e50 0 5px, transparent 5px 10px), #ffe6d9dc;
+  }
+  :where(#baking) .posy { top: clamp(102px, min(42cqw, 17dvh), 180px); width: 30%; left: -6.5%; bottom: auto; }
+  :where(#baking) .sprig { width: 28%; right: -4%; top: -3.6%; }
+  :where(#baking) .writing { padding: 3.8% 7.8% 4.5%; }
+  :where(#baking) .entry time { font-size: 12px; }
+  :where(#baking) .entry h3 { font-size: clamp(25px, 8.35cqw, 36px); line-height: 1.01; margin: 7px 0 0; }
+  :where(#baking) .entry h3 br { display: none; }
+  :where(#baking) .entry p {
+    font-size: clamp(15px, 4.52cqw, 17px);
+    line-height: 1.36;
+    margin: 10px 0 0;
+    max-width: none;
+  }
+  :where(#baking) .inkline { display: none; }
+  :where(#baking) .post { font-size: 14px; gap: 5px; }
+  :where(#baking) .post span { font-size: 16px; }
+  :where(#baking) .book-controls { position: relative; padding-top: 4px; margin-top: 1px; }
+  #baking .all-bakes { font-size: 14px; gap: 7px; }
+  :where(#baking) .all-bakes svg { width: 15px; }
+  :where(#baking) .paging { gap: 0; margin-right: -8px; }
+  :where(#baking) .paging svg { width: 21px; }
+  :where(#baking) .page-n { font-size: 12px; }
+  #baking .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 13px; }
+  #baking .photos button { font-size: 17px; }
+  #baking dialog { padding: 0 16px 20px; }
+  :where(#baking) .modal-top { padding: 12px 0; }
+}
+
+@media (max-width: 365px) {
+  :where(#baking) .jot { font-size: 5.3cqw; }
+  :where(#baking) .entry h3 { font-size: 8.5cqw; }
+  :where(#baking) .handle { font-size: 13px; }
+  :where(#baking) .handle span { display: none; }
+  #baking-heading { font-size: 36px; }
+  :where(#baking) .book-stage { margin-top: 20px; }
+  :where(#baking) .writing { padding-inline: 7.4%; }
+  #baking .all-bakes { font-size: 13px; gap: 5px; }
+  :where(#baking) .page-n { font-size: 11px; letter-spacing: -0.04em; }
+}
+
+@media (max-width: 800px) and (max-height: 770px) {
+  #baking { padding-top: 16px; }
+  :where(#baking) .book-stage { margin-top: 18px; }
+  :where(#baking) .dish { height: clamp(135px, min(54cqw, 22dvh), 198px); }
+  :where(#baking) .posy { top: clamp(75px, 12dvh, 100px); }
+  :where(#baking) .entry p { margin-top: 6px; line-height: 1.31; }
+  :where(#baking) .writing { padding-top: 2%; padding-bottom: 3%; }
+  :where(#baking) .entry h3 { margin-top: 4px; }
+}
+
+@media (max-width: 800px) and (max-height: 650px) {
+  :where(#baking) .picture { padding-block: 7.6% 2%; }
+  :where(#baking) .book-stage { margin-top: 14px; }
+  :where(#baking) .book-controls { padding-top: 0; }
+  #baking { padding-top: 10px; }
+  :where(#baking) .entry p { font-size: 14.5px; line-height: 1.28; }
+  :where(#baking) .posy { width: 27%; }
+  :where(#baking) .sprig { top: -2.6%; }
+}
+
+/* The rotating sheet is decorative. The original buttons stay live under it. */
+:where(#baking) .turn-layer,
+:where(#baking) .turn-cast,
+:where(#baking) .turn-stay,
+:where(#baking) .turn-strip,
+:where(#baking) .turn-surface,
+:where(#baking) .turn-tone {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+:where(#baking) .turn-layer { inset: 0; z-index: 2; overflow: visible; }
+:where(#baking) .turn-cast, :where(#baking) .turn-stay {
+  inset: 7px 9px 9px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+:where(#baking) .turn-stay { width: calc(50% - 9px); }
+:where(#baking) .turn-stay.right-page { left: 50%; }
+:where(#baking) .turn-surface {
+  background: var(--sheet);
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+:where(#baking) .turn-surface .picture { grid-column: 1; }
+:where(#baking) .turn-surface .writing { grid-column: 2; }
+:where(#baking) .turn-surface .print { transition: none; }
+:where(#baking) .turn-surface .sheets { box-shadow: none; }
+:where(#baking) .turn-strip {
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  contain: strict;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+:where(#baking) .turn-tone { inset: 0; }
+:where(#baking) .turn-layer .turn-blank {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 18px, #b69d7124 18px 19px), #fcf6e8;
+}
+:where(#baking) .turn-layer .turn-cast { will-change: background; }
+:where(#baking) .turn-layer .turn-leaf {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 2px 1.4px #5f381427);
+  pointer-events: none;
+}
+:where(#baking) .book.turning > .press { z-index: 3; }
+:where(#baking) .book.turning .print { transform: rotate(-3.8deg); transition: none; }
+:where(#baking) .book.turning { overflow-anchor: none; }
+:where(#baking) .book .picture { touch-action: pan-y pinch-zoom; }
+
+@media (max-width: 800px) {
+  :where(#baking) .turn-surface { display: block; }
+  :where(#baking) .turn-cast { inset: 5px 5px 8px; }
+  :where(#baking) .turn-layer { clip-path: inset(-72px 0 -72px 5px); }
+  :where(#baking) .book.turning .print { transform: rotate(-3deg); }
+  :where(#baking) .book.turning > .writing { clip-path: inset(0 0 var(--shorten, 0px) 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(#baking) .turn-layer { display: none; }
+}
+:where(#baking) .turn-stay.single-back { inset: 5px 5px 8px; width: auto; background: var(--sheet); }
+:where(#baking) .single-back .turn-surface { transform-origin: top; }
+
+/* Composite each face separately to avoid seams at the fold */
+:where(#baking) .turn-strip .turn-surface { will-change: transform; transform: translateZ(0); }
