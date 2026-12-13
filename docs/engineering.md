@@ -6,6 +6,8 @@ The [Baking journal](../src/components/Baking.astro) and its client controls sha
 
 The repository also ships a browser-ready portrait. Its runtime contract is the [manifest](../assets/avatar/manifest.json) and [playback guide](../assets/avatar/README.md). Accessory controllers and live chat are future consumers.
 
+[Contact](../src/components/Contact.astro) renders the postcard and links at build time. A small script enables copying. The [section portrait](decisions/section-portrait.md) shares the phone animation with the Engineering viewer. The [postcard styles](../src/styles/contact.css) keep the phone below the card on smaller screens.
+
 ## Trace a change
 
 1. The artist exports one GLB and one transparent WebP. Follow the playback guide to regenerate the manifest when either changes. Stage the pair and manifest together.

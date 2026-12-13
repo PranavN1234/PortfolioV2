@@ -4,10 +4,11 @@ import { relative, join } from 'node:path';
 import { preview } from 'astro';
 import { chromium } from 'playwright-core';
 import { checkBaking, checkNarrowJournal } from './baking.mjs';
+import { checkContact, checkNarrowContact } from './contact.mjs';
 
 const expected = new Set(['_headers', 'index.html', 'avatar/rest.webp', 'avatar/pranav.glb']);
-// Allow only the component entry scripts emitted by the viewer and journal.
-const componentScript = /^_astro\/(Engineering|Baking)\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/;
+// Allow only the component entry scripts emitted by the interactive sections.
+const componentScript = /^_astro\/(Engineering|Baking|Contact)\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/;
 for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true })) {
   if (entry.isDirectory()) continue;
   const path = relative('dist', join(entry.parentPath, entry.name)).split('\\').join('/');
@@ -44,6 +45,7 @@ mkdirSync('out/home', { recursive: true });
 try {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
+    await checkNarrowContact(browser, origin);
     await checkNarrowJournal(browser, origin);
     for (const width of [390, 1440]) {
       for (const mode of ['static', 'reduced', 'interactive', 'failed-wave']) {
@@ -64,6 +66,7 @@ try {
           await page.route('**/equip.*.webp', route => route.abort());
           await page.route('**/headphones.*.webp', route => route.abort());
           await page.route('**/chef-hat.*.webp', route => route.abort());
+          await page.route('**/phone.*.webp', route => route.abort());
           await page.route('**/panna-cotta.*.webp', route => route.abort());
         }
         assert.equal((await page.goto(origin)).status(), 200);
@@ -75,10 +78,10 @@ try {
         assert.ok(await page.locator('#journey').evaluate(section =>
           section.getBoundingClientRect().top >= innerHeight - 1), 'Journey peeks into the initial Home screen');
         assert.deepEqual(await page.locator('main > section').evaluateAll(nodes => nodes.map(el => el.id)),
-          ['home', 'journey', 'publications', 'engineering', 'baking']);
+          ['home', 'journey', 'publications', 'engineering', 'baking', 'contact']);
         for (const menu of ['.desktop-nav', '.mobile-menu']) {
           assert.deepEqual(await page.locator(menu + ' a[href]').evaluateAll(nodes => nodes.map(el => el.hash)),
-            ['#journey', '#publications', '#engineering', '#baking']);
+            ['#journey', '#publications', '#engineering', '#baking', '#contact']);
         }
         for (const name of ['My journey', 'Engineering']) {
           const link = page.locator('.explore a').filter({ hasText: name });
@@ -355,6 +358,8 @@ try {
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await checkBaking(page, width, mode);
+        await checkPalette(page);
+        await checkContact(page, width, mode);
         await checkPalette(page);
         await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
         await page.waitForURL('**/#home');

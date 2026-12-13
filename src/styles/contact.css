@@ -1,0 +1,379 @@
+:root { --contact-portrait-height: clamp(113px, 18dvh, 158px); }
+#contact {
+  --blue: #2048b1;
+  --sky: #cfdfff;
+  --white: #fff9eb;
+  scroll-margin-top: var(--header-height);
+  min-height: calc(100dvh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: clamp(24px, 4dvh, 42px) 0 0;
+}
+.contact-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+#contact-title {
+  margin: 0;
+  font-size: clamp(42px, 5.4vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 550;
+}
+#contact-title:after {
+  content: '';
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: 0.05em;
+  background: var(--berry);
+}
+.back-to-top,
+.contact-profiles a,
+.copy-address {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 550;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.back-to-top { margin-top: 12px; }
+.back-to-top svg,
+.copy-address svg,
+.outbound {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.back-to-top svg { color: var(--berry); }
+.back-to-top:hover,
+.contact-profiles a:hover,
+.copy-address:hover span,
+.email-link:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
+#contact .contact-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  flex: 1;
+  padding: clamp(25px, 5dvh, 58px) 0 clamp(60px, 9.1dvh, 118px);
+}
+.postcard-shell {
+  width: min(1110px, 125dvh, calc(100% - 214px));
+  min-width: min(860px, calc(100% - 214px));
+  container-type: inline-size;
+  position: relative;
+}
+.postcard {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  color: var(--white);
+  min-height: 49cqw;
+  display: grid;
+  grid-template-columns: 51.5% 48.5%;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: 'message add' 'social add';
+  background: var(--blue);
+  border-radius: 4px 3px 3px 5px;
+  box-shadow:
+    0 1px 0 #12347b,
+    0 3px #173375,
+    0 5px 5px #43302224,
+    0 17px 32px #4c422126;
+}
+.postcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+  background: url('../assets/contact/grain.webp');
+  mix-blend-mode: soft-light;
+  opacity: 0.26;
+}
+/* Cut out the centre so the airmail stripes stay on the edge. */
+@supports (mask-composite: exclude) {
+  .postcard::after {
+    content: '';
+    position: absolute;
+    inset: 0.85cqw;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      -55deg,
+      #cfddf4 0 1.18cqw,
+      transparent 1.2cqw 2.35cqw,
+      #82ace8 2.38cqw 3.56cqw,
+      transparent 3.58cqw 4.75cqw
+    );
+    border-radius: 1px;
+    padding: 0.47cqw;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.87;
+  }
+}
+
+.postcard-message { grid-area: message; padding: 5.55cqw 4cqw 0 6.2cqw; align-self: center; }
+.postcard-message h3 {
+  margin: 0;
+  font-size: clamp(48px, 7.55cqw, 94px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+.hello { display: block; width: 100%; height: auto; margin: 1.58cqw 0 0; }
+.postcard-message p {
+  font-size: clamp(16px, 2.03cqw, 25px);
+  line-height: 1.38;
+  letter-spacing: -0.023em;
+  max-width: 31ch;
+  margin: 3.7cqw 0 0;
+  text-wrap: pretty;
+}
+.contact-profiles {
+  grid-area: social;
+  padding: 2.8cqw 0 4.45cqw 6.2cqw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.6cqw;
+  align-items: center;
+  align-self: end;
+}
+.contact-profiles a { font-size: clamp(15px, 1.59cqw, 20px); gap: 0.46em; }
+.contact-profiles a > svg:first-child { width: 1.17em; }
+.contact-profiles .outbound { width: 1em; margin-left: -0.17em; color: var(--sky); }
+
+.postage {
+  position: absolute;
+  right: 5.55cqw;
+  top: 4.44cqw;
+  width: 31.5cqw;
+  height: 16.7cqw;
+  pointer-events: none;
+}
+.stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 13.5cqw;
+  height: auto;
+  transform: rotate(5.6deg);
+  filter: drop-shadow(0px 2px 1.5px #15214148);
+}
+.postmark {
+  position: absolute;
+  top: 3.9cqw;
+  right: 7.6cqw;
+  width: 23cqw;
+  height: auto;
+  transform: rotate(-12deg);
+  opacity: 0.83;
+}
+
+.recipient {
+  grid-area: add;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 4.8cqw 0;
+  padding: 16.4cqw 5.4cqw 0 4.8cqw;
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid #cfdfff92;
+}
+.recipient-line,
+.email-link {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 1px solid #cfdfffd9;
+  gap: 1.35cqw;
+  min-height: 6.5cqw;
+  padding: 1.4cqw 0 0.5cqw;
+}
+.recipient-line span {
+  font: normal clamp(14px, 1.58cqw, 19px)/1.2 var(--mono);
+  letter-spacing: -0.05em;
+  color: var(--sky);
+}
+.recipient-line strong {
+  font:
+    500 4.01cqw/1 'Bradley Hand',
+    'Segoe Print',
+    'Chalkboard SE',
+    cursive;
+  letter-spacing: -0.038em;
+  transform: rotate(-3deg);
+}
+.email-link {
+  align-items: center;
+  justify-content: space-between;
+  font-size: 3.08cqw;
+  min-height: max(44px, 6.5cqw);
+  line-height: 1.23;
+  letter-spacing: -0.034em;
+  font-weight: 500;
+}
+.email-link span { user-select: text; -webkit-user-select: text; cursor: text; overflow-wrap: anywhere; }
+.email-link svg { width: 0.91em; color: var(--sky); flex: none; stroke-width: 1.9; }
+.mail-actions { display: flex; align-items: center; margin-top: 1.84cqw; min-height: 44px; }
+.copy-address {
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: clamp(15px, 1.55cqw, 20px);
+  gap: 0.54em;
+}
+.copy-address svg { width: 1.16em; color: var(--sky); }
+
+#contact [hidden] { display: none; }
+.postcard :focus-visible { outline-color: var(--white); }
+.contact-still {
+  position: absolute;
+  bottom: var(--dock-bottom);
+  right: 0;
+  width: auto;
+  height: var(--contact-portrait-height);
+}
+#contact :is(a, button) { scroll-margin-top: calc(var(--header-height) + 12px); }
+/* Where the side margin is too narrow, reserve space below the postcard. */
+body:has(.section-dock:not([hidden])) .contact-still { visibility: hidden; }
+body:has(.desktop-nav a[href='#contact'][aria-current]) .section-dock {
+  --dock-right: clamp(20px, 3.1vw, 60px);
+  --dock-height: var(--contact-portrait-height);
+  background: none;
+  pointer-events: none;
+}
+
+@media (min-width: 1101px) {
+  .contact-still { right: calc(clamp(20px, 3.1vw, 60px) - 64px); }
+}
+
+@media (max-width: 1100px) {
+  body:has(.desktop-nav a[href='#contact'][aria-current]) { position: relative; }
+  body:has(.desktop-nav a[href='#contact'][aria-current]) .section-dock:not([hidden]) {
+    position: absolute;
+    bottom: var(--dock-bottom);
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .postcard-shell { width: min(100%, max(650px, 106dvh), 890px); min-width: 0; }
+  #contact .contact-scene { padding-bottom: calc(var(--contact-portrait-height) + var(--dock-bottom) + 14px); }
+  .recipient { padding-top: 17cqw; }
+  .postcard-message p { font-size: clamp(16px, 2.16cqw, 22px); }
+}
+
+@media (min-width: 1101px) and (max-height: 735px) {
+  #contact .contact-scene { padding: 20px 0 50px; }
+  #contact-title { font-size: clamp(44px, 8.8dvh, 74px); }
+  #contact { padding-top: 20px; }
+  .postcard-shell { width: min(calc(100% - 214px), max(842px, 127dvh)); min-width: 0; }
+}
+
+@media (max-width: 800px) {
+  :root { --contact-portrait-height: clamp(76px, 12.5dvh, 110px); }
+  body:has(.desktop-nav a[href='#contact'][aria-current]) .section-dock { --dock-right: 24.56px; }
+  body:has(.desktop-nav a[href='#contact'][aria-current]) .section-dock:not([hidden]) { bottom: 0; }
+  #contact { padding-top: 22px; }
+  #contact-title { font-size: clamp(36px, 10.8vw, 56px); }
+  .back-to-top { font-size: 14px; gap: 6px; margin: 4px 0 0; }
+  .back-to-top svg { width: 18px; }
+  #contact .contact-scene { padding: 22px 0 calc(var(--contact-portrait-height) + var(--dock-bottom) + 20px); }
+  .postcard-shell { min-width: 0; width: min(100%, 490px); }
+  .postcard {
+    grid-template-areas: 'message' 'add' 'social';
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+  }
+  .postcard:after {
+    inset: 1.8cqw;
+    padding: 1.05cqw;
+    background: repeating-linear-gradient(
+      -55deg,
+      #cfdfff 0 2.8cqw,
+      transparent 2.85cqw 5.7cqw,
+      #82ace8 5.75cqw 8.55cqw,
+      transparent 8.6cqw 11.4cqw
+    );
+  }
+  .postage { top: 5.9cqw; right: 7.4cqw; width: 35cqw; height: 30cqw; }
+  .stamp { width: 19.3cqw; transform: rotate(7.5deg); }
+  .postmark { width: 30cqw; top: 5cqw; right: 9.2cqw; }
+  .postcard-message { padding: 12cqw 8cqw 0; }
+  .postcard-message h3 { font-size: clamp(44px, 14.5cqw, 72px); }
+  .hello { margin-top: 4.2cqw; width: 93%; }
+  .postcard-message p { font-size: clamp(16px, 5.3cqw, 22px); line-height: 1.35; margin-top: 7.7cqw; }
+  .recipient { border: 0; margin: 0; padding: 6cqw 8cqw 0; }
+  .recipient-line { gap: 4cqw; padding: 1.9cqw 0 2cqw; }
+  .recipient-line strong { font-size: clamp(29px, 9.1cqw, 40px); }
+  .email-link { font-size: clamp(16px, 6.75cqw, 32px); padding: 2.85cqw 0 2.2cqw; min-height: 44px; }
+  .mail-actions { margin-top: 1.8cqw; }
+  .copy-address { font-size: clamp(15px, 4.7cqw, 18px); }
+  .contact-profiles { padding: 5cqw 8cqw 6.5cqw; gap: 6cqw; }
+  .contact-profiles a { font-size: clamp(14px, 4.6cqw, 18px); }
+}
+
+@media (max-width: 800px) and (max-height: 770px) {
+  #contact { padding-top: 12px; }
+  #contact .contact-scene { padding-top: 14px; }
+  .postcard-message { padding-top: 9cqw; }
+  .postcard-message h3 { font-size: 12.2cqw; }
+  .hello { width: 85%; margin-top: 3.2cqw; }
+  .postcard-message p { margin-top: 5.6cqw; line-height: 1.3; }
+  .recipient { padding-top: 3.6cqw; }
+  .contact-profiles { padding-top: 1cqw; padding-bottom: 5cqw; }
+  .postage { top: 5.1cqw; }
+  .stamp { width: 17cqw; }
+  .postmark { width: 26cqw; top: 3cqw; }
+}
+
+@media (max-width: 355px) {
+  .back-to-top { font-size: 13px; gap: 2px; }
+  .contact-top { gap: 10px; }
+  .contact-profiles { gap: 5.2cqw; }
+  .recipient-line strong { font-size: 26px; }
+  .hello { width: 95%; }
+  .postcard-message p { font-size: 15px; }
+}
+
+@media (max-width: 800px) and (max-height: 705px) {
+  :root { --contact-portrait-height: 72px; }
+  #contact .contact-scene { padding: 10px 0 calc(82px + var(--dock-bottom)); }
+  #contact { padding-top: 8px; }
+  .back-to-top { margin-top: 0; }
+  .postcard-message { padding-top: 8cqw; }
+  .postcard-message p { margin-top: 4.6cqw; }
+  .mail-actions { margin-top: 0; }
+  .contact-profiles { padding: 0 8cqw 4cqw; }
+  .recipient { padding-top: 2.2cqw; }
+}
+
+@media (max-width: 800px) and (max-height: 600px) {
+  :root { --contact-portrait-height: 60px; }
+  #contact .contact-scene { padding: 8px 0 calc(66px + var(--dock-bottom)); }
+  #contact { padding-top: 4px; }
+  .postcard-message p { margin-top: 4cqw; line-height: 1.23; }
+  .postcard-message h3 { font-size: 11.5cqw; }
+  .hello { width: 88%; margin-top: 3cqw; }
+  .recipient-line { padding-block: 1.6cqw; }
+}
+
+@media (max-width: 800px) and (min-width: 531px) {
+  .postcard-shell { width: min(100%, 440px); }
+}
+
+@media (forced-colors: active) {
+  .postcard { outline: 1px solid CanvasText; }
+  .postcard::before, .postcard::after { display: none; }
+  .hello path { fill: CanvasText; }
+  #contact :is(a, button) svg { color: inherit; }
+}

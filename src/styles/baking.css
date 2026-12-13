@@ -439,7 +439,7 @@ body:has(#baking dialog[open]) { overflow: hidden; }
     background: transparent;
     pointer-events: none;
     position: absolute;
-    bottom: 0;
+    bottom: var(--contact-height, 0px);
   }
   #baking { padding: 22px 0 calc(var(--dock-height) + 21px); }
   #baking-heading { font-size: clamp(40px, 10.8vw, 56px); }

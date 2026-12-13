@@ -40,6 +40,7 @@ export default function Portrait({ src }: { src: string }) {
     const publications = document.getElementById('publications')!;
     const engineering = document.getElementById('engineering')!;
     const baking = document.getElementById('baking')!;
+    const contact = document.getElementById('contact')!;
     const dock = document.querySelector<HTMLElement>('.section-dock')!;
     const catalogue = cataloguePortrait(dock);
     const neutral = dock.querySelector('img')!.src;
@@ -62,13 +63,16 @@ export default function Portrait({ src }: { src: string }) {
       const publicationsTop = publications.getBoundingClientRect().top - header.offsetHeight;
       const engineeringTop = engineering.getBoundingClientRect().top - header.offsetHeight;
       const bakingTop = baking.getBoundingClientRect().top - header.offsetHeight;
+      const contactTop = contact.getBoundingClientRect().top - header.offsetHeight;
       const viewport = innerHeight - header.offsetHeight;
       // Start removing the previous accessory just before the navigation changes.
       const cue = viewport * (reduced.current ? .45 : .60);
-      const pose = bakingTop < cue ? 'chef' : engineeringTop < cue ? 'headphones'
+      const pose = contactTop < cue ? 'phone' : bakingTop < cue ? 'chef' : engineeringTop < cue ? 'headphones'
         : publicationsTop < cue ? 'glasses' : 'backpack';
-      const section = bakingTop < viewport * .45 ? '#baking' : engineeringTop < viewport * .45 ? '#engineering'
-        : publicationsTop < viewport * .45 ? '#publications' : arrived ? '#journey' : '#home';
+      const threshold = viewport * .45;
+      const section = contactTop < threshold ? '#contact' : bakingTop < threshold ? '#baking'
+        : engineeringTop < threshold ? '#engineering' : publicationsTop < threshold ? '#publications'
+        : arrived ? '#journey' : '#home';
       if (activeSection !== section) {
         for (const link of navLinks) {
           if (link.hash === section) link.setAttribute('aria-current', 'location');
@@ -125,11 +129,17 @@ export default function Portrait({ src }: { src: string }) {
     surface?.addEventListener('contextlost', graphicsLost);
     window.addEventListener('scroll', placePortrait, { passive: true });
     window.addEventListener('resize', placePortrait);
-    const observer = new ResizeObserver(placePortrait);
+    const observer = new ResizeObserver(() => {
+      // The mobile chef rests at the bottom of the journal, just above Contact.
+      dock.style.setProperty('--contact-height', contact.offsetHeight + 'px');
+      placePortrait();
+    });
     observer.observe(backdrop);
     observer.observe(destination);
     observer.observe(publications);
     observer.observe(engineering);
+    observer.observe(baking);
+    observer.observe(contact);
     return () => {
       mounted.current = false;
       gesture.dispose();
