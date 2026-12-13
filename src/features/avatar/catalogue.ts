@@ -18,6 +18,10 @@ export const clips = {
 };
 type Pose = keyof typeof clips;
 
+// The Engineering inspector uses the source timing. Stage changes play
+// faster because a full swap can require two consecutive clips.
+const transitionDurationScale = .45;
+
 // Each strip starts at the same neutral pose. Track the visible accessory
 // separately from the destination so interrupted changes reverse in place.
 export function cataloguePortrait(dock: HTMLElement) {
@@ -75,7 +79,7 @@ export function cataloguePortrait(dock: HTMLElement) {
       function tick(now: number) {
         if (progress === 0) visible = pose!;
         const clip = clips[visible];
-        const delta = Math.min(80, Math.max(0, now - last)) / clip.duration;
+        const delta = Math.min(80, Math.max(0, now - last)) / (clip.duration * transitionDurationScale);
         last = now;
         progress = visible === pose ? Math.min(1, progress + delta) : Math.max(0, progress - delta);
         const image = visible === from ? outgoing : incoming;

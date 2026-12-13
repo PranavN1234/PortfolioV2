@@ -13,7 +13,12 @@ export function journeyGesture(surface: HTMLCanvasElement) {
     position = progress;
     surface.hidden = progress <= 0 || progress >= 1 || !frames;
     if (surface.hidden || !context || !frames) return;
-    const frame = Math.min(25, Math.floor(progress * 30));
+    // The first backpack sample has more space around the figure than the Home still.
+    // Match its framing while fading in, then relax the crop before docking.
+    const handoff = Math.min(1, progress / .16);
+    surface.parentElement!.style.setProperty('--equip-opacity', String(handoff));
+    surface.style.scale = String(1 + .13 * (1 - handoff));
+    const frame = Math.min(25, Math.floor(Math.max(0, progress - .08) * 34));
     if (frame === last) return;
     const { width, height } = surface;
     context.clearRect(0, 0, width, height);

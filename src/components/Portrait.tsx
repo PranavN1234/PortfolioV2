@@ -43,7 +43,8 @@ export default function Portrait({ src }: { src: string }) {
     const contact = document.getElementById('contact')!;
     const dock = document.querySelector<HTMLElement>('.section-dock')!;
     const catalogue = cataloguePortrait(dock);
-    const neutral = dock.querySelector('img')!.src;
+    const dockStill = dock.querySelector('img')!;
+    const neutral = dockStill.src;
     let initial = true;
     const navLinks = [...header.querySelectorAll<HTMLAnchorElement>('a[href]')];
     let activeSection = '';
@@ -81,9 +82,8 @@ export default function Portrait({ src }: { src: string }) {
         activeSection = section;
       }
       if (!arrived && !dock.hidden) {
-        const still = dock.querySelector('img')!;
-        still.src = neutral;
-        still.hidden = false;
+        dockStill.src = neutral;
+        dockStill.hidden = false;
         dock.querySelector('canvas')!.hidden = true;
       }
       void catalogue.show(arrived ? pose : null, reduced.current, initial);
@@ -100,12 +100,14 @@ export default function Portrait({ src }: { src: string }) {
         controls.current.style.opacity = String(reduced.current ? Number(!arrived) : 1 - progress);
         controls.current.inert = arrived;
       }
-      // Aim at the hold's position when Journey reaches the header.
-      const dockBox = hold.getBoundingClientRect();
-      const x = (dockBox.left + dockBox.width / 2 - (box.left + box.width / 2)) * blend;
-      const y = (innerHeight - parseFloat(getComputedStyle(dock).bottom) - box.bottom) * blend;
-      const scale = 1 + (dockBox.height / box.height - 1) * blend;
-      figure.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      if (!arrived) {
+        // The hidden dock retains its layout so the travelling portrait meets its actual image box.
+        const dockBox = dockStill.getBoundingClientRect();
+        const x = (dockBox.left + dockBox.width / 2 - (box.left + box.width / 2)) * blend;
+        const y = (dockBox.bottom - box.bottom) * blend;
+        const scale = 1 + (dockBox.height / box.height - 1) * blend;
+        figure.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      }
     }
     function applyPreference() {
       reduced.current = preference.matches;
@@ -129,11 +131,7 @@ export default function Portrait({ src }: { src: string }) {
     surface?.addEventListener('contextlost', graphicsLost);
     window.addEventListener('scroll', placePortrait, { passive: true });
     window.addEventListener('resize', placePortrait);
-    const observer = new ResizeObserver(() => {
-      // The mobile chef rests at the bottom of the journal, just above Contact.
-      dock.style.setProperty('--contact-height', contact.offsetHeight + 'px');
-      placePortrait();
-    });
+    const observer = new ResizeObserver(placePortrait);
     observer.observe(backdrop);
     observer.observe(destination);
     observer.observe(publications);
