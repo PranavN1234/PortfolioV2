@@ -42,13 +42,13 @@ button {
 }
 
 /* Fragment navigation focuses the section. Mark its heading at the reading position. */
-:is(#home, #journey, #publications):focus-visible {
+main > section:focus-visible {
   outline: none;
 }
-:is(#home, #journey, #publications):focus-visible :is(h1, h2) {
+main > section:focus-visible :is(h1, h2) {
   position: relative;
 }
-:is(#home, #journey, #publications):focus-visible :is(h1, h2)::before {
+main > section:focus-visible :is(h1, h2)::before {
   content: '';
   position: absolute;
   inset: .15em auto .08em -10px;
@@ -109,7 +109,7 @@ button {
   cursor: default;
 }
 
-.site-header a[href]:hover {
+.site-header a[href]:hover, .engineering:hover {
   text-decoration: underline;
   text-underline-offset: 7px;
 }
