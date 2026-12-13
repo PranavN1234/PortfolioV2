@@ -1,0 +1,79 @@
+---
+import Hello from '../assets/contact/hello.svg';
+import stamp from '../assets/contact/new-york.webp';
+import postmark from '../assets/contact/postmark.svg';
+import phone from '../assets/contact/phone-still.webp';
+import '../styles/contact.css';
+
+const email = 'pranavniyer@gmail.com';
+---
+<section id="contact" tabindex="-1" aria-labelledby="contact-title">
+  <div class="contact-top">
+    <h2 id="contact-title">Contact</h2>
+    <a class="back-to-top" href="#home">
+      Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>
+    </a>
+  </div>
+  <div class="contact-scene">
+    <div class="postcard-shell">
+      <div class="postcard">
+        <div class="postcard-message">
+          <h3>Say <Hello class="hello" role="img" aria-label="hello." /></h3>
+          <p>Have a project in mind or a recipe I should try? I’d love to hear from you.</p>
+        </div>
+        <div class="postage" aria-hidden="true">
+          <img class="stamp" src={stamp.src} width={stamp.width} height={stamp.height} alt="" loading="lazy" />
+          <img class="postmark" src={postmark.src} width="300" height="137" alt="" loading="lazy" />
+        </div>
+        <div class="recipient">
+          <div class="recipient-line"><span>To</span><strong>Pranav Iyer</strong></div>
+          <a href={`mailto:${email}`} class="email-link" draggable="false">
+            <span>{email}</span>
+            <svg class="outbound" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+          <div class="mail-actions">
+            <button class="copy-address" type="button" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h2"/></svg>
+              <span aria-live="polite" aria-atomic="true">Copy email</span>
+            </button>
+          </div>
+        </div>
+        <div class="contact-profiles">
+          <a href="https://github.com/PranavN1234" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.25c-3.25.7-3.94-1.39-3.94-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.6-.29-5.34-1.3-5.34-5.8 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.5.12-3.1 0 0 .98-.32 3.22 1.2A11.5 11.5 0 0 1 12 6.05c1 0 2 .13 2.92.4 2.23-1.51 3.21-1.2 3.21-1.2.65 1.6.24 2.8.12 3.1.75.82 1.2 1.87 1.2 3.15 0 4.51-2.75 5.5-5.36 5.79.42.36.79 1.07.79 2.16v3.28c0 .32.2.68.8.57A11.7 11.7 0 0 0 12 .5Z"/></svg>
+            GitHub
+            <svg class="outbound" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/pranavniyer/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.4 8.5v10h3.2v-10ZM6 4a1.88 1.88 0 1 0 0 3.76A1.88 1.88 0 1 0 6 4Zm4 5.5v10h3.2v-5.2q0-2.35 1.95-2.35 1.7 0 1.7 2.3v5.25H20v-5.8q0-4.5-3.85-4.5-2 0-3.07 1.75V9.5Z"/></svg>
+            LinkedIn
+            <svg class="outbound" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img src={phone.src} alt="" class="contact-still" width={phone.width} height={phone.height} loading="lazy" />
+</section>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#contact .copy-address')!;
+  const feedback = copy.querySelector('span')!;
+  const address = document.querySelector<HTMLElement>('#contact .email-link span')!;
+  const label = feedback.textContent;
+  let reset: number;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent!);
+      feedback.textContent = 'Copied!';
+    } catch {
+      const selection = window.getSelection();
+      selection?.selectAllChildren(address);
+      feedback.textContent = selection?.toString() === address.textContent
+        ? 'Email selected' : 'Select the email above';
+    }
+    window.clearTimeout(reset);
+    reset = window.setTimeout(() => { feedback.textContent = label; }, 2400);
+  });
+</script>

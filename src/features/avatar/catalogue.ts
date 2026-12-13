@@ -6,12 +6,15 @@ import headphonesSheet from '../../assets/engineering/headphones.webp?url';
 import headphonesStill from '../../assets/engineering/headphones-still.webp?url';
 import chefSheet from '../../assets/engineering/chef-hat.webp?url';
 import chefStill from '../../assets/baking/chef-hat-still.webp?url';
+import phoneSheet from '../../assets/engineering/phone.webp?url';
+import phoneStill from '../../assets/contact/phone-still.webp?url';
 
 export const clips = {
   backpack: { sheet: backpackSheet, still: backpackStill, cols: 13, rows: 2, frames: 26, duration: 1150 },
   glasses: { sheet: glassesSheet, still: glassesStill, cols: 5, rows: 5, frames: 25, duration: 2000 },
   headphones: { sheet: headphonesSheet, still: headphonesStill, cols: 5, rows: 5, frames: 25, duration: 2000 },
   chef: { sheet: chefSheet, still: chefStill, cols: 5, rows: 5, frames: 25, duration: 2000 },
+  phone: { sheet: phoneSheet, still: phoneStill, cols: 5, rows: 5, frames: 25, duration: 4000 / 3 },
 };
 type Pose = keyof typeof clips;
 

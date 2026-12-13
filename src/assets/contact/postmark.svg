@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 137">
+<defs><path id="arc1" d="M22 69A46 46 0 0 1 114 69"/><path id="arc2" d="M14 65A54 54 0 0 0 122 65"/></defs>
+<g stroke="#0c265d" fill="none"><circle cx="68" cy="68" r="64" stroke-width="2.7"/><circle cx="68" cy="68" r="59.5" stroke-width="1.1"/><circle cx="68" cy="68" r="39.5" stroke-width="2.5"/></g>
+<g fill="#0c265d" font-family="Arial,sans-serif" text-anchor="middle" font-size="14" font-weight="bold" letter-spacing="3"><text><textPath href="#arc1" startOffset="50%">BROOKLYN</textPath></text><text><textPath href="#arc2" startOffset="50%">NEW YORK</textPath></text>
+<circle cx="18" cy="68" r="3"/><circle cx="118" cy="68" r="3"/>
+<path d="M39 65l6 3 16-5-11-12 5-2 18 11 15-4q9-2 10 2t-9 7l-13 4-11 20-5 1 4-18-16 4-9-7Z"/></g>
+<g stroke="#0c265d" stroke-width="2.6" fill="none"><path d="M130 39q23-12 47 0t47 0t47 0t25 1"/><path d="M130 53q23-12 47 0t47 0t47 0t25 1"/><path d="M130 67q23-12 47 0t47 0t47 0t25 1"/><path d="M130 81q23-12 47 0t47 0t47 0t25 1"/><path d="M130 95q23-12 47 0t47 0t47 0t25 1"/></g></svg>

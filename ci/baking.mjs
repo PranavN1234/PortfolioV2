@@ -4,7 +4,6 @@ export async function checkBaking(page, width, mode) {
   const menu = page.locator('.mobile-menu');
   if (width === 390) await menu.locator('summary').click();
   const nav = page.getByRole('navigation', { name: 'Portfolio' });
-  assert.equal(await nav.getByText('Contact').getAttribute('aria-disabled'), 'true');
   await nav.getByRole('link', { name: 'Baking' }).click();
   await page.waitForURL('**/#baking');
   const section = page.locator('#baking');
@@ -106,11 +105,12 @@ export async function checkNarrowJournal(browser, origin) {
     assert.ok(await page.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect();
       const controls = rect('.book-controls');
+      const portrait = rect('.section-dock img');
       return document.documentElement.scrollWidth <= innerWidth
         && rect('.book-controls button:last-child').right <= rect('.book').right
-        && controls.bottom <= rect('.section-dock img').top
+        && controls.bottom <= portrait.top && portrait.bottom <= rect('#baking').bottom
         && rect('.sprig').bottom < rect('.entry h3').top;
-    }), 'Narrow journal must keep controls clear of the portrait and flowers clear of the title');
+    }), 'Keep the chef between the journal controls and Contact, and clear the title of flowers');
     await page.screenshot({ path: 'out/home/320-baking.png' });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await tapButton(page.getByRole('button', { name: 'Next bake' }));

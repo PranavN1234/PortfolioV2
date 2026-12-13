@@ -4,7 +4,7 @@ Open the **Home page** CodeTour in VS Code to follow these files beside the code
 
 ## Start with the HTML
 
-[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering links to the wave example after Publications. Baking opens the journal after Engineering. Contact remains inactive.
+[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering links to the wave example after Publications. Baking opens the journal after Engineering. Contact opens the postcard after Baking.
 
 ## Follow the responsive layout
 
@@ -29,6 +29,10 @@ Follow My journey or scroll toward the station map. The portrait shrinks toward 
 Choose an animation or use the arrows above the sheet. The [sprite list](../src/features/engineering/sprites.ts) reuses the three section clips. The chef’s hat, tie and phone use 25 evenly spaced samples of each matching [avatar clip](../assets/avatar/README.md), including both endpoints. The viewer rearranges accessory frames into seven columns so the backpack’s wide strip fits the same space as the wave. Only the latest selection can replace the preview.
 
 The corner portrait uses [the section controller](../src/features/avatar/catalogue.ts). Scroll from Publications to Engineering to see the glasses come off before the headphones go on. Reverse direction during removal to check that the portrait returns to the glasses from its current pose.
+
+## Use the postcard
+
+Open Contact from either menu. The [postcard](../src/components/Contact.astro) uses one address for the visible text, email link and copy action. Try Copy email with clipboard access blocked to select the text for manual copying. Back to top returns to the introduction. The [Contact checks](../ci/contact.mjs) simulate both clipboard outcomes without sending mail or changing the system clipboard.
 
 ## Read the checks
 
