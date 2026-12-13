@@ -3,10 +3,11 @@ import { mkdirSync, readdirSync } from 'node:fs';
 import { relative, join } from 'node:path';
 import { preview } from 'astro';
 import { chromium } from 'playwright-core';
+import { checkBaking, checkNarrowJournal } from './baking.mjs';
 
 const expected = new Set(['_headers', 'index.html', 'avatar/rest.webp', 'avatar/pranav.glb']);
-// Astro emits an entry script for the viewer that shares Home's wave module.
-const componentScript = /^_astro\/Engineering\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/;
+// Allow only the component entry scripts emitted by the viewer and journal.
+const componentScript = /^_astro\/(Engineering|Baking)\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/;
 for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true })) {
   if (entry.isDirectory()) continue;
   const path = relative('dist', join(entry.parentPath, entry.name)).split('\\').join('/');
@@ -16,12 +17,34 @@ for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true }
 }
 assert.equal(expected.size, 0, `Missing website output: ${[...expected].join(', ')}`);
 
+// Activating Baking used to recolor the whole document, including the sticky header.
+async function checkPalette(page) {
+  const colors = await page.evaluate(() => {
+    const style = selector => getComputedStyle(document.querySelector(selector));
+    return {
+      page: style('html').backgroundColor,
+      header: style('.site-header').backgroundColor,
+      journey: style('.station-card').backgroundColor,
+      publication: style('.paper-record').backgroundColor,
+      heading: style('#baking-heading').color,
+      accent: getComputedStyle(document.querySelector('#baking-heading'), '::after').backgroundColor,
+    };
+  });
+  const ivory = 'rgb(255, 250, 239)';
+  const vanilla = 'rgb(255, 244, 219)';
+  assert.deepEqual(colors, {
+    page: ivory, header: ivory, journey: vanilla, publication: vanilla,
+    heading: 'rgb(33, 38, 33)', accent: 'rgb(174, 33, 66)',
+  });
+}
+
 const server = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
 const origin = `http://127.0.0.1:${server.port}`;
 mkdirSync('out/home', { recursive: true });
 try {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
+    await checkNarrowJournal(browser, origin);
     for (const width of [390, 1440]) {
       for (const mode of ['static', 'reduced', 'interactive', 'failed-wave']) {
         const page = await browser.newPage({
@@ -40,18 +63,23 @@ try {
         if (mode === 'failed-wave') {
           await page.route('**/equip.*.webp', route => route.abort());
           await page.route('**/headphones.*.webp', route => route.abort());
+          await page.route('**/chef-hat.*.webp', route => route.abort());
+          await page.route('**/panna-cotta.*.webp', route => route.abort());
         }
         assert.equal((await page.goto(origin)).status(), 200);
         await page.getByRole('heading', { level: 1, name: 'Hey, I’m Pranav.' }).waitFor();
+        await checkPalette(page);
         const portrait = page.getByRole('img', { name: 'Portrait of Pranav Iyer' });
         assert.ok(await portrait.evaluate(image => image.complete && image.naturalWidth > 0), 'Still portrait failed to load');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.ok(await page.locator('#journey').evaluate(section =>
           section.getBoundingClientRect().top >= innerHeight - 1), 'Journey peeks into the initial Home screen');
         assert.deepEqual(await page.locator('main > section').evaluateAll(nodes => nodes.map(el => el.id)),
-          ['home', 'journey', 'publications', 'engineering']);
-        assert.deepEqual(await page.locator('.desktop-nav a[href]').evaluateAll(nodes => nodes.map(el => el.hash)),
-          ['#journey', '#publications', '#engineering']);
+          ['home', 'journey', 'publications', 'engineering', 'baking']);
+        for (const menu of ['.desktop-nav', '.mobile-menu']) {
+          assert.deepEqual(await page.locator(menu + ' a[href]').evaluateAll(nodes => nodes.map(el => el.hash)),
+            ['#journey', '#publications', '#engineering', '#baking']);
+        }
         for (const name of ['My journey', 'Engineering']) {
           const link = page.locator('.explore a').filter({ hasText: name });
           assert.equal(await link.getAttribute('aria-disabled'), null);
@@ -326,6 +354,8 @@ try {
           }
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await checkBaking(page, width, mode);
+        await checkPalette(page);
         await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
         await page.waitForURL('**/#home');
         await portrait.waitFor();

@@ -1,6 +1,5 @@
 import { clips } from '../avatar/catalogue';
 import { wave } from '../avatar/waveLayout';
-import chef from '../../assets/engineering/chef-hat.webp?url';
 import tie from '../../assets/engineering/tie.webp?url';
 import phone from '../../assets/engineering/phone.webp?url';
 
@@ -10,7 +9,7 @@ export const sprites = [
   { id: 'backpack', name: 'Backpack', ...clips.backpack },
   { id: 'glasses', name: 'Glasses', ...clips.glasses },
   { id: 'headphones', name: 'Headphones', ...clips.headphones },
-  { id: 'chef-hat', name: 'Chef’s hat', ...accessory, sheet: chef },
+  { id: 'chef-hat', name: 'Chef’s hat', ...clips.chef },
   { id: 'tie', name: 'Tie', ...accessory, sheet: tie },
   { id: 'phone', name: 'Phone', ...accessory, sheet: phone, duration: 4000 / 3 },
 ];

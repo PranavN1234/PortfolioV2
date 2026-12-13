@@ -2,6 +2,8 @@
 
 Astro builds Home in `src/pages/index.astro`. The page displays the selected Figma still while its React portrait control hydrates. Wave loads a sheet of transparent frames from the matching Blender render on first activation. The [Home walkthrough](home-walkthrough.md) explains responsive styles, failure handling and proposed scroll behavior. The [site runtime decision](decisions/site-runtime.md) records the future server boundary.
 
+The [Baking journal](../src/components/Baking.astro) and its client controls share [one ordered list](../src/features/baking/bakes.ts) of entries and local WebP images. Keep the original photos outside the repository. The [page turn](decisions/baking-journal.md) uses the browser layout and the portrait reuses the chef’s hat sheet from Engineering.
+
 The repository also ships a browser-ready portrait. Its runtime contract is the [manifest](../assets/avatar/manifest.json) and [playback guide](../assets/avatar/README.md). Accessory controllers and live chat are future consumers.
 
 ## Trace a change
