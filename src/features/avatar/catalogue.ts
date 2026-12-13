@@ -2,12 +2,12 @@ import backpackSheet from '../../assets/journey/equip.webp?url';
 import backpackStill from '../../assets/journey/hold.webp?url';
 import glassesSheet from '../../assets/publications/glasses.webp?url';
 import glassesStill from '../../assets/publications/glasses-still.webp?url';
-import headphonesSheet from '../../assets/engineering/headphones.webp?url';
-import headphonesStill from '../../assets/engineering/headphones-still.webp?url';
-import chefSheet from '../../assets/engineering/chef-hat.webp?url';
-import chefStill from '../../assets/baking/chef-hat-still.webp?url';
-import phoneSheet from '../../assets/engineering/phone.webp?url';
-import phoneStill from '../../assets/contact/phone-still.webp?url';
+import headphonesSheet from '../../../.astro/portrait/headphones.webp?url';
+import headphonesStill from '../../../.astro/portrait/headphones-still.webp?url';
+import chefSheet from '../../../.astro/portrait/chef-hat.webp?url';
+import chefStill from '../../../.astro/portrait/chef-hat-still.webp?url';
+import phoneSheet from '../../../.astro/portrait/phone.webp?url';
+import phoneStill from '../../../.astro/portrait/phone-still.webp?url';
 
 export const clips = {
   backpack: { sheet: backpackSheet, still: backpackStill, cols: 13, rows: 2, frames: 26, duration: 1150 },
@@ -17,6 +17,10 @@ export const clips = {
   phone: { sheet: phoneSheet, still: phoneStill, cols: 5, rows: 5, frames: 25, duration: 4000 / 3 },
 };
 type Pose = keyof typeof clips;
+
+// The Engineering inspector uses the source timing. Stage changes play
+// faster because a full swap can require two consecutive clips.
+const transitionDurationScale = .45;
 
 // Each strip starts at the same neutral pose. Track the visible accessory
 // separately from the destination so interrupted changes reverse in place.
@@ -75,7 +79,7 @@ export function cataloguePortrait(dock: HTMLElement) {
       function tick(now: number) {
         if (progress === 0) visible = pose!;
         const clip = clips[visible];
-        const delta = Math.min(80, Math.max(0, now - last)) / clip.duration;
+        const delta = Math.min(80, Math.max(0, now - last)) / (clip.duration * transitionDurationScale);
         last = now;
         progress = visible === pose ? Math.min(1, progress + delta) : Math.max(0, progress - delta);
         const image = visible === from ? outgoing : incoming;

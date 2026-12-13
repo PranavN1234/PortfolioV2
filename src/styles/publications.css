@@ -119,6 +119,7 @@
 
 .publications-still, .engineering-still, .baking-still { position: absolute; right: 0; bottom: var(--dock-bottom); width: auto; height: var(--dock-height); }
 .section-dock { position: fixed; z-index: 3; right: var(--dock-right); bottom: var(--dock-bottom); height: var(--dock-height); aspect-ratio: 4/5; pointer-events: none; }
+.section-dock[hidden] { display: block; visibility: hidden; }
 .section-dock img, .section-dock canvas { width: 100%; height: 100%; }
 body:has(.section-dock:not([hidden])) :is(.publications-still, .engineering-still, .baking-still, .journey-portrait) { visibility: hidden; }
 .site-header a[aria-current] { text-decoration: underline; text-decoration-color: var(--berry); text-underline-offset: 7px; }
@@ -132,7 +133,7 @@ body:has(.section-dock:not([hidden])) :is(.publications-still, .engineering-stil
   html:has(.section-dock:not([hidden])) {
     scroll-padding-bottom: calc(var(--dock-height) + var(--dock-bottom) + 10px);
   }
-  .section-dock:not([hidden]) {
+  .section-dock, .section-dock[hidden] {
     inset: auto 0 0;
     display: flex;
     justify-content: flex-end;
