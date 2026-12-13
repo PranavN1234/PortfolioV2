@@ -100,8 +100,18 @@ export async function checkNarrowJournal(browser, origin) {
     await page.getByRole('heading', { name: 'Strawberry panna cotta' }).waitFor();
     assert.ok(await page.locator('#baking .viewer').isHidden());
 
-    await page.getByRole('button', { name: 'All bakes' }).tap();
-    await page.getByRole('button', { name: /Raspberry & white/ }).tap();
+    // Let Playwright check stability after scrolling, before sending the touch.
+    async function tapButton(button) {
+      await button.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await button.tap();
+    }
+    await tapButton(page.getByRole('button', { name: 'All bakes' }));
+    const collection = page.getByRole('dialog', { name: 'All bakes' });
+    await collection.waitFor();
+    const cookies = 'Raspberry & white chocolate cookies';
+    await tapButton(collection.getByRole('button', { name: cookies }));
+    await collection.waitFor({ state: 'hidden' });
+    await page.getByRole('heading', { name: cookies }).waitFor();
     await page.locator('#baking .dish').evaluate(image => image.decode());
     await page.locator('#baking').evaluate(section => section.scrollIntoView());
     assert.ok(await page.evaluate(() => {
@@ -114,7 +124,7 @@ export async function checkNarrowJournal(browser, origin) {
     }), 'Narrow journal must keep controls clear of the portrait and flowers clear of the title');
     await page.screenshot({ path: 'out/home/320-baking.png' });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.getByRole('button', { name: 'Next bake' }).tap();
+    await tapButton(page.getByRole('button', { name: 'Next bake' }));
     await page.locator('.turn-layer').waitFor();
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('.turn-layer').waitFor({ state: 'detached' });
