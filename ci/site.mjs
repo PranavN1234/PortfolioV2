@@ -1,3 +1,4 @@
+import './portrait.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync } from 'node:fs';
 import { relative, join } from 'node:path';

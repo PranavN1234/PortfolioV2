@@ -1,6 +1,6 @@
 import { clips } from '../avatar/catalogue';
 import { wave } from '../avatar/waveLayout';
-import tie from '../../assets/engineering/tie.webp?url';
+import tie from '../../../.astro/portrait/tie.webp?url';
 
 const accessory = { cols: 5, rows: 5, frames: 25, duration: 2000 };
 export const sprites = [

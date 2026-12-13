@@ -2,12 +2,12 @@ import backpackSheet from '../../assets/journey/equip.webp?url';
 import backpackStill from '../../assets/journey/hold.webp?url';
 import glassesSheet from '../../assets/publications/glasses.webp?url';
 import glassesStill from '../../assets/publications/glasses-still.webp?url';
-import headphonesSheet from '../../assets/engineering/headphones.webp?url';
-import headphonesStill from '../../assets/engineering/headphones-still.webp?url';
-import chefSheet from '../../assets/engineering/chef-hat.webp?url';
-import chefStill from '../../assets/baking/chef-hat-still.webp?url';
-import phoneSheet from '../../assets/engineering/phone.webp?url';
-import phoneStill from '../../assets/contact/phone-still.webp?url';
+import headphonesSheet from '../../../.astro/portrait/headphones.webp?url';
+import headphonesStill from '../../../.astro/portrait/headphones-still.webp?url';
+import chefSheet from '../../../.astro/portrait/chef-hat.webp?url';
+import chefStill from '../../../.astro/portrait/chef-hat-still.webp?url';
+import phoneSheet from '../../../.astro/portrait/phone.webp?url';
+import phoneStill from '../../../.astro/portrait/phone-still.webp?url';
 
 export const clips = {
   backpack: { sheet: backpackSheet, still: backpackStill, cols: 13, rows: 2, frames: 26, duration: 1150 },
