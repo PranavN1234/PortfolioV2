@@ -102,6 +102,21 @@
 .doi { align-items: center; margin: 6px clamp(18px, 2.2vw, 36px) 2px; padding: 0; border-top: 1px solid #ded5c3; }
 .doi a:hover, .doi a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .topic-list a:focus-visible { outline-offset: -3px; }
+
+/* Only pair the columns when the index controls one visible paper. */
+@media (width > 620px) {
+  .catalogue[data-enhanced] { align-items: stretch; }
+  .catalogue[data-enhanced] .subject-index { display: flex; flex-direction: column; }
+  .catalogue[data-enhanced] .topic-list { display: grid; flex: auto; }
+  .catalogue[data-enhanced] .records { display: grid; }
+  .catalogue[data-enhanced] .paper-record:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+  }
+  .catalogue[data-enhanced] .record-entry { flex: auto; }
+}
+
 .publications-still, .engineering-still, .baking-still { position: absolute; right: 0; bottom: var(--dock-bottom); width: auto; height: var(--dock-height); }
 .section-dock { position: fixed; z-index: 3; right: var(--dock-right); bottom: var(--dock-bottom); height: var(--dock-height); aspect-ratio: 4/5; pointer-events: none; }
 .section-dock img, .section-dock canvas { width: 100%; height: 100%; }

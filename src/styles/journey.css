@@ -27,7 +27,6 @@
   display: grid;
   grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.5fr);
   grid-template-areas: 'card map';
-  align-items: start;
   gap: clamp(18px, 3vw, 38px);
 }
 .journey-plan {
@@ -192,17 +191,31 @@
 }
 .station-card {
   display: none;
+  flex-direction: column;
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
   background: var(--card-paper);
   overflow: hidden;
+}
+@container (width > 640px) {
+  /* Size the shared row to the tallest stop so the tracks stay put on selection. */
+  .station-details { display: grid; }
+  .station-card {
+    grid-area: 1 / 1;
+    display: flex;
+    visibility: hidden;
+  }
+  .station-copy { margin-block: auto; }
+  .journey-plan { display: flex; flex-direction: column; }
+  .station-map { flex: 1 0 auto; }
 }
 .journey-board:has(input[value='nyu']:checked) #card-nyu,
 .journey-board:has(input[value='it']:checked) #card-it,
 .journey-board:has(input[value='bank']:checked) #card-bank,
 .journey-board:has(input[value='amazon']:checked) #card-amazon,
 .journey-board:has(input[value='vit']:checked) #card-vit {
-  display: block;
+  display: flex;
+  visibility: visible;
 }
 .station-copy {
   padding: 17px clamp(14px, 2cqw, 21px) 15px;

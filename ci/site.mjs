@@ -18,6 +18,13 @@ for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true }
 }
 assert.equal(expected.size, 0, `Missing website output: ${[...expected].join(', ')}`);
 
+async function checkPanelEdges(left, right, label, last = left) {
+  const [top, bottom, panel] = await Promise.all([left.boundingBox(), last.boundingBox(), right.boundingBox()]);
+  const height = bottom.y + bottom.height - top.y;
+  assert.ok(Math.abs(top.y - panel.y) < 1 && Math.abs(bottom.y + bottom.height - panel.y - panel.height) < 1,
+    `${label} should align at both edges (${height}px and ${panel.height}px)`);
+}
+
 // Activating Baking used to recolor the whole document, including the sticky header.
 async function checkPalette(page) {
   const colors = await page.evaluate(() => {
@@ -196,6 +203,7 @@ try {
           await radio.check();
           assert.equal(await selectedCard.getAttribute('id'), 'card-' + id);
           assert.equal(await selectedCard.count(), 1);
+          if (width === 1440) await checkPanelEdges(selectedCard, page.locator('.journey-plan'), 'Journey ' + id);
           assert.ok(await selectedCard.locator('img').evaluate(async image => {
             await image.decode();
             return image.naturalWidth > 0;
@@ -252,6 +260,10 @@ try {
           }
           const card = cards.nth(i);
           assert.ok(await card.isVisible());
+          if (width === 1440 && mode !== 'static') {
+            await checkPanelEdges(page.locator('.index-head'), card, 'Publication ' + (i + 1),
+              page.locator('.topic-list a').last());
+          }
           assert.equal(await card.locator('.paper-link').getAttribute('href'),
             i ? 'https://ieeexplore.ieee.org/document/' + source : 'https://doi.org/' + source);
           assert.equal((await card.locator('.record-top').innerText()).includes('IEEE'), i > 0);
