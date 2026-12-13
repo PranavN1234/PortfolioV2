@@ -76,7 +76,7 @@ export async function checkBaking(page, width, mode) {
 
 export async function checkNarrowJournal(browser, origin) {
   const page = await browser.newPage({
-    viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: 'reduce',
+    viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
   });
   const requests = [];
   const errors = [];
@@ -87,25 +87,14 @@ export async function checkNarrowJournal(browser, origin) {
     await page.locator('.section-dock img[src*="chef-hat-still"]:visible').waitFor();
     assert.ok(requests.every(url => !/\/(chef-hat|headphones|glasses|wave|equip)\.[^/]+\.webp$|\.glb$/.test(url)));
     assert.ok(requests.every(url => !url.includes('instagram.com')));
-    const print = page.locator('#baking .print');
-    const { x, y, width, height } = await print.boundingBox();
-    const touch = await page.context().newCDPSession(page);
-    for (let i = 0; i < 6; i++) {
-      await touch.send('Input.dispatchTouchEvent', {
-        type: i ? 'touchMove' : 'touchStart',
-        touchPoints: [{ x: x + width * (.8 - .1 * i), y: y + height / 2 }],
-      });
-    }
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.getByRole('heading', { name: 'Strawberry panna cotta' }).waitFor();
-    assert.ok(await page.locator('#baking .viewer').isHidden());
 
     // Let Playwright check stability after scrolling, before sending the touch.
     async function tapButton(button) {
       await button.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await button.tap();
     }
-    await tapButton(page.getByRole('button', { name: 'All bakes' }));
+    const all = page.getByRole('button', { name: 'All bakes' });
+    await tapButton(all);
     const collection = page.getByRole('dialog', { name: 'All bakes' });
     await collection.waitFor();
     const cookies = 'Raspberry & white chocolate cookies';
@@ -129,6 +118,27 @@ export async function checkNarrowJournal(browser, origin) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('.turn-layer').waitFor({ state: 'detached' });
     assert.equal(await page.locator('#baking .entry h3').textContent(), 'Banana bread');
+
+    // Finish with the swipe so Chrome can handle its release separately from the taps.
+    const print = page.locator('#baking .print');
+    await print.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await print.boundingBox();
+    const touch = await page.context().newCDPSession(page);
+    for (let i = 0; i < 6; i++) {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: i ? 'touchMove' : 'touchStart',
+        touchPoints: [{ x: x + width * (.8 - .1 * i), y: y + height / 2 }],
+      });
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const hazelnut = 'Chocolate hazelnut cookies';
+    await page.getByRole('heading', { name: hazelnut }).waitFor();
+    assert.ok(await page.locator('#baking .viewer').isHidden());
+
+    // A swipe must suppress the print's click without disabling the index.
+    await all.click();
+    await collection.waitFor();
+    assert.equal(await collection.getByRole('button', { name: hazelnut }).getAttribute('aria-current'), 'true');
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
