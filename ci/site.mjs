@@ -5,10 +5,13 @@ import { preview } from 'astro';
 import { chromium } from 'playwright-core';
 
 const expected = new Set(['_headers', 'index.html', 'avatar/rest.webp', 'avatar/pranav.glb']);
+// Astro emits an entry script for the viewer that shares Home's wave module.
+const componentScript = /^_astro\/Engineering\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/;
 for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true })) {
   if (entry.isDirectory()) continue;
   const path = relative('dist', join(entry.parentPath, entry.name)).split('\\').join('/');
-  assert.ok(entry.isFile() && (expected.delete(path) || /^_astro\/[\w-]+\.[\w-]+\.(js|css|svg|png|webp)$/.test(path)),
+  assert.ok(entry.isFile() && (expected.delete(path) || componentScript.test(path)
+    || /^_astro\/[\w-]+\.[\w-]+\.(js|css|svg|png|webp)$/.test(path)),
     `Unexpected website output: ${path}`);
 }
 assert.equal(expected.size, 0, `Missing website output: ${[...expected].join(', ')}`);
@@ -34,7 +37,10 @@ try {
         });
         page.on('request', request => requests.push(request.url()));
         if (mode !== 'interactive') await page.route('**/wave.*.webp', route => route.abort());
-        if (mode === 'failed-wave') await page.route('**/equip.*.webp', route => route.abort());
+        if (mode === 'failed-wave') {
+          await page.route('**/equip.*.webp', route => route.abort());
+          await page.route('**/headphones.*.webp', route => route.abort());
+        }
         assert.equal((await page.goto(origin)).status(), 200);
         await page.getByRole('heading', { level: 1, name: 'Hey, I’m Pranav.' }).waitFor();
         const portrait = page.getByRole('img', { name: 'Portrait of Pranav Iyer' });
@@ -42,14 +48,19 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.ok(await page.locator('#journey').evaluate(section =>
           section.getBoundingClientRect().top >= innerHeight - 1), 'Journey peeks into the initial Home screen');
+        assert.deepEqual(await page.locator('main > section').evaluateAll(nodes => nodes.map(el => el.id)),
+          ['home', 'journey', 'publications', 'engineering']);
+        assert.deepEqual(await page.locator('.desktop-nav a[href]').evaluateAll(nodes => nodes.map(el => el.hash)),
+          ['#journey', '#publications', '#engineering']);
         for (const name of ['My journey', 'Engineering']) {
           const link = page.locator('.explore a').filter({ hasText: name });
-          assert.equal(await link.getAttribute('aria-disabled'), name === 'Engineering' ? 'true' : null);
-          assert.equal(await link.getAttribute('href'), name === 'Engineering' ? null : '#journey');
+          assert.equal(await link.getAttribute('aria-disabled'), null);
+          assert.equal(await link.getAttribute('href'), name === 'Engineering' ? '#engineering' : '#journey');
           const box = await link.boundingBox();
           assert.ok(box.y + box.height < (width === 390 ? 605 : 598), `${name} must be visible before scrolling`);
         }
-        assert.ok(requests.every(url => !/(wave|equip)\.[^/]+\.webp$|\.glb$/.test(url)), 'Wave assets downloaded before activation');
+        assert.ok(requests.every(url => !/(wave|equip|headphones|chef-hat|tie|phone)\.[^/]+\.webp$|\.glb$/.test(url)),
+          'Animation assets downloaded before activation');
         if (mode === 'static') {
           await page.keyboard.press('Tab');
           await page.keyboard.press('Enter');
@@ -220,7 +231,8 @@ try {
             return !image.hidden && image.complete && image.currentSrc.includes('glasses-still');
           });
           const before = await dock.boundingBox();
-          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          await page.locator('#publications').evaluate(section =>
+            scrollBy(0, section.getBoundingClientRect().bottom - innerHeight));
           assert.deepEqual(await dock.boundingBox(), before);
           if (mode === 'interactive') {
             await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
@@ -229,6 +241,89 @@ try {
             await page.screenshot({ path: 'out/home/' + width + '-publications.png', animations: 'disabled' });
           }
           if (mode === 'reduced') assert.ok(requests.every(url => !/\/glasses\.[^/]+\.webp$/.test(url)));
+        }
+        if (width === 390 && mode !== 'static') await page.locator('.mobile-menu summary').click();
+        await page.getByRole('navigation', { name: 'Portfolio' }).getByRole('link', { name: 'Engineering' }).click();
+        await page.waitForURL('**/#engineering');
+        const engineering = page.getByRole('region', { name: 'Engineering' });
+        await engineering.getByRole('heading', { name: 'How I built the wave' }).waitFor();
+        const sheet = engineering.locator('img.wave-sheet');
+        await sheet.evaluate(image => image.decode());
+        if (mode === 'static') {
+          assert.ok(await engineering.locator('.engineering-still').isVisible());
+          assert.equal(await engineering.getByRole('slider').count(), 0);
+          assert.equal(await engineering.getByRole('combobox').count(), 0);
+          if (width === 390) await page.locator('.mobile-menu summary').click();
+        } else {
+          assert.ok(!(await page.locator('.mobile-menu').evaluate(menu => menu.open)));
+          await page.locator('.desktop-nav a[href="#engineering"][aria-current]').waitFor({ state: 'attached' });
+          await dock.locator('img[src*="headphones-still"]:visible').evaluate(image => image.decode());
+          const frame = engineering.getByRole('slider');
+          assert.equal(await frame.getAttribute('aria-label'), 'Wave frame');
+          assert.equal(await frame.inputValue(), '24');
+          await frame.press('ArrowRight');
+          assert.equal(await frame.inputValue(), '25');
+          await engineering.getByRole('button', { name: 'Previous frame' }).click();
+          assert.equal(await frame.inputValue(), '24');
+          await frame.press('End');
+          assert.equal(await frame.inputValue(), '60');
+          await frame.press('Home');
+          await engineering.getByRole('button', { name: 'Next frame' }).click();
+          assert.equal(await frame.inputValue(), '2');
+          await sheet.click({ position: { x: 5, y: 5 } });
+          assert.equal(await frame.inputValue(), '1');
+          if (mode === 'interactive') {
+            await engineering.getByRole('button', { name: 'Play wave' }).press('Enter');
+            await page.waitForFunction(() => document.querySelector('#wave-frame').valueAsNumber > 3);
+            await engineering.getByRole('button', { name: 'Pause wave' }).press('Space');
+            await page.waitForFunction(() => document.querySelector('.wave-detail canvas').width === 384);
+            await engineering.evaluate(el => el.scrollIntoView());
+            await frame.fill('24');
+            await page.mouse.move(0, 0);
+            await page.screenshot({ path: 'out/home/' + width + '-engineering.png' });
+            // Change course while the headphones are coming off.
+            await page.locator('#publications').evaluate(el => el.scrollIntoView());
+            await dock.locator('canvas').waitFor({ state: 'visible' });
+            await engineering.evaluate(el => el.scrollIntoView());
+            await dock.locator('img[src*="headphones-still"]:visible').waitFor();
+          }
+          if (mode === 'reduced') {
+            assert.equal(await engineering.getByRole('button', { name: 'Play wave' }).count(), 0);
+            assert.ok(requests.every(url => !/\/(wave|equip|headphones)\.[^/]+\.webp$|\.glb$/.test(url)));
+          }
+          if (mode === 'failed-wave') await engineering.getByText(/using the smaller preview/i).waitFor();
+          const sprites = engineering.getByRole('combobox', { name: 'Animation' });
+          assert.equal(await sprites.count(), 1, 'Engineering needs a sprite picker');
+          assert.equal(await sprites.inputValue(), 'wave');
+          assert.ok(requests.every(url => !/\/(chef-hat|tie|phone)\.[^/]+\.webp$/.test(url)));
+          if (mode === 'failed-wave') {
+            await sprites.selectOption('headphones');
+            await engineering.getByRole('status').filter({ hasText: /couldn’t load headphones/i }).waitFor();
+            assert.equal(await sprites.inputValue(), 'wave');
+            assert.equal(await frame.getAttribute('max'), '60');
+          } else {
+            for (const [id, count] of Object.entries({ backpack: 26, glasses: 25, headphones: 25,
+              'chef-hat': 25, tie: 25, phone: 25, wave: 60 })) {
+              await sprites.selectOption(id);
+              await engineering.locator(`figure[data-sprite="${id}"]`).waitFor();
+              assert.equal(await frame.getAttribute('max'), String(count));
+              assert.equal(await engineering.locator('.play-wave path:visible').count(), mode === 'reduced' ? 0 : 1);
+              assert.ok(await engineering.getByRole('heading', {
+                name: id === 'wave' ? 'How I built the wave' : 'How I switch props',
+              }).isVisible());
+              await frame.press('Home');
+              const detail = engineering.locator('.wave-detail canvas');
+              const first = await detail.evaluate(canvas => canvas.toDataURL());
+              await frame.press('End');
+              assert.equal(await frame.inputValue(), String(count));
+              if (id !== 'wave') assert.notEqual(await detail.evaluate(canvas => canvas.toDataURL()), first);
+              if (id === 'chef-hat' && mode === 'interactive') {
+                await engineering.evaluate(el => el.scrollIntoView());
+                await page.screenshot({ path: 'out/home/' + width + '-chef-hat.png' });
+              }
+            }
+            assert.ok(requests.every(url => !url.endsWith('.glb')));
+          }
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.getByRole('link', { name: 'Pranav Iyer home' }).click();

@@ -1,4 +1,5 @@
 ---
+import Engineering from '../components/Engineering.astro';
 import Publications from '../components/Publications.astro';
 import Journey from '../components/Journey.astro';
 import Portrait from '../components/Portrait';
@@ -8,8 +9,8 @@ import logo from '../assets/home/pi.svg';
 import '../styles/home.css';
 const sections = [
   { label: 'Journey', href: '#journey' },
-  { label: 'Engineering' },
   { label: 'Publications', href: '#publications' },
+  { label: 'Engineering', href: '#engineering' },
   { label: 'Baking' },
   { label: 'Contact' },
 ];
@@ -34,12 +35,13 @@ const sections = [
         <div class="introduction">
           <h1><span>Hey, I’m</span><img src={name.src} width="602" height="116" alt="Pranav." /></h1>
           <p>I build software and bake on weekends.</p>
-          <div class="explore"><a class="primary" href="#journey">My journey <span aria-hidden="true">↓</span></a><a class="engineering" aria-disabled="true">Engineering</a></div>
+          <div class="explore"><a class="primary" href="#journey">My journey <span aria-hidden="true">↓</span></a><a class="engineering" href="#engineering">Engineering</a></div>
         </div>
         <Portrait src={rest.src} client:load />
       </section>
       <Journey />
       <Publications />
+      <Engineering />
       <div class="section-dock" hidden aria-hidden="true"><img src={rest.src} alt="" width="320" height="400" /><canvas width="320" height="400" hidden></canvas></div>
     </main>
     <script>

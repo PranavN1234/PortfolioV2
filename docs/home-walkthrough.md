@@ -4,7 +4,7 @@ Open the **Home page** CodeTour in VS Code to follow these files beside the code
 
 ## Start with the HTML
 
-[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering and other future destinations remain inactive.
+[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering links to the wave example after Publications. Baking and Contact remain inactive.
 
 ## Follow the responsive layout
 
@@ -21,6 +21,14 @@ The timeline shows 20 progress positions across the existing 2.5-second clip. Ea
 ## Review scroll behavior
 
 Follow My journey or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. At the end of the scroll, the last backpack frame holds below the board. The same still appears with reduced motion or scripting disabled. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
+
+## Inspect the sprites in Engineering
+
+[Engineering](../src/components/Engineering.astro) shows the 10 × 6 sprite sheet and frame 24 even with scripting disabled. [The viewer](../src/features/engineering/inspector.ts) uses the same player as Home with its own canvas. Select a frame on the sheet, step through frames with the buttons or use the slider. Reduced motion keeps manual selection and hides Play. If the full sheet fails, the smaller preview remains usable.
+
+Choose an animation or use the arrows above the sheet. The [sprite list](../src/features/engineering/sprites.ts) reuses the three section clips. The chef’s hat, tie and phone use 25 evenly spaced samples of each matching [avatar clip](../assets/avatar/README.md), including both endpoints. The viewer rearranges accessory frames into seven columns so the backpack’s wide strip fits the same space as the wave. Only the latest selection can replace the preview.
+
+The corner portrait uses [the section controller](../src/features/avatar/catalogue.ts). Scroll from Publications to Engineering to see the glasses come off before the headphones go on. Reverse direction during removal to check that the portrait returns to the glasses from its current pose.
 
 ## Read the checks
 

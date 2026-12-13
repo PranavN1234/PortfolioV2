@@ -38,6 +38,7 @@ export default function Portrait({ src }: { src: string }) {
     const destination = document.getElementById('journey')!;
     const hold = destination.querySelector<HTMLImageElement>('.journey-portrait')!;
     const publications = document.getElementById('publications')!;
+    const engineering = document.getElementById('engineering')!;
     const dock = document.querySelector<HTMLElement>('.section-dock')!;
     const catalogue = cataloguePortrait(dock);
     const neutral = dock.querySelector('img')!.src;
@@ -58,11 +59,13 @@ export default function Portrait({ src }: { src: string }) {
       const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, distance)));
       const arrived = distance - scrollY < 1;
       const publicationsTop = publications.getBoundingClientRect().top - header.offsetHeight;
+      const engineeringTop = engineering.getBoundingClientRect().top - header.offsetHeight;
       const viewport = innerHeight - header.offsetHeight;
-      const reading = publicationsTop < viewport * .45;
-      // Give the backpack removal a short lead before Publications becomes active.
-      const wearingGlasses = reduced.current ? reading : publicationsTop < viewport * .60;
-      const section = reading ? '#publications' : arrived ? '#journey' : '#home';
+      // Start removing the previous accessory just before the navigation changes.
+      const cue = viewport * (reduced.current ? .45 : .60);
+      const pose = engineeringTop < cue ? 'headphones' : publicationsTop < cue ? 'glasses' : 'backpack';
+      const section = engineeringTop < viewport * .45 ? '#engineering'
+        : publicationsTop < viewport * .45 ? '#publications' : arrived ? '#journey' : '#home';
       if (activeSection !== section) {
         for (const link of navLinks) {
           if (link.hash === section) link.setAttribute('aria-current', 'location');
@@ -76,7 +79,7 @@ export default function Portrait({ src }: { src: string }) {
         still.hidden = false;
         dock.querySelector('canvas')!.hidden = true;
       }
-      void catalogue.show(arrived ? (wearingGlasses ? 'glasses' : 'backpack') : null, reduced.current, initial);
+      void catalogue.show(arrived ? pose : null, reduced.current, initial);
       initial = false;
       const blend = reduced.current ? 0 : progress * progress * (3 - 2 * progress);
       if (progress > 0 && !arrived) prepare();
@@ -122,6 +125,7 @@ export default function Portrait({ src }: { src: string }) {
     const observer = new ResizeObserver(placePortrait);
     observer.observe(backdrop);
     observer.observe(destination);
+    observer.observe(publications);
     return () => {
       mounted.current = false;
       gesture.dispose();
@@ -162,7 +166,7 @@ export default function Portrait({ src }: { src: string }) {
       setMessage('Pranav is waving hello.');
       wave.current.play(value => {
         setActive(true);
-        showPlaybackFrame(value);
+        showPlaybackFrame(Math.ceil(value / 3));
       }, () => {
         setActive(false);
         showPlaybackFrame(1);
