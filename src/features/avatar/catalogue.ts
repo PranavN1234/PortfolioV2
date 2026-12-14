@@ -1,13 +1,14 @@
+import type { Tracking } from './tracking';
 import backpackSheet from '../../assets/journey/equip.webp?url';
 import backpackStill from '../../assets/journey/hold.webp?url';
-import glassesSheet from '../../assets/publications/glasses.webp?url';
-import glassesStill from '../../assets/publications/glasses-still.webp?url';
-import headphonesSheet from '../../assets/engineering/headphones.webp?url';
-import headphonesStill from '../../assets/engineering/headphones-still.webp?url';
-import chefSheet from '../../assets/engineering/chef-hat.webp?url';
-import chefStill from '../../assets/baking/chef-hat-still.webp?url';
-import phoneSheet from '../../assets/engineering/phone.webp?url';
-import phoneStill from '../../assets/contact/phone-still.webp?url';
+import glassesSheet from '../../../.astro/portrait/glasses.webp?url';
+import glassesStill from '../../../.astro/portrait/glasses-still.webp?url';
+import headphonesSheet from '../../../.astro/portrait/headphones.webp?url';
+import headphonesStill from '../../../.astro/portrait/headphones-still.webp?url';
+import chefSheet from '../../../.astro/portrait/chef-hat.webp?url';
+import chefStill from '../../../.astro/portrait/chef-hat-still.webp?url';
+import phoneSheet from '../../../.astro/portrait/phone.webp?url';
+import phoneStill from '../../../.astro/portrait/phone-still.webp?url';
 
 export const clips = {
   backpack: { sheet: backpackSheet, still: backpackStill, cols: 13, rows: 2, frames: 26, duration: 1150 },
@@ -18,9 +19,13 @@ export const clips = {
 };
 type Pose = keyof typeof clips;
 
+// The Engineering inspector uses the source timing. Stage changes play
+// faster because a full swap can require two consecutive clips.
+const transitionDurationScale = .45;
+
 // Each strip starts at the same neutral pose. Track the visible accessory
 // separately from the destination so interrupted changes reverse in place.
-export function cataloguePortrait(dock: HTMLElement) {
+export function cataloguePortrait(dock: HTMLElement, tracking: Tracking, onHold: () => void) {
   const canvas = dock.querySelector('canvas')!;
   const still = dock.querySelector('img')!;
   const context = canvas.getContext('2d');
@@ -31,6 +36,10 @@ export function cataloguePortrait(dock: HTMLElement) {
   let lastReduced = false;
   let revision = 0;
   let raf = 0;
+
+  function settled() {
+    return !lastReduced && visible === target && progress === 1;
+  }
 
   function imageFor(pose: Pose) {
     if (!sheets.has(pose)) {
@@ -44,9 +53,11 @@ export function cataloguePortrait(dock: HTMLElement) {
   function hold(pose: Pose) {
     visible = pose;
     progress = 1;
+    tracking.place(lastReduced ? null : pose);
     still.src = clips[pose].still;
     still.hidden = false;
     canvas.hidden = true;
+    onHold();
   }
 
   async function show(pose: Pose | null, reduced: boolean, initial: boolean) {
@@ -54,6 +65,7 @@ export function cataloguePortrait(dock: HTMLElement) {
     lastReduced = reduced;
     const id = ++revision;
     cancelAnimationFrame(raf);
+    tracking.place(null);
     const previous = target;
     target = pose;
     dock.hidden = !pose;
@@ -75,7 +87,7 @@ export function cataloguePortrait(dock: HTMLElement) {
       function tick(now: number) {
         if (progress === 0) visible = pose!;
         const clip = clips[visible];
-        const delta = Math.min(80, Math.max(0, now - last)) / clip.duration;
+        const delta = Math.min(80, Math.max(0, now - last)) / (clip.duration * transitionDurationScale);
         last = now;
         progress = visible === pose ? Math.min(1, progress + delta) : Math.max(0, progress - delta);
         const image = visible === from ? outgoing : incoming;
@@ -93,5 +105,12 @@ export function cataloguePortrait(dock: HTMLElement) {
       if (id === revision) hold(pose);
     }
   }
-  return { show, dispose() { ++revision; cancelAnimationFrame(raf); dock.hidden = true; } };
+  return {
+    show, settled,
+    dispose() {
+      ++revision;
+      cancelAnimationFrame(raf);
+      dock.hidden = true;
+    },
+  };
 }

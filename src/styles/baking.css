@@ -391,12 +391,10 @@ body:has(#baking dialog[open]) { overflow: hidden; }
 }
 
 @media (min-width: 1251px) {
-  body:has(.desktop-nav a[href='#baking'][aria-current]) { --dock-right: 44px; }
   :where(#baking) .book { max-width: min(100%, calc(100vw - 332px)); }
 }
 
 @media (min-width: 801px) and (max-width: 1250px) {
-  body:has(.desktop-nav a[href='#baking'][aria-current]) { --dock-right: 18px; }
   :where(#baking) .baking-still { right: -32px; }
   :where(#baking) .book-stage { padding: 0 calc(0.8 * var(--dock-height) - 19px) 0 0; }
   :where(#baking) .book { width: 100%; max-width: 995px; aspect-ratio: auto; min-height: 426px; }
@@ -434,13 +432,6 @@ body:has(#baking dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 800px) {
-  body:has(.desktop-nav a[href='#baking'][aria-current]) { position: relative; }
-  body:has(.desktop-nav a[href='#baking'][aria-current]) .section-dock:not([hidden]) {
-    background: transparent;
-    pointer-events: none;
-    position: absolute;
-    bottom: var(--contact-height, 0px);
-  }
   #baking { padding: 22px 0 calc(var(--dock-height) + 21px); }
   #baking-heading { font-size: clamp(40px, 10.8vw, 56px); }
   :where(#baking) .handle { font-size: 14px; margin: 5px 0 0; gap: 6px; }

@@ -101,7 +101,9 @@ export async function checkNarrowJournal(browser, origin) {
     await collection.waitFor({ state: 'hidden' });
     await page.getByRole('heading', { name: cookies }).waitFor();
     await page.locator('#baking .dish').evaluate(image => image.decode());
-    await page.locator('#baking').evaluate(section => section.scrollIntoView());
+    await page.locator('#baking').evaluate(section => {
+      scrollBy({ top: section.getBoundingClientRect().bottom - innerHeight, behavior: 'instant' });
+    });
     assert.ok(await page.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect();
       const controls = rect('.book-controls');

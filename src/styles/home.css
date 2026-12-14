@@ -190,6 +190,7 @@ h1 img {
 
 .portrait-character {
   position: absolute;
+  isolation: isolate;
   height: 100%;
   width: auto;
   aspect-ratio: 4 / 5;
@@ -402,5 +403,40 @@ h1 img {
 }
 
 #home, #journey {scroll-margin-top:var(--header-height)}
-.equip-canvas {position:absolute;inset:0;width:100%;height:100%}
-.portrait-character:has(.equip-canvas:not([hidden])) :is(.portrait-image,.portrait-canvas) {opacity:0}
+.equip-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--equip-opacity, 1);
+  /* Add the two weighted frames inside the portrait's isolated stack. Normal
+     alpha compositing lets the page show through at the halfway point. */
+  mix-blend-mode: plus-lighter;
+  transform-origin: center bottom;
+  z-index: 1;
+}
+.portrait-character:has(.equip-canvas:not([hidden])) > :where(.portrait-image, .portrait-canvas, .gaze) {
+  opacity: calc(1 - var(--equip-opacity));
+  scale: calc(var(--home-crop) * (1 + (var(--portrait-zoom, 1) - 1) * var(--home-follow)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-image, .portrait-canvas, .dock-character > :is(img, canvas) {
+    transform-origin: center bottom;
+    scale: var(--portrait-zoom, 1);
+  }
+}
+
+.dock-character { position: relative; }
+.gaze {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform-origin: center bottom;
+  scale: var(--portrait-zoom, 1);
+}
+:is(.portrait-character, .dock-character):has(> .gaze) > :is(img, canvas):not(.gaze, .equip-canvas) {
+  opacity: 0;
+}

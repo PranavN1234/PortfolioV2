@@ -1,3 +1,6 @@
+import { checkTracking } from './tracking.mjs';
+import { checkGreetings, checkTouchGreetings } from './greetings.mjs';
+import './portrait.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync } from 'node:fs';
 import { relative, join } from 'node:path';
@@ -46,12 +49,56 @@ async function checkPalette(page) {
   });
 }
 
+async function checkAvatarTransitions(browser, origin, width) {
+  const page = await browser.newPage({ viewport: { width, height: 720 } });
+  try {
+    await page.goto(origin);
+    const dock = page.locator('.section-dock');
+    const jump = (id) => page.locator('#' + id).evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    const hold = (name) => dock.locator(`img[src*="${name}"]:visible`).waitFor({ timeout: 2100 });
+    await page.evaluate(() => scrollTo(0, 40));
+    const travel = page.locator('.equip-canvas');
+    await travel.waitFor();
+    const opacity = await travel.evaluate(canvas => Number(getComputedStyle(canvas).opacity));
+    assert.ok(opacity > 0 && opacity < 1, 'Blend the initial backpack frame into the Home portrait');
+    await page.locator('#journey').evaluate(section => {
+      const header = document.querySelector('.site-header');
+      const distance = section.getBoundingClientRect().top + scrollY - header.offsetHeight;
+      scrollTo(0, distance * .81);
+    });
+    // Wait for the scroll handler to update the travelling canvas before sampling its box.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const approach = await travel.boundingBox();
+    await jump('journey');
+    await hold('hold.');
+    const anchor = await dock.locator('img').boundingBox();
+    for (const edge of ['x', 'y', 'width', 'height']) {
+      assert.ok(Math.abs(approach[edge] - anchor[edge]) < 4, `Journey handoff shifted on ${edge} (${approach[edge]} to ${anchor[edge]} at ${width}px)`);
+    }
+    for (const [id, pose] of [['publications', 'glasses-still'], ['engineering', 'headphones-still'],
+      ['baking', 'chef-hat-still'], ['contact', 'phone-still'], ['journey', 'hold.']]) {
+      const start = performance.now();
+      await jump(id);
+      await hold(pose);
+      console.log(`Avatar settled at ${id} in ${Math.round(performance.now() - start)} ms (${width}px)`);
+      assert.deepEqual(await dock.locator('img').boundingBox(), anchor,
+        `Avatar anchor changed at ${id} (viewport ${width}px)`);
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 const server = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
 const origin = `http://127.0.0.1:${server.port}`;
 mkdirSync('out/home', { recursive: true });
 try {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
+    await checkTracking(browser, origin);
+    await checkGreetings(browser, origin);
+    await checkTouchGreetings(browser, origin);
+    for (const width of [390, 1440]) await checkAvatarTransitions(browser, origin, width);
     await checkNarrowContact(browser, origin);
     await checkNarrowJournal(browser, origin);
     for (const width of [390, 1440]) {
@@ -236,8 +283,8 @@ try {
             const header = document.querySelector('.site-header').offsetHeight;
             scrollBy(0, section.getBoundingClientRect().top - header - (innerHeight - header) * .55);
           });
-          if (mode === 'interactive') await dock.locator('canvas').waitFor({ state: 'visible' });
-          else assert.ok(await dock.locator('canvas').isHidden());
+          if (mode === 'interactive') await dock.locator('canvas:not(.gaze)').waitFor({ state: 'visible' });
+          else assert.ok(await dock.locator('canvas:not(.gaze)').isHidden());
           assert.equal(await page.locator('.desktop-nav a[aria-current]').getAttribute('href'), '#journey');
         }
         if (width === 390) await page.locator('.mobile-menu summary').click();
@@ -326,7 +373,7 @@ try {
             await page.screenshot({ path: 'out/home/' + width + '-engineering.png' });
             // Change course while the headphones are coming off.
             await page.locator('#publications').evaluate(el => el.scrollIntoView());
-            await dock.locator('canvas').waitFor({ state: 'visible' });
+            await dock.locator('canvas:not(.gaze)').waitFor({ state: 'visible' });
             await engineering.evaluate(el => el.scrollIntoView());
             await dock.locator('img[src*="headphones-still"]:visible').waitFor();
           }
