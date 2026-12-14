@@ -1,0 +1,60 @@
+name: Prepare review packet
+on:
+  workflow_run:
+    workflows: [Portfolio]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open owner PR to prepare from main
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  packet:
+    if: >-
+      github.repository == 'PranavN1234/PortfolioV2' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify Portfolio run and current PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -IB .github/scripts/prepare_review.py admit
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install the trusted base image decoder
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare review data without checking out the proposed code
+        run: python3 -IB .github/scripts/prepare_review.py build
+      - name: Reject superseded inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -IB .github/scripts/prepare_review.py verify
+      - name: Save packet for inspection
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: review-packet-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review-packet/
+          if-no-files-found: error
+          retention-days: 1

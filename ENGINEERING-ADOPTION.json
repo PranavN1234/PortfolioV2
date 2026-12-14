@@ -1,0 +1,38 @@
+{
+  "adoption": {
+    "component": "b0d78269039d3ce92273f415a277f5c6dfe2820f80e7c280579f221cb5060bb3",
+    "profile": {
+      "commands": {
+        "build": "npm run build",
+        "review_tests": "python3 -B -m unittest discover -s tests -v",
+        "verify": "bash ci/check.sh"
+      },
+      "identities": {
+        "linear_project": "Portfolio V2",
+        "owner_id": "44135759",
+        "repo_id": "1486084461",
+        "repository": "PranavN1234/PortfolioV2",
+        "review_v2_reference": "6641324e6995c538f4ad23845ba081a0fa078bef",
+        "workflow_id": "443265546",
+        "workflow_name": "Portfolio",
+        "workflow_path": ".github/workflows/portfolio.yml"
+      },
+      "linear_team": "PRA"
+    },
+    "responsibilities": [
+      "| Responsibility | Where it belongs |",
+      "| --- | --- |",
+      "| Approved task scope, priority and acceptance criteria | Linked Linear issue, or the project's chosen task tracker |",
+      "| Review-relevant task snapshot | PR description with ticket ID and link, observable criteria, edge case, non-goals and test evidence |",
+      "| Shared engineering practices | An approved version of shared standards, or scoped project guides until that exists |",
+      "| Project architecture, behavior and lasting decisions | That project's repository |",
+      "| Implementation and execution evidence | Branch, tests, CI and draft PR |",
+      "| Independent findings and disposition | GitHub review with commit and task references |",
+      "| Progress and a review permalink | Linked issue, when delivery is configured |"
+    ],
+    "source_commit": "b55afb6dccbffbf7f430b62f6c443327ce1cd40e",
+    "source_repository": "PranavN1234/engineering-sandbox",
+    "version": 1
+  },
+  "digest": "27cb02d2aafb420d0472b4e01bdad6f3f660f81b83df02f15f3bdecca1c3048f"
+}
