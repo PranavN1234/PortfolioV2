@@ -13,7 +13,7 @@ Baseline inspected on 2026-12-07 at `PranavN1234/engineering-sandbox` main `b55a
 | Cloud | Pending | No matching PortfolioV2 repository mapping was visible. Verify dependencies, execution, identity and reporting on a cloud task. |
 | Repair loop | Pending | No tested persistent coordinator. Use the [manual limits](review.md). |
 | Website build and deployment | Intentionally omitted | Current delivery packages verified assets only. |
-| Independent Claude review | Pending | Workflow configured in this draft. PR #3 author and [event actor](https://github.com/PranavN1234/PortfolioV2/actions/runs/47757365909) matched the owner. Verify the repository secret and run a fresh owner draft after merge. No verdict on this bootstrap change. |
+| Independent Claude review | Compact input tested locally | The previous workflow [reviewed #14](https://github.com/PranavN1234/PortfolioV2/pull/14#issuecomment-768433959653794). Verify [multi-part review](actions.md#claude-input-and-coverage) on a fresh event after owner merge. |
 | Linear notification | Pending | Publisher configured and simulated. Verify the repository-specific team-restricted credential and live clean and blocked delivery. Desktop access is separate. |
 | Capture and hooks | Configured and tested locally | See [step 4](../AGENTS.md). Both hook commands verify helper SHA-256 `1813c05a04336398eb54315f1a8617516d138570b08ee009ce0a628d7b878673`. Tests exercise event payloads and tamper rejection. Actual host approval and execution remain pending. |
 
@@ -23,4 +23,4 @@ The draft adapts these paths from the pinned pilot, including `.agents/skills/ca
 
 [The adoption record](../ENGINEERING-ADOPTION.json) pins the shared setup contract and records the offline review reference at `6641324e6995c538f4ad23845ba081a0fa078bef`. The Portfolio adapter is local to this repository. It uses the Portfolio workflow identity and [trusted project guidance](actions.md#prepare-a-compact-review-packet). No private repository access is required by Actions.
 
-Local packet regression tests and read-only replay cover owner admission, Git objects, compact review data and stale inputs. Hosted preparation awaits a default-branch run. Live v2 model calls, credential changes, publishing and Linear delivery are outside this integration. A separate activation requires owner approval and verified model budgets, durable receipts, publication freshness and isolation of service credentials.
+Local regression tests cover owner admission, Git objects, compact input transfer, stale inputs and verdict validation. The existing Claude workflow prepares its own parts independently of the inspection artifact. Confirm hosted behavior and subscription usage after owner merge. The standalone v2 orchestrator, new provider credentials and changes to Linear delivery remain outside this integration.

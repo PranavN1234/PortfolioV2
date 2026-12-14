@@ -10,6 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".github/scripts"))
+import claude_packet as adapter
 import prepare_review as runner
 import review_packet as packet
 
@@ -46,6 +47,55 @@ class PacketTests(unittest.TestCase):
     def build(self, head):
         return packet.compile_packet(self.repo, self.base, head, guidance="trusted",
                                      task={"task_ref": "demo", "description": "untrusted"})
+
+    def test_claude_consumes_all_parts_without_a_raw_diff_gate(self):
+        workflow = (ROOT / ".github/workflows/claude-review.yml").read_text()
+        self.assertNotIn("review-input.patch", workflow)
+        self.assertIn("claude_packet.py pack", workflow)
+        self.assertIn("claude_packet.py unpack", workflow)
+        schema = json.loads(workflow.split("--json-schema '")[1].split("'")[0])
+        self.assertIn("part_receipts", schema["required"])
+        self.assertIn("EXPECTED_RECEIPTS:", workflow)
+        for i in range(1, packet.MAX_PARTS + 1):
+            self.assertIn(f"PART_{i}: " + "${{ needs.prepare.outputs.part" + str(i) + " }}", workflow)
+        preparation = workflow.split("  review:\n")[0]
+        self.assertNotIn("secrets.", preparation)
+        self.assertNotIn("write", preparation)
+
+    def test_claude_transport_preserves_every_byte_and_binds_inputs(self):
+        head = self.commit({"large.txt": ("+ αβ shell $(false)" + "x"*120 + "\n") * 900})
+        review = self.build(head)
+        encoded = adapter.pack(review)
+        context = [self.base, head, review["guidance"], review["task"]]
+        chunks = adapter.unpack(encoded, *context)
+        self.assertEqual(len(chunks), 3)
+        self.assertEqual(chunks, packet.parts(review))
+        staged = adapter.stage(self.repo, chunks)
+        receipts = json.loads(staged["receipts"])
+        self.assertEqual(len(set(receipts)), 3)
+        for i, name in enumerate(staged["names"].split(", ")):
+            self.assertEqual(name, f"review-part-{i+1:02d}.txt")
+            suffix = f"\nEnd of {name} · receipt {receipts[i]}\n".encode()
+            self.assertEqual((self.repo / name).read_bytes(), chunks[i] + suffix)
+        self.assertLess(sum(len(value) for value in encoded.values()), 250000)
+        for change in [dict(part1=""), dict(part2=""), dict(part3=""), dict(binding=""),
+                       dict(part2="!"), dict(part1=encoded["part2"], part2=encoded["part1"])]:
+            with self.subTest(field=list(change)), self.assertRaises(ValueError):
+                adapter.unpack({**encoded, **change}, *context)
+        for i, stale in enumerate([head, self.base, "other guidance", {"task_ref": "changed"}]):
+            with self.subTest(index=i), self.assertRaises(ValueError):
+                adapter.unpack(encoded, *context[:i], stale, *context[i+1:])
+
+    def test_claude_refuses_incomplete_or_empty_packets(self):
+        valid = self.build(self.commit({"good.txt": "source"}))
+        inputs = adapter.pack(valid)
+        self.assertEqual(adapter.unpack(inputs, self.base, valid["head"], valid["guidance"], valid["task"]),
+                         packet.parts(valid))
+        review = self.build(self.commit({"bad.bin": b"unexpected\0binary"}))
+        for bad in (review, dict(review, status="COMPLETE"), dict(valid, files=[]),
+                    dict(valid, inventory_complete=False)):
+            with self.assertRaises(ValueError):
+                adapter.pack(bad)
 
     def test_oversize_diff_keeps_all_text_and_uses_bounded_parts(self):
         files = {f"source-{i}.js": (f"// {i} " + "x" * 220 + "\n") * 120 for i in range(4)}
