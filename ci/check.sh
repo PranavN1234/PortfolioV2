@@ -13,3 +13,4 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run check
 npm run build
 node ci/site.mjs
+python3 ci/pages.py dist
