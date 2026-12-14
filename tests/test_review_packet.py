@@ -86,6 +86,20 @@ class PacketTests(unittest.TestCase):
             with self.subTest(index=i), self.assertRaises(ValueError):
                 adapter.unpack(encoded, *context[:i], stale, *context[i+1:])
 
+    def test_claude_long_lines_preserve_task_and_diff_tails(self):
+        body = '  one\r\n|two\n' + ('x"\t🙂' * 2500) + ' last  '
+        snapshot = {"title": "sample", "description": body, "task_ref": "a" * 16}
+        display = adapter.task_view(snapshot)
+        self.assertLessEqual(max(map(len, display.splitlines())), 1500)
+        self.assertEqual("".join(json.loads(display)["description"]), body)
+        self.assertEqual(json.loads(display)["task_ref"], snapshot["task_ref"])
+        self.assertEqual(snapshot["description"], body)
+        patch = ("@@ -1 +1 @@\n-|old\n+" + "🙂 text " * 4000 + "tail\r\n+|actual pipe\n").encode()
+        staged = adapter.stage(self.repo, [patch])
+        view = (self.repo / staged["names"]).read_bytes().split(b"\nEnd of review-part-")[0]
+        self.assertLessEqual(max(map(len, view.decode().splitlines())), 1500)
+        self.assertEqual(view.replace(b"\n|", b""), patch)
+
     def test_claude_refuses_incomplete_or_empty_packets(self):
         valid = self.build(self.commit({"good.txt": "source"}))
         inputs = adapter.pack(valid)

@@ -45,12 +45,30 @@ def unpack(outputs, base, head, guidance, snapshot):
     return chunks
 
 
+def task_view(snapshot):
+    # Keep the fingerprint on the original strings. Even JSON control escapes
+    # take at most six characters each with ensure_ascii=False.
+    description = [line[i:i+200] for line in snapshot["description"].splitlines(keepends=True)
+                   for i in range(0, len(line), 200)]
+    return json.dumps(dict(snapshot, description=description), ensure_ascii=False, indent=2)
+
+
+def diff_view(chunk):
+    # A unified diff prefixes source lines with +, - or space. Reserve a pipe in
+    # column one for a display continuation. Keep CRLF and all original bytes.
+    if b"\n|" in chunk:
+        raise ValueError("Ambiguous continuation in review input")
+    lines = chunk.decode().split("\n")
+    return "\n".join("\n|".join(line[i:i+960] for i in range(0, len(line), 960))
+                     for line in lines).encode()
+
+
 def stage(folder, chunks):
     names, receipts = [], []
     for i, chunk in enumerate(chunks, 1):
         name = f"review-part-{i:02d}.txt"
         receipt = secrets.token_hex(8)
-        (folder / name).write_bytes(chunk + f"\nEnd of {name} · receipt {receipt}\n".encode())
+        (folder / name).write_bytes(diff_view(chunk) + f"\nEnd of {name} · receipt {receipt}\n".encode())
         names.append(name)
         receipts.append(receipt)
     return {"names": ", ".join(names), "receipts": json.dumps(receipts)}
@@ -74,8 +92,7 @@ def main(mode):
         inputs["binding"] = os.environ["PACKET_BINDING"]
         chunks = unpack(inputs, base, head, guidance, snapshot)
         (ROOT / "review-context.md").write_text(guidance, encoding="utf-8")
-        (ROOT / "review-task.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2),
-                                               encoding="utf-8")
+        (ROOT / "review-task.json").write_text(task_view(snapshot), encoding="utf-8")
         outputs = stage(ROOT, chunks)
         outputs.update(sources=json.dumps(sources), task_ref=snapshot["task_ref"])
     else:
