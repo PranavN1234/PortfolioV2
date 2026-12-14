@@ -42,7 +42,7 @@ export async function checkContact(page, width, mode) {
   } else {
     assert.ok(!(await menu.evaluate(el => el.open)));
     await page.locator('.desktop-nav a[href="#contact"][aria-current]').waitFor({ state: 'attached' });
-    if (mode === 'interactive') await page.locator('.section-dock canvas:visible').waitFor();
+    if (mode === 'interactive') await page.locator('.section-dock canvas:not(.gaze):visible').waitFor();
     await page.locator('.section-dock img[src*="phone-still"]:visible').evaluate(image => image.decode());
     assert.ok(await page.locator('.contact-still').isHidden());
   }

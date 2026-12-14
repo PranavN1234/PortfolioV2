@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import playIcon from '../assets/home/play.svg';
 import { cataloguePortrait } from '../features/avatar/catalogue';
-import { journeyGesture } from '../features/avatar/journey';
+import { portraitTracking, type Tracking } from '../features/avatar/tracking';
+import { portraitHover } from '../features/avatar/hover';
+import { backpackReady, handoffStart, handoffEnd, journeyGesture } from '../features/avatar/journey';
 import type { loadWave } from '../features/avatar/wave';
 
 type Wave = Awaited<ReturnType<typeof loadWave>>;
@@ -12,6 +14,7 @@ export default function Portrait({ src }: { src: string }) {
   const controls = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const equipCanvas = useRef<HTMLCanvasElement>(null);
+  const gaze = useRef<Tracking | null>(null);
   const wave = useRef<Wave | null>(null);
   const mounted = useRef(false);
   const busy = useRef(false);
@@ -42,7 +45,17 @@ export default function Portrait({ src }: { src: string }) {
     const baking = document.getElementById('baking')!;
     const contact = document.getElementById('contact')!;
     const dock = document.querySelector<HTMLElement>('.section-dock')!;
-    const catalogue = cataloguePortrait(dock);
+    const corner = dock.querySelector<HTMLElement>('.dock-character')!;
+    const tracking = portraitTracking(figure, corner);
+    gaze.current = tracking;
+    const catalogue = cataloguePortrait(dock, tracking, () => hover.refresh());
+    const hover = portraitHover(figure, () => {
+      if (reduced.current) return null;
+      if (onHomeLine.current) return figure;
+      return catalogue.settled() ? corner : null;
+    }, () => {
+      if (canvas.current?.hidden) void greet();
+    }, tracking);
     const dockStill = dock.querySelector('img')!;
     const neutral = dockStill.src;
     let initial = true;
@@ -60,7 +73,8 @@ export default function Portrait({ src }: { src: string }) {
       const box = backdrop.getBoundingClientRect();
       const distance = destination.getBoundingClientRect().top + scrollY - header.offsetHeight;
       const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, distance)));
-      const arrived = distance - scrollY < 1;
+      const travel = Math.min(1, progress / backpackReady);
+      const arrived = reduced.current ? distance - scrollY < 1 : travel === 1;
       const publicationsTop = publications.getBoundingClientRect().top - header.offsetHeight;
       const engineeringTop = engineering.getBoundingClientRect().top - header.offsetHeight;
       const bakingTop = baking.getBoundingClientRect().top - header.offsetHeight;
@@ -86,23 +100,28 @@ export default function Portrait({ src }: { src: string }) {
         dockStill.hidden = false;
         dock.querySelector('canvas')!.hidden = true;
       }
+      onHomeLine.current = progress < handoffStart;
       void catalogue.show(arrived ? pose : null, reduced.current, initial);
       initial = false;
-      const blend = reduced.current ? 0 : progress * progress * (3 - 2 * progress);
+      const blend = reduced.current ? 0 : travel * travel * (3 - 2 * travel);
       if (progress > 0 && !arrived) prepare();
       gesture.draw(reduced.current || arrived ? 0 : progress);
       hold.toggleAttribute('data-travelling', !reduced.current && !arrived);
       figure.hidden = arrived;
       figure.style.pointerEvents = progress === 0 ? '' : 'none';
-      onHomeLine.current = progress === 0;
+      if (!arrived) {
+        tracking.place(progress < handoffEnd && !reduced.current ? 'home' : null,
+          Math.max(0, 1 - progress / handoffStart));
+      }
+      hover.refresh();
       if (onHomeLine.current) setFrame(playbackFrame.current);
       if (controls.current) {
-        controls.current.style.opacity = String(reduced.current ? Number(!arrived) : 1 - progress);
+        controls.current.style.opacity = String(reduced.current ? Number(!arrived) : 1 - travel);
         controls.current.inert = arrived;
       }
       if (!arrived) {
-        // The hidden dock retains its layout so the travelling portrait meets its actual image box.
-        const dockBox = dockStill.getBoundingClientRect();
+        // Keep the landing point independent of the image's hover scale.
+        const dockBox = corner.getBoundingClientRect();
         const x = (dockBox.left + dockBox.width / 2 - (box.left + box.width / 2)) * blend;
         const y = (dockBox.bottom - box.bottom) * blend;
         const scale = 1 + (dockBox.height / box.height - 1) * blend;
@@ -123,6 +142,7 @@ export default function Portrait({ src }: { src: string }) {
     function graphicsLost(event: Event) {
       event.preventDefault();
       wave.current?.stop();
+      tracking.wave(1);
       showPlaybackFrame(1);
       setActive(false);
       setMessage('Hello! The animated portrait is unavailable. You can still explore the portfolio.');
@@ -141,7 +161,10 @@ export default function Portrait({ src }: { src: string }) {
     return () => {
       mounted.current = false;
       gesture.dispose();
+      hover.dispose();
       catalogue.dispose();
+      tracking.dispose();
+      gaze.current = null;
       hold.removeAttribute('data-travelling');
       for (const link of links) {
         link.removeEventListener('pointerenter', prepare);
@@ -177,9 +200,11 @@ export default function Portrait({ src }: { src: string }) {
       }
       setMessage('Pranav is waving hello.');
       wave.current.play(value => {
+        gaze.current?.wave(value);
         setActive(true);
         showPlaybackFrame(Math.ceil(value / 3));
       }, () => {
+        gaze.current?.wave(1);
         setActive(false);
         showPlaybackFrame(1);
         setMessage('Hello! The wave has finished.');
@@ -194,9 +219,7 @@ export default function Portrait({ src }: { src: string }) {
 
   return <div className="portrait-studio">
     <div className="portrait-stage" ref={stage}>
-      <div className="portrait-character" ref={character} onPointerEnter={event => {
-        if (event.pointerType === 'mouse' && !reduced.current && !active) void greet();
-      }}>
+      <div className="portrait-character" ref={character}>
         <img className="portrait-image" src={src} alt="Portrait of Pranav Iyer" width={800} height={1000} style={{ visibility: active ? 'hidden' : 'visible' }} />
         <canvas className="equip-canvas" ref={equipCanvas} hidden aria-hidden="true" />
         <canvas className="portrait-canvas" ref={canvas} hidden={!active} aria-hidden="true" />

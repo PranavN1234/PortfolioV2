@@ -1,7 +1,8 @@
+import type { Tracking } from './tracking';
 import backpackSheet from '../../assets/journey/equip.webp?url';
 import backpackStill from '../../assets/journey/hold.webp?url';
-import glassesSheet from '../../assets/publications/glasses.webp?url';
-import glassesStill from '../../assets/publications/glasses-still.webp?url';
+import glassesSheet from '../../../.astro/portrait/glasses.webp?url';
+import glassesStill from '../../../.astro/portrait/glasses-still.webp?url';
 import headphonesSheet from '../../../.astro/portrait/headphones.webp?url';
 import headphonesStill from '../../../.astro/portrait/headphones-still.webp?url';
 import chefSheet from '../../../.astro/portrait/chef-hat.webp?url';
@@ -24,7 +25,7 @@ const transitionDurationScale = .45;
 
 // Each strip starts at the same neutral pose. Track the visible accessory
 // separately from the destination so interrupted changes reverse in place.
-export function cataloguePortrait(dock: HTMLElement) {
+export function cataloguePortrait(dock: HTMLElement, tracking: Tracking, onHold: () => void) {
   const canvas = dock.querySelector('canvas')!;
   const still = dock.querySelector('img')!;
   const context = canvas.getContext('2d');
@@ -35,6 +36,10 @@ export function cataloguePortrait(dock: HTMLElement) {
   let lastReduced = false;
   let revision = 0;
   let raf = 0;
+
+  function settled() {
+    return !lastReduced && visible === target && progress === 1;
+  }
 
   function imageFor(pose: Pose) {
     if (!sheets.has(pose)) {
@@ -48,9 +53,11 @@ export function cataloguePortrait(dock: HTMLElement) {
   function hold(pose: Pose) {
     visible = pose;
     progress = 1;
+    tracking.place(lastReduced ? null : pose);
     still.src = clips[pose].still;
     still.hidden = false;
     canvas.hidden = true;
+    onHold();
   }
 
   async function show(pose: Pose | null, reduced: boolean, initial: boolean) {
@@ -58,6 +65,7 @@ export function cataloguePortrait(dock: HTMLElement) {
     lastReduced = reduced;
     const id = ++revision;
     cancelAnimationFrame(raf);
+    tracking.place(null);
     const previous = target;
     target = pose;
     dock.hidden = !pose;
@@ -97,5 +105,12 @@ export function cataloguePortrait(dock: HTMLElement) {
       if (id === revision) hold(pose);
     }
   }
-  return { show, dispose() { ++revision; cancelAnimationFrame(raf); dock.hidden = true; } };
+  return {
+    show, settled,
+    dispose() {
+      ++revision;
+      cancelAnimationFrame(raf);
+      dock.hidden = true;
+    },
+  };
 }

@@ -4,7 +4,11 @@ Astro builds Home in `src/pages/index.astro`. The page displays the selected Fig
 
 The [Baking journal](../src/components/Baking.astro) and its client controls share [one ordered list](../src/features/baking/bakes.ts) of entries and local WebP images. Keep the original photos outside the repository. The [page turn](decisions/baking-journal.md) uses the browser layout and the portrait reuses the chef’s hat sheet from Engineering.
 
-The repository also ships a browser-ready portrait. Its runtime contract is the [manifest](../assets/avatar/manifest.json) and [playback guide](../assets/avatar/README.md). Accessory controllers and live chat are future consumers.
+The repository also ships a browser-ready portrait. Its runtime contract is the [manifest](../assets/avatar/manifest.json) and [playback guide](../assets/avatar/README.md). The site plays rendered frames without loading the GLB. Live chat remains separate.
+
+The [hover controller](../src/features/avatar/hover.ts) measures proximity to the unscaled portrait. Only Home plays a greeting. The [section controller](../src/features/avatar/catalogue.ts) handles accessory changes. The [head tracker](../src/features/avatar/tracking.ts) smooths pointer motion and the [head renderer](../src/features/avatar/head.ts) aligns the four nearest views using the shape of the face. The [tracking decision](decisions/portrait-tracking.md) explains loading and fallback.
+
+To regenerate the six `src/assets/greetings/look-*.webp` sheets after a rig change, install the locked root and `ci/` dependencies and run `node ci/render-greetings.mjs` with Chrome. The normal Astro build uses the checked-in sheets. Home starts with six rows of wave frames. Each corner sheet starts with one resting body. Nine rows of head angles follow, with fourteen columns per row or ten for Contact. Check the hairline and ears during a slow pointer sweep, the phone against the ear and the glossy highlights against the Home still. Scroll in both directions during the wave to verify alignment.
 
 [Contact](../src/components/Contact.astro) renders the postcard and links at build time. A small script enables copying. The [section portrait](decisions/section-portrait.md) shares the phone animation with the Engineering viewer. The [postcard styles](../src/styles/contact.css) keep the phone below the card on smaller screens.
 

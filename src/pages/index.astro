@@ -46,7 +46,12 @@ const sections = [
       <Engineering />
       <Baking />
       <Contact />
-      <div class="section-dock" hidden aria-hidden="true"><img src={rest.src} alt="" width="320" height="400" /><canvas width="320" height="400" hidden></canvas></div>
+      <div class="section-dock" hidden aria-hidden="true">
+        <div class="dock-character">
+          <img src={rest.src} alt="" width="320" height="400" />
+          <canvas width="320" height="400" hidden></canvas>
+        </div>
+      </div>
     </main>
     <script>
       import { enableJourneyNavigation } from '../features/journey/navigation';

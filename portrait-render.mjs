@@ -9,6 +9,36 @@ async function neutral(path) {
   return sharp(path).extract(origin).ensureAlpha().raw().toBuffer();
 }
 
+// The key light changes the exposure of the face as it turns, and the
+// glasses cast a shadow during their lift. Match the central skin sample
+// to Home at rest while keeping local shading and specular highlights.
+export function matchFace({ data, info }, left, top, width, height, target = [196, 128, 100]) {
+  const sum = [0, 0, 0];
+  let count = 0;
+  for (let y = top; y < top + height; y++) {
+    for (let x = left + Math.round(width / 4); x < left + width * .75; x++) {
+      const i = (y * info.width + x) * 4;
+      if (data[i + 3] < 210 || data[i] < 140 || data[i] - data[i + 2] < 40) continue;
+      for (let c = 0; c < 3; c++) sum[c] += data[i + c];
+      count++;
+    }
+  }
+  if (!count) throw new Error('Missing face in portrait frame');
+  const lift = target.map((value, c) => value - sum[c] / count);
+  for (let y = top; y < top + height; y++) {
+    for (let x = left; x < left + width; x++) {
+      const i = (y * info.width + x) * 4;
+      const red = data[i], blue = data[i + 2];
+      // Feather the correction out of dark hair, neutral props and glints.
+      const weight = Math.min(1, (red - 95) / 50, (red - blue - 24) / 42, (245 - red) / 20);
+      if (weight <= 0) continue;
+      for (let c = 0; c < 3; c++) {
+        data[i + c] = Math.round(Math.min(255, Math.max(0, data[i + c] + weight * lift[c])));
+      }
+    }
+  }
+}
+
 // The later renders use flatter lighting. Transfer the lighting of the
 // glasses render wherever the neutral pose is still visible. Moving hands
 // and accessories get a contrast curve instead of a stationary highlight.
@@ -32,11 +62,16 @@ function shade(pixels, width, reference, base) {
 export async function renderPortraits() {
   await mkdir(output, { recursive: true });
   const reference = await neutral('src/assets/publications/glasses.webp');
-  for (const name of ['headphones', 'chef-hat', 'phone', 'tie']) {
-    const source = 'src/assets/engineering/' + name + '.webp';
-    const base = await neutral(source);
+  for (const name of ['glasses', 'headphones', 'chef-hat', 'phone', 'tie']) {
+    const source = name === 'glasses' ? 'src/assets/publications/glasses.webp' : 'src/assets/engineering/' + name + '.webp';
     const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    shade(data, info.width, reference, base);
+    if (name === 'glasses') {
+      for (let i = 0; i < 25; i++) {
+        matchFace({ data, info }, i % 5 * size.width, Math.floor(i / 5) * size.height, size.width, 165);
+      }
+    } else {
+      shade(data, info.width, reference, await neutral(source));
+    }
     const sheet = sharp(data, { raw: info });
     await sheet.clone().webp({ quality: 90 }).toFile(`${output}/${name}.webp`);
     if (name !== 'tie') {
