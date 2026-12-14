@@ -18,3 +18,9 @@ Baseline inspected on 2026-12-07 at `PranavN1234/engineering-sandbox` main `b55a
 | Capture and hooks | Configured and tested locally | See [step 4](../AGENTS.md). Both hook commands verify helper SHA-256 `1813c05a04336398eb54315f1a8617516d138570b08ee009ce0a628d7b878673`. Tests exercise event payloads and tamper rejection. Actual host approval and execution remain pending. |
 
 The draft adapts these paths from the pinned pilot, including `.agents/skills/capture-knowledge/`, `.codex/hooks.json`, `.github/workflows/claude-review.yml`, `.github/scripts/{pr_context,review,linear_summary}.py` and their tests. Project changes cover the asset and CI paths, owner reruns, trusted base reporting and matching only Portfolio V2 issues. The existing CI also runs decision validation and 23 review and hook tests. The new `ci/test_guides.py` check runs through normal unittest discovery. The pilot fixture and credentials are intentionally excluded.
+
+## Review packet preparation
+
+[The adoption record](../ENGINEERING-ADOPTION.json) pins the shared setup contract and records the offline review reference at `6641324e6995c538f4ad23845ba081a0fa078bef`. The Portfolio adapter is local to this repository. It uses the Portfolio workflow identity and [trusted project guidance](actions.md#prepare-a-compact-review-packet). No private repository access is required by Actions.
+
+Local packet regression tests and read-only replay cover owner admission, Git objects, compact review data and stale inputs. Hosted preparation awaits a default-branch run. Live v2 model calls, credential changes, publishing and Linear delivery are outside this integration. A separate activation requires owner approval and verified model budgets, durable receipts, publication freshness and isolation of service credentials.

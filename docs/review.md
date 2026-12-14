@@ -13,3 +13,7 @@ Begin with the linked task and the observable outcome. Walk the owner through th
 One coordinator tracks completed reviews on the issue. Reproduce a blocker and fix it with a regression test, or supply counterevidence. Run the full checks again and obtain a fresh review. Stop for the owner at a critical finding, a second rejection of the same dispute following one evidence-backed response, or five completed rounds including the first. These are manual limits until a persistent coordinator is verified.
 
 Handoff requires current passing checks and a matching explicit CLEAN verdict with no blockers. Link the review on the issue. A comment never authorizes merge. Move to In Review at the agreed owner handoff and verify Done only after merge and acceptance. Only Pranav marks a draft ready, merges or authorizes release.
+
+## Review packet coverage
+
+Use the [packet guide](actions.md#prepare-a-compact-review-packet) to inspect a large proposal. Confirm the exact PR, base, head, task and packet hashes. Read all parts, check any missing coverage against the original objects and inspect visual evidence separately. COMPLETE describes the available packet data only. INCOMPLETE requires separate examination of the listed gaps. Neither status satisfies the CLEAN handoff requirement.
