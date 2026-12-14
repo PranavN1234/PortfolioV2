@@ -16,4 +16,4 @@ Handoff requires current passing checks and a matching explicit CLEAN verdict wi
 
 ## Review packet coverage
 
-Use the [packet guide](actions.md#prepare-a-compact-review-packet) to inspect a large proposal. Confirm the exact PR, base, head, task and packet hashes. Read all parts, check any missing coverage against the original objects and inspect visual evidence separately. COMPLETE describes the available packet data only. INCOMPLETE requires separate examination of the listed gaps. Neither status satisfies the CLEAN handoff requirement.
+Use the [packet guide](actions.md#prepare-a-compact-review-packet) to inspect a large proposal. Confirm the exact PR, base, head, task and packet hashes. Read all parts, check any missing coverage against the original objects and inspect visual evidence separately. For a [Claude review](actions.md#claude-input-and-coverage), match the acknowledged part count to the preparation log for the same run. Missing or reordered receipts invalidate the result. COMPLETE describes the available packet data only. INCOMPLETE requires separate examination of the listed gaps. Neither status satisfies the CLEAN handoff requirement.
