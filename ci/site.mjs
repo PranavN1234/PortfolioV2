@@ -137,12 +137,26 @@ try {
           assert.deepEqual(await page.locator(menu + ' a[href]').evaluateAll(nodes => nodes.map(el => el.hash)),
             ['#journey', '#publications', '#engineering', '#baking', '#contact']);
         }
-        for (const name of ['My journey', 'Engineering']) {
-          const link = page.locator('.explore a').filter({ hasText: name });
-          assert.equal(await link.getAttribute('aria-disabled'), null);
-          assert.equal(await link.getAttribute('href'), name === 'Engineering' ? '#engineering' : '#journey');
+        const socials = page.getByRole('navigation', { name: 'Social profiles' });
+        assert.deepEqual(await socials.getByRole('link').evaluateAll(links =>
+          links.map(link => [link.getAttribute('aria-label'), link.getAttribute('href')])), [
+          ['LinkedIn', 'https://www.linkedin.com/in/pranavniyer/'],
+          ['GitHub', 'https://github.com/PranavN1234'],
+        ]);
+        for (const link of await socials.getByRole('link').all()) {
           const box = await link.boundingBox();
-          assert.ok(box.y + box.height < (width === 390 ? 605 : 598), `${name} must be visible before scrolling`);
+          assert.ok(box && box.width >= 44 && box.height >= 44 && box.y + box.height <=
+            (width === 390 ? 605 : 598), 'Social links must have visible touch targets');
+        }
+        if (mode === 'interactive') {
+          await socials.getByRole('link', { name: 'LinkedIn' }).focus();
+          await page.keyboard.press('Tab');
+          assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'GitHub');
+          assert.ok(await page.evaluate(() => document.activeElement.matches(':focus-visible') &&
+            getComputedStyle(document.activeElement).outlineStyle !== 'none'));
+          await page.keyboard.press('Shift+Tab');
+          assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'LinkedIn');
+          await page.evaluate(() => document.activeElement.blur());
         }
         assert.ok(requests.every(url => !/(wave|equip|headphones|chef-hat|tie|phone)\.[^/]+\.webp$|\.glb$/.test(url)),
           'Animation assets downloaded before activation');
@@ -223,11 +237,15 @@ try {
           await page.evaluate(() => scrollTo(0, 0));
         }
 
-        const journeyLink = page.getByRole('link', { name: 'My journey' });
+        const mobileMenu = page.locator('.mobile-menu');
+        const portfolioNav = page.getByRole('navigation', { name: 'Portfolio' });
+        if (width === 390 && await mobileMenu.getAttribute('open') === null) await mobileMenu.locator('summary').click();
+        const journeyLink = portfolioNav.getByRole('link', { name: 'Journey', exact: true });
         await journeyLink.click();
         await page.waitForURL('**/#journey');
         const map = page.getByRole('radiogroup', { name: 'Journey stations' });
-        const mapY = (await map.boundingBox()).y;
+        if (width === 390 && await mobileMenu.getAttribute('open') !== null) await mobileMenu.locator('summary').click();
+        await page.locator('#journey').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
         await page.getByRole('heading', { name: 'NYU Tandon', exact: true }).waitFor();
         if (mode !== 'static') await page.locator('.portrait-image').waitFor({ state: 'hidden' });
         if (mode === 'interactive') {
@@ -241,9 +259,10 @@ try {
               [...document.querySelectorAll('.station-story')].some(story =>
                 story.offsetHeight && story.getBoundingClientRect().bottom < top), band.y);
             assert.ok((await story.boundingBox()).y >= (await page.locator('.site-header').boundingBox()).height);
-            await page.locator('#journey').evaluate(section => section.scrollIntoView());
+            await page.locator('#journey').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
           }
         }
+        const mapY = (await map.boundingBox()).y;
         const selectedCard = page.locator('.station-card:visible');
         for (const id of ['bank', 'it', 'amazon', 'vit', 'nyu']) {
           const radio = map.locator(`input[value="${id}"]`);
@@ -332,7 +351,7 @@ try {
           }
           if (mode === 'reduced') assert.ok(requests.every(url => !/\/glasses\.[^/]+\.webp$/.test(url)));
         }
-        if (width === 390 && mode !== 'static') await page.locator('.mobile-menu summary').click();
+        if (width === 390 && await mobileMenu.getAttribute('open') === null) await mobileMenu.locator('summary').click();
         await page.getByRole('navigation', { name: 'Portfolio' }).getByRole('link', { name: 'Engineering' }).click();
         await page.waitForURL('**/#engineering');
         const engineering = page.getByRole('region', { name: 'Engineering' });

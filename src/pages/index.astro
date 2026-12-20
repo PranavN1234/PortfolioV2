@@ -37,7 +37,14 @@ const sections = [
         <div class="introduction">
           <h1><span>Hey, I’m</span><img src={name.src} width="602" height="116" alt="Pranav." /></h1>
           <p>I build software and bake on weekends.</p>
-          <div class="explore"><a class="primary" href="#journey">My journey <span aria-hidden="true">↓</span></a><a class="engineering" href="#engineering">Engineering</a></div>
+          <nav class="home-socials" aria-label="Social profiles">
+            <a href="https://www.linkedin.com/in/pranavniyer/" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M5.2 7.8a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.6 9.5h3.2V20H3.6zm5.6 0h3.1v1.4h.1a3.4 3.4 0 0 1 3-1.7c3.3 0 4 2.1 4 4.8V20h-3.2v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H9.2z" /></svg>
+            </a>
+            <a href="https://github.com/PranavN1234" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1 1.53 1 .9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.78c0 .26.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+            </a>
+          </nav>
         </div>
         <Portrait src={rest.src} client:load />
       </section>

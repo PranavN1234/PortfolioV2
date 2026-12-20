@@ -103,7 +103,7 @@ main > section:focus-visible :is(h1, h2)::before {
   min-height: 44px;
 }
 
-.site-header a[href]:hover, .engineering:hover {
+.site-header a[href]:hover {
   text-decoration: underline;
   text-underline-offset: 7px;
 }
@@ -146,35 +146,36 @@ h1 img {
   margin: 31px 0 35px;
 }
 
-.explore {
+.home-socials {
   display: flex;
-  gap: 29px;
-  align-items: center;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -.16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.primary {
-  height: 46px;
-  width: 145.3px;
-  background: var(--ink);
+.home-socials a {
+  display: grid;
+  place-items: center;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.home-socials a:hover {
   color: var(--paper);
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
-.primary span {
-  font-size: 20px;
+.home-socials a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-.engineering {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
+.home-socials svg {
+  width: 24px;
+  height: 24px;
 }
 
 .portrait-studio {
@@ -376,17 +377,6 @@ h1 img {
     line-height: 1.46;
     letter-spacing: -.33px;
     margin: 18px 0 13px;
-  }
-
-  .explore {
-    gap: 18px;
-    font-size: 15px;
-    letter-spacing: -.1px;
-  }
-
-  .primary {
-    height: 44px;
-    width: 129.23px;
   }
 
   .portrait-stage {

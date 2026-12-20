@@ -4,7 +4,7 @@ Open the **Home page** CodeTour in VS Code to follow these files beside the code
 
 ## Start with the HTML
 
-[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. My journey and both navigation menus link to the Journey section. Engineering links to the wave example after Publications. Baking opens the journal after Engineering. Contact opens the postcard after Baking.
+[The Astro page](../src/pages/index.astro) composes the identity, navigation, introduction and portrait. The name and logo are the selected Figma SVG exports. The still is the existing image from that Figma frame. The introduction links to LinkedIn and GitHub. Both header menus link to the Journey section. Engineering links to the wave example after Publications. Baking opens the journal after Engineering. Contact opens the postcard after Baking.
 
 ## Follow the responsive layout
 
@@ -20,7 +20,7 @@ The timeline shows 20 progress positions across the existing 2.5-second clip. Ea
 
 ## Review scroll behavior
 
-Follow My journey or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. At the end of the scroll, the last backpack frame holds below the board. The same still appears with reduced motion or scripting disabled. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
+Follow Journey in the header or scroll toward the station map. The portrait shrinks toward the corner while a frame sheet rendered from the B05 Blender model shows the backpack pickup. At the end of the scroll, the last backpack frame holds below the board. The same still appears with reduced motion or scripting disabled. Returning to Home scrubs the same gesture backward. Reduced motion skips the frame sheet and moves straight to the destination. The counter holds while the portrait is away from Home.
 
 ## Inspect the sprites in Engineering
 
