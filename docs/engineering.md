@@ -44,3 +44,27 @@ For an approved HTTPS preview, upload the extracted directory as a single deploy
 If a preview fails, compare the artifact SHA with the run, check response status and content type for the page and portrait, then run `bash ci/check.sh` at that commit. A missing portrait should fail the browser check. Restore a previous passing artifact as a unit, or rebuild its commit if the artifact expired. Production hosting and domain changes require owner approval.
 
 For the proposed production process, see the [Cloudflare release guide](deployment.md). The last step of the local suite checks the static output against the Pages dashboard upload limits.
+
+## Local chat scaffold
+
+Run `node --test tests/chat.test.mjs` with the locked dependencies. For manual testing, start
+`CHAT_MOCK=1 npm run dev` and use the local port printed by Astro.
+
+```sh
+curl -i http://localhost:4321/api/chat -H 'Content-Type: application/json' \
+  -d '{"question":"What color is the demo?","history":[]}'
+```
+
+Expect `{"answer":"The demo is teal.","sources":["fixture-1"]}`. Other questions get an
+unknown answer and no sources. Restart without the flag for 503 (disabled). The route
+exists only in development. The handler stores and logs no messages.
+
+The local limits are 8192 bytes of JSON, six optional history entries with a user or
+assistant role and content, and 1000 UTF-16 units per nonblank question, turn or answer.
+Responses include at most four source IDs. Errors use `{"error":"code"}` with 400 for
+invalid input, 413 for size, 415 for media type and 502 for service or output failure.
+Lookup and generation share a three-second deadline (504) and receive the abort signal.
+Request cancellation maps to 499 if a response can still be delivered.
+
+Before live use, verify adapter disconnect handling and upload deadlines, agree on retention
+and latency, enforce rate, token and cost limits, and validate citations against approved sources.
