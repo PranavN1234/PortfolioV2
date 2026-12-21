@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "subject": "Pranav Iyer",
+  "records": [
+    {
+      "id": "certification-math-ml",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "certification",
+      "title": "Mathematics for Machine Learning Specialization",
+      "text": "Pranav lists this Imperial College London specialization on LinkedIn, issued in August 2020.",
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/in/pranavniyer/",
+          "section": "Public profile"
+        }
+      ]
+    }
+  ]
+}
