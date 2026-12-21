@@ -68,3 +68,30 @@ Request cancellation maps to 499 if a response can still be delivered.
 
 Before live use, verify adapter disconnect handling and upload deadlines, agree on retention
 and latency, enforce rate, token and cost limits, and validate citations against approved sources.
+
+### Try cited answers offline
+
+Run `node scripts/ask.mjs "Tell me about Leya"` from the repository root with Node 24.
+Each quoted argument is a turn. This calls the handler in memory. No server, credentials,
+network, model, transcript file or changes to the Astro endpoint are involved. Use public
+test questions since shell history can retain command arguments.
+
+The [reader](../src/chat/retrieval.ts) reloads the five [knowledge files](../knowledge/README.md)
+on each turn. Until the owner approves a record, expect the Contact fallback. Run
+`node --test tests/chat.test.mjs tests/retrieval.test.mjs` to exercise positive cases with
+synthetic records and check the real files without changing their status.
+
+Each short record is one passage. All significant question words must occur in the same
+approved title or summary. A unique match returns that text with the record ID, revision
+and first source URL. Multiple matches prompt clarification. Missing matches return no links.
+“Who wrote it?” and “When was it published?” use the last user topic to look up the
+current authors or year. “Tell me more” repeats the current summary. Assistant history
+is ignored. This baseline cannot infer synonyms, resolve factual contradictions or check
+whether a cited page still supports the claim.
+
+Bump the revision on every change, including approval or withdrawal. Keep revoked records
+as tombstones. Invalid links, conflicting duplicate IDs or stale revisions cause a 502
+instead of serving a previous answer. Repair the source at a higher revision and retry.
+Revision checks last for one process. Before deployment, preserve revocations across
+restarts and Git rollbacks, review the real benchmark with the owner and agree on cost,
+quality, latency and retention limits. The synthetic timing excludes disk and network I/O.
