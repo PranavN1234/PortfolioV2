@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "subject": "Pranav Iyer",
+  "records": [
+    {
+      "id": "education-nyu",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "education",
+      "title": "NYU Tandon · MS in Computer Engineering",
+      "text": "Pranav studied computer engineering at New York University from 2022 to 2024. He was a 2040 Now ambassador and worked at NYU IT during his master’s program.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/journey/stations.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        },
+        {
+          "url": "https://www.linkedin.com/in/pranavniyer/",
+          "section": "Public profile"
+        }
+      ]
+    },
+    {
+      "id": "education-vit",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "education",
+      "title": "Vellore Institute of Technology · B.Tech",
+      "text": "Pranav studied Computer Science and Engineering at Vellore Institute of Technology from 2017 to 2021.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/journey/stations.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ]
+    }
+  ]
+}

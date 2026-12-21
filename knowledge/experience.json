@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "subject": "Pranav Iyer",
+  "records": [
+    {
+      "id": "work-amazon",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "work",
+      "title": "Amazon · Software Development Engineer",
+      "text": "Pranav joined Amazon in December 2024. He worked on Growth Advisor to help sellers plan promotions, advertising and inventory for major shopping events.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/journey/stations.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        },
+        {
+          "url": "https://www.linkedin.com/in/pranavniyer/",
+          "section": "Public profile"
+        }
+      ]
+    },
+    {
+      "id": "work-nyu-it",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "work",
+      "title": "NYU IT · Software Engineer Intern",
+      "text": "From May 2023 to May 2024, Pranav built more than 30 Flask endpoints at NYU IT. His portfolio reports a 76% reduction in dashboard latency after introducing pagination.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/journey/stations.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ]
+    },
+    {
+      "id": "work-bank-of-america",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "work",
+      "title": "Bank of America · Software Engineer",
+      "text": "From July 2021 to August 2022, Pranav helped develop a Python scheduler that ran database scans when server capacity was available.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/journey/stations.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ]
+    }
+  ]
+}

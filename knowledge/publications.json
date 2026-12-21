@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "subject": "Pranav Iyer",
+  "records": [
+    {
+      "id": "doi-10.4018/ijsi.297989",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "publication",
+      "title": "XPS-MoSCoW: A Prioritization-Based Hybrid Agile Model of SCRUM and Extreme Programming",
+      "text": "The paper proposes combining Scrum and Extreme Programming with MoSCoW rules for prioritizing work.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.4018/IJSI.297989"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.4018/IJSI.297989"
+        },
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/publications/papers.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ],
+      "authors": [
+        "Prajval Mohan",
+        "Pranav Narayan",
+        "Mythili Thirugnanam",
+        "Supratim Sarkar"
+      ],
+      "venue": "International Journal of Software Innovation",
+      "year": 2022,
+      "pages": "1-15",
+      "doi": "10.4018/IJSI.297989"
+    },
+    {
+      "id": "doi-10.1109/incet51464.2021.9456183",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "publication",
+      "title": "Egocentric Analysis of GitHub User Network",
+      "text": "The paper examines GitHub’s developer network from the perspective of an individual user and their connections.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/INCET51464.2021.9456183"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/INCET51464.2021.9456183"
+        },
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/publications/papers.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ],
+      "authors": [
+        "Prajval Mohan",
+        "Pranav Narayan",
+        "Lakshya Sharma"
+      ],
+      "venue": "2021 2nd International Conference for Emerging Technology (INCET)",
+      "year": 2021,
+      "pages": "1-7",
+      "doi": "10.1109/INCET51464.2021.9456183"
+    },
+    {
+      "id": "doi-10.1109/icccnt51525.2021.9579665",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "publication",
+      "title": "Finding the Optimal Virtual Machine Setup for Nested Virtualization",
+      "text": "The paper investigates how virtual machine configuration affects performance when running one virtual machine inside another.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/ICCCNT51525.2021.9579665"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/ICCCNT51525.2021.9579665"
+        },
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/publications/papers.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ],
+      "authors": [
+        "Prajval Mohan",
+        "Pranav Narayan"
+      ],
+      "venue": "2021 12th International Conference on Computing Communication and Networking Technologies (ICCCNT)",
+      "year": 2021,
+      "pages": "1-5",
+      "doi": "10.1109/ICCCNT51525.2021.9579665"
+    },
+    {
+      "id": "doi-10.1109/icac353642.2021.9697248",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "publication",
+      "title": "One Shot Verification of Handwritten Signatures using Siamese Networks",
+      "text": "The paper investigates whether a Siamese network can verify a handwritten signature against a single reference example.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/ICAC353642.2021.9697248"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/ICAC353642.2021.9697248"
+        },
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/features/publications/papers.ts",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ],
+      "authors": [
+        "Tejas Jambhale",
+        "Lakshya Sharma",
+        "Pranav Narayan",
+        "V. Vijayarajan",
+        "Anand M"
+      ],
+      "venue": "2021 International Conference on Advances in Computing, Communication, and Control (ICAC3)",
+      "year": 2021,
+      "pages": "1-7",
+      "doi": "10.1109/ICAC353642.2021.9697248"
+    }
+  ]
+}

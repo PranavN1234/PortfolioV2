@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "subject": "Pranav Iyer",
+  "records": [
+    {
+      "id": "project-791051582",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Leya",
+      "text": "A terminal assistant for asking questions about Git repositories. Users select a repository and the assistant gathers relevant code snippets to help answer a query using OpenAI.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Leya/blob/main/README.md",
+          "revision": "9c99dce880be7c3f7657e1c64e9ca73a0264278e"
+        }
+      ],
+      "repositories": [
+        "Leya"
+      ]
+    },
+    {
+      "id": "project-820642402",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "AI CRM Service · TikTok CodeJam 2024",
+      "text": "Pranav’s June 2024 project demonstrates voice-based banking support. The prototype uses Flask and Flask-SocketIO to handle requests such as checking a balance or requesting a replacement card.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/TikTokCodeJam-AICustomerService/blob/main/README.md",
+          "revision": "db07c11e0ff7599e686abc5da1d620501815999f"
+        },
+        {
+          "url": "https://www.linkedin.com/in/pranavniyer/",
+          "section": "Public profile"
+        }
+      ],
+      "repositories": [
+        "TikTokCodeJam-AICustomerService"
+      ]
+    },
+    {
+      "id": "project-777650630",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Environmental sound classification",
+      "text": "This project compares raw audio waveforms with spectrograms for deep learning on UrbanSound8K. It examines accuracy, computational efficiency and interpretability.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Waveform-based-Audio-Classification-of-Environmental-Sounds-Using-Deep-Learning/blob/main/README.md",
+          "revision": "e1d222f837be9a8da88f648835936f1e040171c9"
+        }
+      ],
+      "repositories": [
+        "Waveform-based-Audio-Classification-of-Environmental-Sounds-Using-Deep-Learning"
+      ]
+    },
+    {
+      "id": "project-696141933",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Don’t Eat Alone",
+      "text": "A C# and AngularJS app helps people find lunch companions with similar tastes. It supports messaging, online presence and rotating profile photos.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/donteatalone/blob/main/README.md",
+          "revision": "755b0a8185daefc5207f0dbb9281bcad0225fcd7"
+        }
+      ],
+      "repositories": [
+        "donteatalone"
+      ]
+    },
+    {
+      "id": "project-1459302895",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Blender Portfolio Lab",
+      "text": "The lab explores bringing Blender models and animation into a browser with React Three Fiber. An interactive treasure chest is the first exercise.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Blender-JS/blob/main/README.md",
+          "revision": "a709b4cf0b2489bf71fb5836856630c2aa682384"
+        }
+      ],
+      "repositories": [
+        "Blender-JS"
+      ]
+    },
+    {
+      "id": "project-1486084461",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Portfolio V2",
+      "text": "Pranav’s personal website uses Astro and React. The engineering section lets visitors step through frames of the animated portrait and inspect its sprite sheet.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/main/README.md",
+          "revision": "b7f0cd9333d5d5027b61b704cfe88b0ca609d0d4"
+        },
+        {
+          "url": "https://github.com/PranavN1234/PortfolioV2/blob/226b984065e8a5ef830d1f8eb68ecbe5dfae87a2/src/components/Engineering.astro",
+          "revision": "226b984065e8a5ef830d1f8eb68ecbe5dfae87a2"
+        }
+      ],
+      "repositories": [
+        "PortfolioV2"
+      ]
+    },
+    {
+      "id": "project-793003403",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "SAFE banking system",
+      "text": "SAFE separates its banking backend from a frontend that presents a Material UI dashboard and visualizations.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/SAFE-Frontend/blob/main/README.md",
+          "revision": "b20aa37e6330e9541d8aa6c8f073e3394ff9e513"
+        },
+        {
+          "url": "https://github.com/PranavN1234/SAFE_backend/blob/main/README.md",
+          "revision": "82e7898beebda99f955063a60f8b4459d0c5e479"
+        }
+      ],
+      "repositories": [
+        "SAFE-Frontend",
+        "SAFE_backend"
+      ]
+    },
+    {
+      "id": "project-654380089",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Farmers Market",
+      "text": "Pranav and Adithya Anil worked on a 2019 course project using PHP and MySQL to connect farmers with buyers more directly.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Farmers-Market/blob/master/README.md",
+          "revision": "63064dcc1b1c2fc147793719a218e843dc9d37eb"
+        }
+      ],
+      "repositories": [
+        "Farmers-Market"
+      ]
+    },
+    {
+      "id": "project-783044572",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Appliance parts chatbot",
+      "text": "The repository contains backend code for a React chatbot that answers questions about dishwasher and refrigerator parts.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/casestudy-backend/blob/main/README.md",
+          "revision": "763b8421878df5c000817c541048c9dfee55cab6"
+        }
+      ],
+      "repositories": [
+        "casestudy-backend"
+      ]
+    },
+    {
+      "id": "project-806346595",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "ShopGPT",
+      "text": "The ShopGPT repository documents a SwiftUI app, links to a video demo and points to a separate backend repository.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/ShopGPT-UI/blob/main/README.md",
+          "revision": "043ce25c27ada8d0f415531ce78b7eb5f6e0c074"
+        },
+        {
+          "url": "https://github.com/PranavN1234/ShopGPT-backend"
+        }
+      ],
+      "repositories": [
+        "ShopGPT-UI",
+        "ShopGPT-backend"
+      ]
+    },
+    {
+      "id": "project-670952710",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "NYU Fantasy Score Predictor",
+      "text": "The application lets friends predict scores together. A separate repository documents a score prediction API.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/NYU-Fantasy-Score-Predictor/blob/main/README.md",
+          "revision": "59f601392543d277667a844fa430987dcbb8ad64"
+        },
+        {
+          "url": "https://github.com/PranavN1234/ScorePredictor-API/blob/master/README.md",
+          "revision": "56d57cf2d2f7c9b86bd3d4c28216883a6fe45282"
+        }
+      ],
+      "repositories": [
+        "NYU-Fantasy-Score-Predictor",
+        "ScorePredictor-API"
+      ]
+    },
+    {
+      "id": "project-654387682",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "PlayWithMe",
+      "text": "A React Native example explores how a paywall can control access to a tic-tac-toe game.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/PlayWithMe/blob/main/README.md",
+          "revision": "823777f859ddbeb684ba85ad0093507b4d1bbf50"
+        }
+      ],
+      "repositories": [
+        "PlayWithMe"
+      ]
+    },
+    {
+      "id": "project-646719064",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Traffic light controller",
+      "text": "A lab design uses buttons, LEDs and a state machine to model automatic traffic signals with a manual override.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Traffic-Light-Control-System/blob/main/README.md",
+          "revision": "e4e3cbfd9537fa40b19340c53d50ddc7de776007"
+        }
+      ],
+      "repositories": [
+        "Traffic-Light-Control-System"
+      ]
+    },
+    {
+      "id": "project-650240438",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Elevator controller",
+      "text": "An elevator control exercise models automatic and manual operation using a state machine, buttons and LEDs.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Elevator-Control-System/blob/main/README.md",
+          "revision": "3a701c11432e09768409c1ca9bf1bf5f64e35437"
+        }
+      ],
+      "repositories": [
+        "Elevator-Control-System"
+      ]
+    },
+    {
+      "id": "project-201468384",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Deadlock prevention",
+      "text": "An operating systems project explores a variation on the Banker’s algorithm for resource allocation.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/A-New-Approach-to-Deadlock-Prevention/blob/master/README.md",
+          "revision": "3f18e96007c80292e7f48a8623703abe0920edeb"
+        }
+      ],
+      "repositories": [
+        "A-New-Approach-to-Deadlock-Prevention"
+      ]
+    },
+    {
+      "id": "project-201470075",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Image steganography",
+      "text": "A Java image-processing project explores hiding information inside images.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Image-Processing-Project/blob/master/README.md",
+          "revision": "fcc0a577f071a3a0140be3e06b9f89a0380fb27f"
+        }
+      ],
+      "repositories": [
+        "Image-Processing-Project"
+      ]
+    },
+    {
+      "id": "project-180774549",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Hospital management with splay trees",
+      "text": "This project explores splay trees for hospital records, where recently accessed elements can be retrieved again quickly.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/Hospital-Management-System-using-Splay-trees/blob/master/README.md",
+          "revision": "489e4fd674ec7ab394cd805474de062256a73b42"
+        }
+      ],
+      "repositories": [
+        "Hospital-Management-System-using-Splay-trees"
+      ]
+    },
+    {
+      "id": "project-825999906",
+      "revision": 1,
+      "status": "pending_review",
+      "kind": "project",
+      "title": "Email to PDF",
+      "text": "A utility for populating PDFs using email.",
+      "sources": [
+        {
+          "url": "https://github.com/PranavN1234/emailerPDFexport/blob/main/README.md",
+          "revision": "6a0c9a3247e841d3e0e3eca8b4ac3049d6ef09ab"
+        }
+      ],
+      "repositories": [
+        "emailerPDFexport"
+      ]
+    }
+  ]
+}
