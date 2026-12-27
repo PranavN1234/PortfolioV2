@@ -1,8 +1,10 @@
 type Turn = { role: 'user' | 'assistant'; content: string };
 export type ChatRequest = { question: string; history: Turn[] };
-type Evidence = { id: string; text: string };
+type Citation = { id: string; revision: number; url: string };
+export type Evidence = { id: string; text: string; source?: { revision: number; url: string } };
+export const sourceId = /^(?:[a-zA-Z0-9_-]{1,64}|doi-10[.]\d{4,9}\/[a-z0-9._-]{1,48})$/;
 export interface ChatServices {
-  lookup(input: ChatRequest, signal: AbortSignal): Promise<Evidence[]>;
+  lookup(input: ChatRequest, signal: AbortSignal): Promise<Evidence[] | 'ambiguous'>;
   respond(input: ChatRequest, evidence: readonly Evidence[], signal: AbortSignal): Promise<string>;
 }
 
@@ -10,7 +12,7 @@ const errors = {
   disabled: 503, invalid_input: 400, too_large: 413, unsupported_media: 415,
   cancelled: 499, timeout: 504, unavailable: 502,
 } as const;
-export type ChatResponse = { answer: string; sources: string[] } | { error: keyof typeof errors };
+export type ChatResponse = { answer: string; sources: string[]; citations?: Citation[] } | { error: keyof typeof errors };
 
 function reply(body: ChatResponse) {
   return Response.json(body, {
@@ -79,12 +81,18 @@ export async function handleChat(request: Request, services?: ChatServices, time
   try {
     const evidence = await Promise.race([services.lookup(input, signal), cancelled]);
     signal.throwIfAborted();
-    const answer = await Promise.race([services.respond(input, evidence, signal), cancelled]);
-    if (!validText(answer) || evidence.length > 4 ||
-        evidence.some(({ id }) => !/^[a-zA-Z0-9_-]{1,64}$/.test(id))) {
+    if (evidence === 'ambiguous') {
+      return reply({ answer: 'Which project, role or publication do you mean?', sources: [] });
+    }
+    if (evidence.length > 4 || evidence.some(({ id }) => !sourceId.test(id))) {
       return reply({ error: 'unavailable' });
     }
-    return reply({ answer, sources: evidence.map(({ id }) => id) });
+    const sources = evidence.map(({ id }) => id);
+    const citations = evidence.flatMap(({ id, source }) => source
+      ? [{ id, revision: source.revision, url: source.url }] : []);
+    const answer = await Promise.race([services.respond(input, evidence, signal), cancelled]);
+    if (!validText(answer)) return reply({ error: 'unavailable' });
+    return reply(citations.length ? { answer, sources, citations } : { answer, sources });
   } catch {
     if (request.signal.aborted) return reply({ error: 'cancelled' });
     return reply({ error: deadline.signal.aborted ? 'timeout' : 'unavailable' });
