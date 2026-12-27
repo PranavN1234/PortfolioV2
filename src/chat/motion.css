@@ -1,0 +1,17 @@
+/* A single neutral portrait, including while the sheet loads or if it fails. */
+.chat-figure {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: url('../assets/home/rest.png') bottom center / contain no-repeat;
+}
+.chat-frames {
+  display: block;
+  visibility: hidden;
+  width: 1000%;
+  max-width: none;
+  height: 900%;
+}
+.chat-figure:has(.loaded) { background: none; }
+.chat-frames.loaded { visibility: visible; }
