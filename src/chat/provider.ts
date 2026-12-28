@@ -24,7 +24,7 @@ export function workerChat(request: Request, env: Bindings, files: unknown[], ti
     },
     async respond(input, evidence, signal) {
       const passage = evidence[0]?.text;
-      if (!passage) return kb.respond(input, evidence, signal);
+      if (!passage || evidence[0]?.overview) return kb.respond(input, evidence, signal);
       // Only return verified text. A model can select sentences but never author links.
       const facts = passage.split(/(?<=[.!?])\s+(?=[A-Z])/);
       if (facts.length < 2) return passage;

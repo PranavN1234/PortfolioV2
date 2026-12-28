@@ -119,6 +119,7 @@ body:has(.corner-chat[data-open=true]) :is(.portrait-character,.section-dock,.tr
   margin-top: 6px;
   font-weight: 600;
 }
+.chat-content a + a { margin-left: 10px; }
 .chat-panel footer {
   display: flex;
   align-items: center;

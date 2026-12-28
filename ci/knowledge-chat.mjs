@@ -22,8 +22,19 @@ try {
       await open.click();
       const panel = page.getByRole('region',{name:'Ask about Pranav'});
       const input = panel.getByRole('textbox');
+      if (!localWorker) {
+        await input.fill('What projects have you built?');
+        await input.press('Enter');
+        await panel.getByText(/Leya/).waitFor();
+        assert.equal(await panel.getByRole('link').count(), 3);
+        await input.fill('NYU');
+        await input.press('Enter');
+        await panel.getByText(/Which project/).waitFor();
+        assert.equal(await panel.getByRole('link').count(), 0);
+      }
       const response = page.waitForResponse(r=>r.url().endsWith('/api/chat'));
-      await button('Tell me about your Amazon experience').click();
+      await input.fill('Can you tell me about your Amazon experience?');
+      await input.press('Enter');
       assert.equal((await response).status(),200);
       await panel.getByText(/Growth Advisor/).waitFor();
       assert.match(await panel.getByRole('link').getAttribute('href'), /github.com\/PranavN1234/);

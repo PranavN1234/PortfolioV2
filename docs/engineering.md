@@ -78,8 +78,10 @@ on each turn. Until the owner approves a record, expect the Contact fallback. Ru
 `node --test tests/chat.test.mjs tests/retrieval.test.mjs` to exercise positive cases with
 synthetic records and check the real files without changing their status.
 
-Each short record is one passage. All significant question words must occur in the same
-approved title or summary. A unique match returns that text with the record ID, revision
+A greeting or supported overview question lists up to three approved titles with
+numbered citations. The server skips inference for these lists. For specific questions,
+strip common conversational prefixes and keep the remaining constraints. Each short
+record is one passage. All significant words must occur in its title, summary or tags. A unique match returns that text with the record ID, revision
 and first source URL. Multiple matches prompt clarification. Missing matches return no links.
 “Who wrote it?” and “When was it published?” use the last user topic to look up the
 current authors or year. “Tell me more” repeats the current summary. Assistant history
