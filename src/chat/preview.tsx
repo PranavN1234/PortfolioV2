@@ -77,12 +77,23 @@ function Chat() {
 
   useLayoutEffect(() => {
     const update = () => {
+      const dock = document.querySelector<HTMLElement>('.section-dock')!;
+      host.hidden = dock.hidden || !!document.querySelector('a[href="#home"][aria-current="location"]');
+      if (host.hidden) {
+        if (open) {
+          clear();
+          setOpen(false);
+        }
+        return;
+      }
       place(host, open);
       if (open) setStarter(currentPaper() ? 'Who wrote this paper?' : 'How does the avatar wave?');
     };
     update();
     const observer = new MutationObserver(update);
     observer.observe(document.querySelector('.section-dock')!, { attributes: true, attributeFilter: ['hidden'] });
+    document.querySelectorAll('a[href="#home"]').forEach(link =>
+      observer.observe(link, { attributes: true, attributeFilter: ['aria-current'] }));
     window.addEventListener('scroll', update);
     window.addEventListener('resize', update);
     visualViewport?.addEventListener('resize', update);
@@ -135,6 +146,13 @@ function Chat() {
     onKeyDown={event => { if (open && event.key === 'Escape') close(); }}>
     <button className="chat-launch" ref={launcher} aria-expanded={open}
       aria-label={open ? 'Close chat' : 'Ask about Pranav'} onClick={() => open ? close() : setOpen(true)}>
+      {!open && <span className="chat-aside" aria-hidden="true">
+        <svg width="31" height="23" viewBox="0 0 31 23" fill="none">
+          <path d="M10 1h8a9 9 0 0 1 8.2 12.7L29 19l-7-1a10 10 0 0 1-4 1h-8a9 9 0 0 1 0-18Z"
+            fill="var(--paper)" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/>
+          {[9,14,19].map(x => <circle key={x} cx={x} cy="10" r="1.45" fill="currentColor"/>)}
+        </svg>
+      </span>}
       {open && <span className="chat-figure"><Thinking waiting={waiting} answered={!!latest?.reply}/></span>}
     </button>
     {open && <section className="chat-panel" aria-label="Ask about Pranav">
