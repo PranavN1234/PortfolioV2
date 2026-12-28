@@ -9,7 +9,10 @@ export interface ChatServices {
   respond(input: ChatRequest, evidence: readonly Evidence[], signal: AbortSignal): Promise<string>;
 }
 
+export class Limited extends Error {}
+
 const errors = {
+  limited: 429,
   disabled: 503, invalid_input: 400, too_large: 413, unsupported_media: 415,
   cancelled: 499, timeout: 504, unavailable: 502,
 } as const;
@@ -94,7 +97,8 @@ export async function handleChat(request: Request, services?: ChatServices, time
     const answer = await Promise.race([services.respond(input, evidence, signal), cancelled]);
     if (!validText(answer)) return reply({ error: 'unavailable' });
     return reply(citations.length ? { answer, sources, citations } : { answer, sources });
-  } catch {
+  } catch (error) {
+    if (error instanceof Limited) return reply({ error: 'limited' });
     if (request.signal.aborted) return reply({ error: 'cancelled' });
     return reply({ error: deadline.signal.aborted ? 'timeout' : 'unavailable' });
   } finally {

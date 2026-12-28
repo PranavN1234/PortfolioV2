@@ -30,18 +30,20 @@
   translate: -50%;
   pointer-events: none;
 }
-.chat-launch[aria-expanded=false]::before {
-  content: '•••';
+.chat-aside {
   position: absolute;
-  top: max(-14px, 9% - 20px);
-  left: 50%;
-  translate: -50%;
-  color: white;
-  background: var(--berry);
-  font: 12px/17px Arial, sans-serif;
-  letter-spacing: 1px;
-  border-radius: 7px 7px 7px 1px;
-  width: 25px;
+  right: calc(50% + var(--size) * .4 - 4px);
+  top: 32%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.chat-aside svg { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-aside svg { transition: translate 160ms ease-out; }
+  .chat-launch:is(:hover,:focus-visible) .chat-aside svg { translate: 0 -3px; }
 }
 body:has(.corner-chat[data-open=true]) :is(.portrait-character,.section-dock,.transport) {
   visibility: hidden;
