@@ -10,6 +10,38 @@ For PR builds, use `npx wrangler preview`. The empty `previews` object enables t
 
 After approval, record the current production version and deploy the reviewed commit. Verify the workers.dev URL before adding `pranavniyer.com` and `www.pranavniyer.com` under Worker Settings → Domains & Routes → Custom Domain. Save existing DNS and redirects first. Resolve conflicts with the owner and preserve email records. Redirect www to the apex preserving path and query. Run the HTTPS checks below. For a failed update, restore the previous version from Worker Deployments and repeat verification. Restore DNS and redirects separately if changed.
 
+## Activate chat on the existing Worker
+
+Keep the static build and PR preview commands above. After owner approval, change
+only the production deploy command for `portfoliov2` on `main` to the following.
+Use a clean build with the locked dependencies. The production build sets
+`CHATBOT_ENABLED=true` and bundles the approved snapshot. Never use this command
+for a branch preview.
+
+```sh
+npm run build:production && npx wrangler deploy --config out/production/server/wrangler.json
+```
+
+Before switching, run `bash ci/production-chat.sh` with Chrome, both npm installs
+and local ports 8890 and 8891 free. This checks the generated configuration, runs a dry
+run and serves the built site with a fake AI binding. Confirm the private
+[preview checks](knowledge-chat.md), active routes, existing bindings, Workers AI
+access, available rate limit namespace 7602 and compatibility of the first
+SQLite ChatBudget migration with the deployed Worker. Record the current version
+and deploy command. No DNS change or browser key is needed.
+
+After release, visit the ordinary domain without a query string. Check Home,
+then open the avatar in Journey. Ask about Amazon, verify a cited response from
+`POST /api/chat` and check Workers AI metrics for inference. Check an unknown
+question and the selected paper in Publications. Avoid logging visitor text.
+
+To stop inference, redeploy the generated config with
+`--var CHATBOT_ENABLED:false` and suspend automatic releases until fixed.
+For a full rollback, restore the prior static deployment and command. A Durable
+Object migration can prevent version rollback. In that case serve the previous
+static assets with the migrated class retained and chat disabled. Never delete
+the namespace during rollback.
+
 ## Alternative for manual Pages uploads
 
 The remaining Pages instructions apply only if switching to Direct Upload. Keep each hostname attached to one service at a time.
