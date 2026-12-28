@@ -95,3 +95,5 @@ instead of serving a previous answer. Repair the source at a higher revision and
 Revision checks last for one process. Before deployment, preserve revocations across
 restarts and Git rollbacks, review the real benchmark with the owner and agree on cost,
 quality, latency and retention limits. The synthetic timing excludes disk and network I/O.
+
+[Corner Avatar preview](chat-preview.md) · Development only.
