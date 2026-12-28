@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
+    "build:production": "node scripts/build-chat.mjs --production",
     "build:chat": "node scripts/build-chat.mjs",
     "preview": "astro preview"
   },
