@@ -32,16 +32,21 @@ try {
       assert.equal(await launch.count(), 0);
       await page.goto(origin + '/?chat=preview');
       await page.waitForSelector('.wave:enabled');
-      for (const section of ['home', 'journey', 'publications', 'engineering', 'baking', 'contact']) {
+      assert.equal(await launch.count(), 0);
+      for (const section of ['journey', 'publications', 'engineering', 'baking', 'contact']) {
         await page.evaluate(id => { location.hash = id; }, section);
-        if (section !== 'home') await page.waitForSelector('.section-dock:not([hidden])');
+        await page.waitForSelector('.section-dock:not([hidden])');
         await page.waitForFunction(() => {
           const box = document.querySelector('.chat-launch')?.getBoundingClientRect();
           return box && box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
         });
         await page.waitForFunction(id => document.querySelector('a[aria-current="location"]')?.hash === '#' + id, section);
         const before = await page.evaluate(() => scrollY);
-        if (phone) await launch.tap();
+        const indicator = launch.locator('svg');
+        const bubble = await indicator.boundingBox();
+        const avatar = await page.locator('.dock-character').boundingBox();
+        assert.ok(bubble && avatar && bubble.x + bubble.width <= avatar.x, section);
+        if (phone) await indicator.tap();
         else { await launch.focus(); await page.keyboard.press('Enter'); }
         await panel.waitFor();
         assert.ok(await panel.evaluate(el => el.contains(document.activeElement)));
@@ -98,6 +103,10 @@ try {
       await launch.click();
       assert.equal(await button('History').count(), 0);
       await button('Close chat').click();
+      await launch.click();
+      await page.getByRole('link', { name: 'Pranav Iyer home' }).click();
+      await panel.waitFor({ state: 'hidden' });
+      assert.equal(await launch.count(), 0);
       assert.deepEqual(errors, []);
       console.log(width + 'px passed entry, focus, citations, retry, cancel, clear and exit');
       await page.close();
