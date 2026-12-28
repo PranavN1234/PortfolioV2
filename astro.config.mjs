@@ -24,7 +24,7 @@ export default defineConfig({
   outDir: productionChat ? './out/production' : worker ? './out/chat-worker' : './dist',
   adapter,
   session: false,
-  vite: { define: { APPROVED_CONTENT: JSON.stringify(approved) } },
+  vite: { define: { PRODUCTION_CHAT: JSON.stringify(productionChat), APPROVED_CONTENT: JSON.stringify(approved) } },
   integrations: [react(), {
     name: 'local-chat',
     hooks: {

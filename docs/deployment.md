@@ -23,7 +23,7 @@ npm run build:production && npx wrangler deploy --config out/production/server/w
 ```
 
 Before switching, run `bash ci/production-chat.sh` with Chrome, both npm installs
-and local port 8890 free. This checks the generated configuration, runs a dry
+and local ports 8890 and 8891 free. This checks the generated configuration, runs a dry
 run and serves the built site with a fake AI binding. Confirm the private
 [preview checks](knowledge-chat.md), active routes, existing bindings, Workers AI
 access, available rate limit namespace 7602 and compatibility of the first

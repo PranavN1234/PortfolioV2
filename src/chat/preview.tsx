@@ -5,7 +5,8 @@ import { Thinking } from './Thinking';
 import './preview.css';
 
 import { askKnowledge } from './client';
-const connected = import.meta.env.PROD || new URLSearchParams(location.search).get('chat') === 'knowledge';
+declare const PRODUCTION_CHAT: boolean;
+const connected = PRODUCTION_CHAT || new URLSearchParams(location.search).get('chat') === 'knowledge';
 
 const repo = 'https://github.com/PranavN1234/PortfolioV2/blob/main/';
 type Reply = { text: string; url?: string; label?: string };

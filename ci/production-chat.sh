@@ -2,6 +2,14 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 export WRANGLER_SEND_METRICS=false
+npm run build:chat
+# Serve only the preview assets. No Worker or model should be needed here.
+(
+  python3 -m http.server 8891 --bind 127.0.0.1 --directory out/chat-worker/client &
+  pid=$!
+  trap 'kill "$pid" 2>/dev/null || true' EXIT
+  node ci/check-chat-isolation.mjs
+)
 npm run build:production
 server=out/production/server
 node_modules/.bin/wrangler deploy --dry-run --config "$server/wrangler.json"
