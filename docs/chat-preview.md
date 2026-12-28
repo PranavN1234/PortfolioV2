@@ -20,3 +20,5 @@ gate in Astro keeps both the UI and its animation out of the static build.
 With the locked root and ci packages and Chrome installed, run
 `node ci/chat-preview.mjs`. Check physical phone keyboards and screen
 reader announcements manually before enabling any visitor-facing route.
+
+See [approved knowledge mode](knowledge-chat.md) for the separate API-backed preview.
