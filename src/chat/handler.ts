@@ -2,7 +2,8 @@ type Turn = { role: 'user' | 'assistant'; content: string };
 export type ChatRequest = { question: string; history: Turn[] };
 type Citation = { id: string; revision: number; url: string };
 export type Evidence = { id: string; text: string; source?: { revision: number; url: string } };
-export const sourceId = /^(?:[a-zA-Z0-9_-]{1,64}|doi-10[.]\d{4,9}\/[a-z0-9._-]{1,48})$/;
+import { sourceId } from '../knowledge/types.ts';
+export { sourceId };
 export interface ChatServices {
   lookup(input: ChatRequest, signal: AbortSignal): Promise<Evidence[] | 'ambiguous'>;
   respond(input: ChatRequest, evidence: readonly Evidence[], signal: AbortSignal): Promise<string>;

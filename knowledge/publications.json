@@ -4,8 +4,8 @@
   "records": [
     {
       "id": "doi-10.4018/ijsi.297989",
-      "revision": 1,
-      "status": "pending_review",
+      "revision": 2,
+      "status": "approved",
       "kind": "publication",
       "title": "XPS-MoSCoW: A Prioritization-Based Hybrid Agile Model of SCRUM and Extreme Programming",
       "text": "The paper proposes combining Scrum and Extreme Programming with MoSCoW rules for prioritizing work.",
@@ -34,8 +34,8 @@
     },
     {
       "id": "doi-10.1109/incet51464.2021.9456183",
-      "revision": 1,
-      "status": "pending_review",
+      "revision": 2,
+      "status": "approved",
       "kind": "publication",
       "title": "Egocentric Analysis of GitHub User Network",
       "text": "The paper examines GitHub’s developer network from the perspective of an individual user and their connections.",
@@ -63,8 +63,8 @@
     },
     {
       "id": "doi-10.1109/icccnt51525.2021.9579665",
-      "revision": 1,
-      "status": "pending_review",
+      "revision": 2,
+      "status": "approved",
       "kind": "publication",
       "title": "Finding the Optimal Virtual Machine Setup for Nested Virtualization",
       "text": "The paper investigates how virtual machine configuration affects performance when running one virtual machine inside another.",
@@ -91,8 +91,8 @@
     },
     {
       "id": "doi-10.1109/icac353642.2021.9697248",
-      "revision": 1,
-      "status": "pending_review",
+      "revision": 2,
+      "status": "approved",
       "kind": "publication",
       "title": "One Shot Verification of Handwritten Signatures using Siamese Networks",
       "text": "The paper investigates whether a Siamese network can verify a handwritten signature against a single reference example.",

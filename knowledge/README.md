@@ -16,3 +16,19 @@ These JSON files contain public source material for Pranav Iyer’s portfolio. T
 4. Only mark a record `approved` after owner review. To withdraw an entry, increment the revision and set it to `revoked`. Future retrieval should use only approved current revisions.
 
 Keep credentials, private notes, contact details and visitor conversations out of these files.
+
+## Reading the shared snapshot
+
+Call createKnowledge() from src/knowledge/service.ts and refresh it with the five parsed files.
+Search, getById and getByType expose copies of approved items. getLatest(limit) orders
+optional publishedAt dates (YYYY-MM-DD) newest first, then stable ID. Undated items
+remain searchable. Optional tags assist search. relatedIds only links approved items.
+A future connector can use a stable provider-prefixed ID and emit pending records for review.
+
+Refresh rejects conflicting duplicates, clears reads on invalid input and remembers
+removed IDs in this process. Keep tombstones and bump revisions. A fresh process
+cannot detect a rolled-back file by itself. Disable chat during rollback, verify the
+current approved snapshot independently and redeploy current content with any older
+code before re-enabling. Never restore a withdrawn snapshot to recover service.
+
+Run node --test tests/knowledge.test.mjs tests/retrieval.test.mjs for offline examples.

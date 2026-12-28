@@ -4,8 +4,8 @@
   "records": [
     {
       "id": "education-nyu",
-      "revision": 1,
-      "status": "pending_review",
+      "revision": 2,
+      "status": "approved",
       "kind": "education",
       "title": "NYU Tandon · MS in Computer Engineering",
       "text": "Pranav studied computer engineering at New York University from 2022 to 2024. He was a 2040 Now ambassador and worked at NYU IT during his master’s program.",
@@ -22,8 +22,8 @@
     },
     {
       "id": "education-vit",
-      "revision": 1,
-      "status": "pending_review",
+      "revision": 2,
+      "status": "approved",
       "kind": "education",
       "title": "Vellore Institute of Technology · B.Tech",
       "text": "Pranav studied Computer Science and Engineering at Vellore Institute of Technology from 2017 to 2021.",
