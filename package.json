@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
+    "build:chat": "node scripts/build-chat.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -19,9 +20,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@astrojs/cloudflare": "14.4.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "sharp": "0.35.6",
-    "typescript": "^6.0.0"
+    "typescript": "^6.0.0",
+    "wrangler": "4.177.0"
   }
 }

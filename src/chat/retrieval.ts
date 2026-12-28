@@ -1,11 +1,11 @@
 import type { ChatRequest, ChatServices, Evidence } from './handler.ts';
 import { createKnowledge, words } from '../knowledge/service.ts';
 
-const followUps = new Set(['who wrote it', 'when was it published', 'tell me more']);
+const followUps = new Set(['who wrote it', 'who wrote this paper', 'when was it published', 'tell me more']);
 
 function lookup({ question, history }: ChatRequest, kb: ReturnType<typeof createKnowledge>): Evidence[] | 'ambiguous' {
   const prompt = words(question).join(' ');
-  const authors = prompt === 'who wrote it';
+  const authors = prompt === 'who wrote it' || prompt === 'who wrote this paper';
   const year = prompt === 'when was it published';
   const topic = followUps.has(prompt)
     ? history.findLast(turn => turn.role === 'user' && !followUps.has(words(turn.content).join(' ')))?.content

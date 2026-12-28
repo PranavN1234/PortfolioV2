@@ -36,3 +36,5 @@ Previous, Next, the arrow keys and a swipe on the print turn the page. All bakes
 Contact shows a cobalt postcard with a selectable email address, GitHub and LinkedIn links and a way back to Home. The address stays readable on a 320 px phone. It opens the visitor’s email app and can be copied without one. If clipboard access fails, select the address for manual copying. Without JavaScript, keep the address and links and omit the copy button.
 
 The corner portrait puts away the chef’s hat before answering the phone. Keep the controls clear of both portraits. Reduced motion and an unavailable phone animation use the phone still.
+
+In the opt-in chat preview, Home keeps the wave. Show the speech bubble beside the docked avatar from Journey onward, clear of accessories. Returning Home closes chat and clears the conversation.
