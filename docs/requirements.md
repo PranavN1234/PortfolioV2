@@ -38,3 +38,8 @@ Contact shows a cobalt postcard with a selectable email address, GitHub and Link
 The corner portrait puts away the chef’s hat before answering the phone. Keep the controls clear of both portraits. Reduced motion and an unavailable phone animation use the phone still.
 
 An explicitly enabled production build offers approved portfolio Q&A on the original domain without a query parameter. Static builds omit chat. In both the production chat build and the opt-in preview, Home keeps the wave. Show the speech bubble beside the docked avatar from Journey onward, clear of accessories. Returning Home closes chat and clears the conversation.
+
+Visitors can type common questions about Pranav’s background, work, education,
+projects and publications. Show cited examples for broad questions. Ask for
+clarification without a Contact link when multiple records match a specific topic.
+Keep the Contact fallback for unsupported claims.

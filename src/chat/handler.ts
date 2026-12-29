@@ -1,7 +1,7 @@
 type Turn = { role: 'user' | 'assistant'; content: string };
 export type ChatRequest = { question: string; history: Turn[] };
 type Citation = { id: string; revision: number; url: string };
-export type Evidence = { id: string; text: string; source?: { revision: number; url: string } };
+export type Evidence = { overview?: boolean; id: string; text: string; source?: { revision: number; url: string } };
 import { sourceId } from '../knowledge/types.ts';
 export { sourceId };
 export interface ChatServices {
@@ -16,7 +16,7 @@ const errors = {
   disabled: 503, invalid_input: 400, too_large: 413, unsupported_media: 415,
   cancelled: 499, timeout: 504, unavailable: 502,
 } as const;
-export type ChatResponse = { answer: string; sources: string[]; citations?: Citation[] } | { error: keyof typeof errors };
+export type ChatResponse = { answer: string; clarify?: boolean; sources: string[]; citations?: Citation[] } | { error: keyof typeof errors };
 
 function reply(body: ChatResponse) {
   return Response.json(body, {
@@ -86,7 +86,7 @@ export async function handleChat(request: Request, services?: ChatServices, time
     const evidence = await Promise.race([services.lookup(input, signal), cancelled]);
     signal.throwIfAborted();
     if (evidence === 'ambiguous') {
-      return reply({ answer: 'Which project, role or publication do you mean?', sources: [] });
+      return reply({ answer: 'Which project, role or publication do you mean?', clarify: true, sources: [] });
     }
     if (evidence.length > 4 || evidence.some(({ id }) => !sourceId.test(id))) {
       return reply({ error: 'unavailable' });

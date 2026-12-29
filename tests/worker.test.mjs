@@ -56,3 +56,25 @@ test('daily cap resets at UTC midnight',()=>{
   assert.equal(reserve(counter,2),null);
   assert.deepEqual(reserve(counter,86400000),{day:1,count:1});
 });
+
+test('typed questions use approved topics without dropping unknown constraints', async () => {
+  const {ask, calls} = setup();
+  for (const q of ['Can you tell me about your Amazon experience?', 'What did you work on at Amazon?']) {
+    assert.deepEqual((await (await ask(q)).json()).sources, ['work-amazon']);
+  }
+  assert.equal(calls.length, 2);
+  for (const [q, fact] of [
+    ['Hi', /Pranav/], ['Who are you?', /Amazon/], ['Where do you work?', /Amazon/],
+    ['Where did you go to school?', /NYU Tandon/], ['What projects have you built?', /Leya/],
+    ['Tell me about your research', /XPS-MoSCoW/],
+  ]) {
+    const result = await (await ask(q)).json();
+    assert.match(result.answer, fact);
+    assert.ok(result.sources.length && result.sources.length <= 4);
+    assert.deepEqual(result.citations.map(c => c.id), result.sources);
+  }
+  for (const q of ['Can you tell me about your Amazon salary?', 'What projects have you built at SpaceX?']) {
+    assert.deepEqual((await (await ask(q)).json()).sources, []);
+  }
+  assert.equal(calls.length, 2);
+});

@@ -9,7 +9,14 @@ declare const PRODUCTION_CHAT: boolean;
 const connected = PRODUCTION_CHAT || new URLSearchParams(location.search).get('chat') === 'knowledge';
 
 const repo = 'https://github.com/PranavN1234/PortfolioV2/blob/main/';
-type Reply = { text: string; url?: string; label?: string };
+type Reply = { text: string; url?: string; label?: string; clarify?: boolean;
+  links?: {url: string; label: string}[] };
+
+function sources(reply: Reply) {
+  const links = reply.links ?? (reply.url ? [{url:reply.url, label:reply.label}] : []);
+  return links.map(({url, label}, i) =>
+    <a key={i} href={url} target="_blank" rel="noopener">{label} → </a>);
+}
 type Turn = { question: string; reply?: Reply };
 const messages = {
   idle: '', waiting: 'Thinking…', stopped: 'Reply stopped.',
@@ -192,14 +199,14 @@ function Chat() {
           {history && <ol>{turns.map((turn, i) => <li key={i}>
             <strong>{turn.question}</strong>
             {turn.reply && <p>{turn.reply.text}</p>}
-            {turn.reply?.url && <a href={turn.reply.url} target="_blank" rel="noopener">{turn.reply.label}</a>}
+            {turn.reply && sources(turn.reply)}
           </li>)}</ol>}
           <div role="status" aria-atomic="true">
             {!history && (messages[phase] || latest?.reply?.text || 'What would you like to know?')}
           </div>
-          {!history && latest?.reply && (latest.reply.url ?
-            <a href={latest.reply.url} target="_blank" rel="noopener">{latest.reply.label} →</a> :
-            <a href="#contact" onClick={close}>Go to Contact →</a>)}
+          {!history && latest?.reply && sources(latest.reply)}
+          {!history && latest?.reply && !latest.reply.url && !latest.reply.links?.length &&
+            !latest.reply.clarify && <a href="#contact" onClick={close}>Go to Contact →</a>}
           {!latest && <button onClick={() => ask(starter)}>{starter}</button>}
           {!waiting && phase !== 'idle' && <button onClick={() => ask(latest!.question, true)}>Retry</button>}
         </div>
